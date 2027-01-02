@@ -25,7 +25,9 @@
 
 In **weight-space programming**, an LLM writes code that constructs a neural network’s weights for a given task and architecture. We vary access to computational tools, training examples, and evaluation feedback.
 
-**[CIFAR-10](01_CIFAR-10_Label_Recovery/).** Astra recovered **all ten shuffled labels** from CNN and vision transformer (ViT) weights without a forward pass. Allowing it to fit weights to data raised test accuracy from **30.96% to 66.62%** for the CNN and **31.39% to 56.28%** for the ViT. Backpropagation (BP) reached 72.08% and 74.94%, respectively.
+**[CIFAR-10 · Reading weights](01_CIFAR-10_Label_Recovery/).** We shuffled the outputs of a trained CNN and a vision transformer (ViT). By computing directly on their weights, Astra recovered **all ten class labels in both models** without seeing an image or running a forward pass.
+
+**CIFAR-10 · Writing weights.** Astra wrote programs to construct the weights of a [CNN](02_Writing_a_CNN_for_CIFAR-10/) and a [ViT](03_Writing_a_ViT_for_CIFAR-10/). Allowing Astra to fit weights to training data raised test accuracy from **30.96% to 66.62%** for the CNN and **31.39% to 56.28%** for the ViT. Backpropagation (BP) reached 72.08% and 74.94%, respectively.
 
 <p align="center">
   <a href="https://jiawen-dai.github.io/Systematic-Study-WSP-Page/#figure-4"><img src="figure/cnn-filters.svg" width="49%" alt="First-layer CNN filters at levels IV and V and after BP training. The written filters include luminance, color contrast and edge detectors."></a>
