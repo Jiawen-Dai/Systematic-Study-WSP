@@ -17,14 +17,15 @@
 </p>
 
 <p align="center">
-  <b>How far can LLMs go in reading and writing neural network weights?</b>
+  We study how well <b>GPT-6.2 Astra</b> can <b>read, write, and transfer neural network weights</b><br>
+  across five experiments in computer vision and language modeling.
 </p>
 
 <hr>
 
-We shuffled the outputs of a trained CNN and a vision transformer (ViT). Using Python to analyze their weights, **GPT-6.2 Astra recovered all ten CIFAR-10 labels in both models** without seeing an image or running a single forward pass.
+In **weight-space programming**, an LLM writes code that constructs a neural network’s weights for a given task and architecture. Our experiments span image classification on CIFAR-10, next-token prediction on WikiText-103, and transfer from a 100M teacher to a 50M student on FineWeb-Edu. We vary access to computational tools, training examples, and evaluation feedback.
 
-Astra also constructed useful visual features from scratch. Allowing it to fit weights to data raised CNN test accuracy from **30.96% to 66.62%**, compared with **72.08%** for backpropagation (BP). On FineWeb-Edu, a 50M student constructed from a 100M teacher’s weights alone barely outperformed uniform prediction.
+By computing on the weights alone, Astra recovered **all ten shuffled CIFAR-10 labels** from both a CNN and a vision transformer (ViT) without a single forward pass. When writing weights, Astra gained the most from fitting them to data. CNN test accuracy rose from **30.96% to 66.62%**, still below the **72.08%** achieved by backpropagation (BP).
 
 <p align="center">
   <a href="https://jiawen-dai.github.io/Systematic-Study-WSP-Page/#figure-6"><img src="figure/vit-attention.png" width="680" alt="Final-block attention maps for a ship and a frog. The four written heads favor the top, bottom, center and sides of both images. The BP heads shift with the input."></a>
