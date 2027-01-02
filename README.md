@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://jiawen-dai.github.io/Systematic-Study-WSP-Page/#figure-1"><img src="figure/overview.png" width="680" alt="A language model reads and writes neural network weights for image classification, next-token prediction and transfer to a smaller model."></a>
+  <a href="figure/overview.pdf"><img src="figure/overview.svg" width="710" alt="A language model reads and writes neural network weights for image classification, next-token prediction and transfer to a smaller model."></a>
 </p>
 
 <p align="center">
@@ -23,24 +23,27 @@
 
 <hr>
 
-In **weight-space programming**, an LLM writes code that constructs a neural network’s weights for a given task and architecture. Our experiments span image classification on CIFAR-10, next-token prediction on WikiText-103, and transfer from a 100M teacher to a 50M student on FineWeb-Edu. We vary access to computational tools, training examples, and evaluation feedback.
+In **weight-space programming**, an LLM writes code that constructs a neural network’s weights for a given task and architecture. We vary access to computational tools, training examples, and evaluation feedback.
 
-By computing on the weights alone, Astra recovered **all ten shuffled CIFAR-10 labels** from both a CNN and a vision transformer (ViT) without a single forward pass. When writing weights, Astra gained the most from fitting them to data. CNN test accuracy rose from **30.96% to 66.62%**, still below the **72.08%** achieved by backpropagation (BP).
+**[CIFAR-10](01_CIFAR-10_Label_Recovery/).** Astra recovered **all ten shuffled labels** from CNN and vision transformer (ViT) weights without a forward pass. Allowing it to fit weights to data raised test accuracy from **30.96% to 66.62%** for the CNN and **31.39% to 56.28%** for the ViT. Backpropagation (BP) reached 72.08% and 74.94%, respectively.
 
 <p align="center">
-  <a href="https://jiawen-dai.github.io/Systematic-Study-WSP-Page/#figure-6"><img src="figure/vit-attention.png" width="680" alt="Final-block attention maps for a ship and a frog. The four written heads favor the top, bottom, center and sides of both images. The BP heads shift with the input."></a>
+  <a href="https://jiawen-dai.github.io/Systematic-Study-WSP-Page/#figure-4"><img src="figure/cnn-filters.svg" width="49%" alt="First-layer CNN filters at levels IV and V and after BP training. The written filters include luminance, color contrast and edge detectors."></a>
+  <a href="https://jiawen-dai.github.io/Systematic-Study-WSP-Page/#figure-6"><img src="figure/vit-attention.svg" width="49%" alt="Final-block ViT attention on a ship and a frog. Astra’s heads favor the same regions across the two images, while BP heads shift with the input."></a>
+  <br>
+  <a href="https://jiawen-dai.github.io/Systematic-Study-WSP-Page/#figure-3"><img src="figure/cnn-loss.svg" width="49%" alt="CNN training cross-entropy. BP matches the level V model’s loss at epoch 2.34."></a>
+  <a href="https://jiawen-dai.github.io/Systematic-Study-WSP-Page/#figure-5"><img src="figure/vit-loss.svg" width="49%" alt="ViT training cross-entropy. BP matches the level V model’s loss at epoch 1.59."></a>
 </p>
 
 <p align="center">
-  <b>Same predictions, different attention.</b> Both ViTs recognized the ship and the frog.<br>
-  Astra’s four heads favored the top, bottom, center and sides. The BP heads shifted with the image.
-</p>
-
-<p align="center">
-  <a href="03_Writing_a_ViT_for_CIFAR-10/Lv_V_Open_Computation/03_Results/Final_Weights/build_weights.py">ViT code</a> &nbsp;·&nbsp;
+  <a href="02_Writing_a_CNN_for_CIFAR-10/Lv_V_Open_Computation/03_Results/Final_Weights/">CNN weights</a> &nbsp;·&nbsp;
   <a href="03_Writing_a_ViT_for_CIFAR-10/Lv_V_Open_Computation/03_Results/Final_Weights/">ViT weights</a> &nbsp;·&nbsp;
   <a href="https://jiawen-dai.github.io/Systematic-Study-WSP-Page/#pca">Interactive PCA</a>
 </p>
+
+**[WikiText-103](04_WikiText-103_GPT2/).** Test perplexity fell from **603.21 to 183.03** when Astra could fit weights to the corpus. At matched validation perplexity, both written models outperformed BP on [all five passage-based tasks](04_WikiText-103_GPT2/Downstream_Evaluation/).
+
+**[FineWeb-Edu](05_FineWeb-Edu_100M_to_50M/).** Using only the weights of a **100M-parameter teacher**, Astra built a **50M-parameter student** that barely outperformed uniform prediction. Starting in round 3, Astra could inspect training text and receive evaluation feedback. Validation perplexity fell from **98,693.71** in round 2 to **3,375.52** in round 10.
 
 <hr>
 
@@ -55,6 +58,26 @@ Each experiment includes the task prompts, available Astra session records, eval
 | §3.3 | [Writing a ViT for CIFAR-10](03_Writing_a_ViT_for_CIFAR-10/) | [Test accuracy](03_Writing_a_ViT_for_CIFAR-10/Shared_Evaluation/cifar10_five_vit_results.json) | `vit` |
 | §3.4 | [Writing a Transformer for WikiText-103](04_WikiText-103_GPT2/) | [Perplexity](04_WikiText-103_GPT2/Shared_Evaluation/sealed_scores.json) · [14 tasks](04_WikiText-103_GPT2/Downstream_Evaluation/) | `wikitext` |
 | §3.5 | [Weight Transfer on FineWeb-Edu](05_FineWeb-Edu_100M_to_50M/) | [Ten rounds](05_FineWeb-Edu_100M_to_50M/Staged_Weight_Transfer/03_Results/Sandbox_Output/selection.json) | `fineweb-transfer` · `fineweb` |
+
+<details>
+<summary><b>Repository structure</b></summary>
+
+```text
+Systematic-Study-WSP/
+├── 01_CIFAR-10_Label_Recovery/       # CNN and ViT, with and without tools
+├── 02_Writing_a_CNN_for_CIFAR-10/    # Levels I–V
+├── 03_Writing_a_ViT_for_CIFAR-10/    # Levels I–V
+├── 04_WikiText-103_GPT2/             # Levels IV–V, downstream evaluation, continuation
+├── 05_FineWeb-Edu_100M_to_50M/       # Ten transfer rounds
+├── 06_Weight_Space_PCA/              # Figure 8
+├── Shared_Data/                      # CIFAR-10 batches
+├── figure/                           # README figures and links
+├── download_assets.py                # Restore larger files from Releases
+├── release_assets.json               # Paths, sizes and SHA-256 digests
+└── README.md                         # Project overview and reproduction guide
+```
+
+</details>
 
 <details>
 <summary><b>Permission levels and test results</b></summary>
