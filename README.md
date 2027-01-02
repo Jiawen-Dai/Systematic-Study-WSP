@@ -65,12 +65,14 @@ In **weight-space programming**, an LLM writes code that constructs a neural net
   <a href="06_Weight_Space_PCA/"><img src="figure/links/pca-code.svg" alt="PCA code"></a>
 </p>
 
-On WikiText-103, [four epochs of BP](04_WikiText-103_GPT2/Continuation_Training/) reversed the ranking of the two written models. Lv. IV overtook Lv. V, but both finished behind the model trained from random initialization.
+**Weight initialization on WikiText-103.** We trained the same Transformer for four epochs with frozen embeddings and three different [backbone initializations](04_WikiText-103_GPT2/Continuation_Training/03_Full_BP/). At the checkpoints selected by validation perplexity, **random initialization** gave the lowest test perplexity (31.68), followed by Astra’s Lv. IV (98.67) and Lv. V (378.93) weights. In a separate [Resumed BP experiment](04_WikiText-103_GPT2/Continuation_Training/04_Resumed_BP/), we swapped in the written weights at matched validation perplexity. Further training improved Lv. IV but degraded Lv. V.
 
 **Contextual retrieval.** At matched validation perplexity, both written models outperformed BP on all five passage-based tasks. Most of the gains came from examples where repeated phrases helped locate the answer.
 
-**[Table 8](https://jiawen-dai.github.io/Systematic-Study-WSP-Page/#table-8) · Passage-based tasks (%)**<br>
-ReCoRD uses exact match. The other four tasks use accuracy.
+<details>
+<summary><b>Table 8 · Passage-based tasks (%)</b></summary>
+
+ReCoRD uses exact match. The other four tasks use accuracy. [View the full table](https://jiawen-dai.github.io/Systematic-Study-WSP-Page/#table-8).
 
 | Task | Lv. IV | BP 101 | Lv. V | BP 299 |
 | --- | ---: | ---: | ---: | ---: |
@@ -80,6 +82,8 @@ ReCoRD uses exact match. The other four tasks use accuracy.
 | SciQ | 46.90 | 21.80 | 38.00 | 30.10 |
 | ReCoRD | 26.24 | 17.00 | 27.53 | 24.91 |
 | **Mean** | **33.76** | 20.31 | **30.99** | 25.85 |
+
+</details>
 
 ## Experiments
 
