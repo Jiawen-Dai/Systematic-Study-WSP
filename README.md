@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="figure/overview.pdf"><img src="figure/overview.svg" width="710" alt="A language model reads and writes neural network weights for image classification, next-token prediction and transfer to a smaller model."></a>
+  <a href="figure/overview.pdf"><img src="figure/overview.svg" width="600" alt="A language model reads and writes neural network weights for image classification, next-token prediction and transfer to a smaller model."></a>
 </p>
 
 <p align="center">
@@ -39,15 +39,47 @@ In **weight-space programming**, an LLM writes code that constructs a neural net
 
 <p align="center">
   <a href="02_Writing_a_CNN_for_CIFAR-10/Lv_V_Open_Computation/03_Results/Final_Weights/">CNN weights</a> &nbsp;·&nbsp;
-  <a href="03_Writing_a_ViT_for_CIFAR-10/Lv_V_Open_Computation/03_Results/Final_Weights/">ViT weights</a> &nbsp;·&nbsp;
-  <a href="https://jiawen-dai.github.io/Systematic-Study-WSP-Page/#pca">Interactive PCA</a>
+  <a href="03_Writing_a_ViT_for_CIFAR-10/Lv_V_Open_Computation/03_Results/Final_Weights/">ViT weights</a>
 </p>
 
-**[WikiText-103](04_WikiText-103_GPT2/).** Test perplexity fell from **603.21 to 183.03** when Astra could fit weights to the corpus. At matched validation perplexity, both written models outperformed BP on [all five passage-based tasks](04_WikiText-103_GPT2/Downstream_Evaluation/).
+**[Writing an LM for WikiText-103](04_WikiText-103_GPT2/).** Astra wrote the weights of a three-block Transformer with frozen embeddings. Test perplexity fell from **603.21** at Lv. IV to **183.03** at Lv. V, where Astra could fit weights to the corpus. Full BP training reached **31.68**.
 
-**[FineWeb-Edu](05_FineWeb-Edu_100M_to_50M/).** Using only the weights of a **100M-parameter teacher**, Astra built a **50M-parameter student** that barely outperformed uniform prediction. Starting in round 3, Astra could inspect training text and receive evaluation feedback. Validation perplexity fell from **98,693.71** in round 2 to **3,375.52** in round 10.
+**[Weight Transfer on FineWeb-Edu](05_FineWeb-Edu_100M_to_50M/).** Using only the weights of a **100M-parameter teacher**, Astra built a **50M-parameter student** that barely outperformed uniform prediction. Starting in round 3, Astra could inspect training text and receive evaluation feedback. Validation perplexity fell from **98,693.71** in round 2 to **3,375.52** in round 10.
 
-<hr>
+## Discussion
+
+**Limits of weight-space programming.** Astra translated domain knowledge into useful features and rules. Its strongest models still depended on fitting weights to data and fell short of fully trained BP models.
+
+**Weight writing and BP yield distinct solutions.** At matched performance, the Lv. V and BP models show similar distributions of CNN kernel directions (top row). Their attention weight directions differ in both the ViT and the language model (bottom two rows).
+
+<p align="center">
+  <a href="06_Weight_Space_PCA/weight_pca_layer3.pdf"><img src="figure/weight-directions.png" width="480" alt="Figure 8. Third-layer weight directions for Lv. IV, Lv. V and performance-matched BP. The CNN kernel distributions in the last two columns look similar, while the ViT and language model attention distributions differ."></a>
+</p>
+
+<p align="center">
+  <b>Figure 8.</b> Third-layer weight directions. Each row uses a shared PCA basis.
+</p>
+
+<p align="center">
+  <a href="https://jiawen-dai.github.io/Systematic-Study-WSP-Page/#pca"><img src="figure/links/interactive-pca.svg" alt="Explore the interactive PCA"></a>
+  <a href="06_Weight_Space_PCA/"><img src="figure/links/pca-code.svg" alt="PCA code"></a>
+</p>
+
+On WikiText-103, [four epochs of BP](04_WikiText-103_GPT2/Continuation_Training/) reversed the ranking of the two written models. Lv. IV overtook Lv. V, but both finished behind the model trained from random initialization.
+
+**Contextual retrieval.** At matched validation perplexity, both written models outperformed BP on all five passage-based tasks. Most of the gains came from examples where repeated phrases helped locate the answer.
+
+**[Table 8](https://jiawen-dai.github.io/Systematic-Study-WSP-Page/#table-8) · Passage-based tasks (%)**<br>
+ReCoRD uses exact match. The other four tasks use accuracy.
+
+| Task | Lv. IV | BP 101 | Lv. V | BP 299 |
+| --- | ---: | ---: | ---: | ---: |
+| RACE-M | 30.36 | 25.70 | 29.46 | 28.62 |
+| RACE-H | 28.04 | 24.90 | 25.61 | 24.67 |
+| CBT-NE | 37.25 | 12.15 | 34.35 | 20.95 |
+| SciQ | 46.90 | 21.80 | 38.00 | 30.10 |
+| ReCoRD | 26.24 | 17.00 | 27.53 | 24.91 |
+| **Mean** | **33.76** | 20.31 | **30.99** | 25.85 |
 
 ## Experiments
 
