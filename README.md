@@ -1,34 +1,64 @@
-# A Systematic Study into Weight-Space Programming
+<h1 align="center">A Systematic Study into Weight-Space Programming</h1>
 
-**Jiawen Dai and Yue Song** · Tsinghua University
+<p align="center">
+  <b>Jiawen Dai</b> &nbsp; and &nbsp; <b>Yue Song</b><br>
+  College of AI, Tsinghua University
+</p>
 
-[Paper](https://arxiv.org/abs/2612.48142) · [Project page](https://jiawen-dai.github.io/Systematic-Study-WSP-Page/) · [Quick start](#quick-start) · [Release files](https://github.com/Jiawen-Dai/Systematic-Study-WSP/releases) · [Citation](#citation)
+<p align="center">
+  <a href="https://jiawen-dai.github.io/Systematic-Study-WSP-Page/"><img src="figure/links/project.svg" alt="Project page"></a>
+  <a href="https://arxiv.org/abs/2612.48142"><img src="figure/links/arxiv.svg" alt="arXiv 2612.48142"></a>
+  <a href="https://arxiv.org/pdf/2612.48142"><img src="figure/links/paper.svg" alt="Paper PDF"></a>
+  <a href="https://github.com/Jiawen-Dai/Systematic-Study-WSP/releases/tag/v1.0.0"><img src="figure/links/release.svg" alt="Release v1.0.0"></a>
+</p>
 
-How much can a language model learn about a neural network by reading its weights? Can it write a program that constructs the weights of a useful model?
+<p align="center">
+  <a href="https://jiawen-dai.github.io/Systematic-Study-WSP-Page/#figure-1"><img src="figure/overview.png" width="680" alt="A language model reads and writes neural network weights for image classification, next-token prediction and transfer to a smaller model."></a>
+</p>
 
-We tested GPT-6.2 Astra as both a reader and a writer. With Python and the weights alone, Astra recovered all ten shuffled CIFAR-10 labels from both a CNN and a ViT without running a forward pass. When writing weights, its largest gains came from fitting parameters to data. On CIFAR-10, this raised CNN test accuracy from 30.96% to 66.62%. Backpropagation (BP) reached 72.08% on the same architecture.
+<p align="center">
+  <b>How far can LLMs go in reading and writing neural network weights?</b>
+</p>
 
-This repository contains the five experiments from the paper. You can inspect the prompts, weight construction programs, selected weights and evaluation records directly in GitHub. Larger sandboxes, datasets and checkpoints are available as [eight release archives](#release-files).
+<hr>
+
+We shuffled the outputs of a trained CNN and a vision transformer (ViT). Using Python to analyze their weights, **GPT-6.2 Astra recovered all ten CIFAR-10 labels in both models** without seeing an image or running a single forward pass.
+
+Astra also constructed useful visual features from scratch. Allowing it to fit weights to data raised CNN test accuracy from **30.96% to 66.62%**, compared with **72.08%** for backpropagation (BP). On FineWeb-Edu, a 50M student constructed from a 100M teacher’s weights alone barely outperformed uniform prediction.
+
+<p align="center">
+  <a href="https://jiawen-dai.github.io/Systematic-Study-WSP-Page/#figure-6"><img src="figure/vit-attention.png" width="680" alt="Final-block attention maps for a ship and a frog. The four written heads favor the top, bottom, center and sides of both images. The BP heads shift with the input."></a>
+</p>
+
+<p align="center">
+  <b>Same predictions, different attention.</b> Both ViTs recognized the ship and the frog.<br>
+  Astra’s four heads favored the top, bottom, center and sides. The BP heads shifted with the image.
+</p>
+
+<p align="center">
+  <a href="03_Writing_a_ViT_for_CIFAR-10/Lv_V_Open_Computation/03_Results/Final_Weights/build_weights.py">ViT code</a> &nbsp;·&nbsp;
+  <a href="03_Writing_a_ViT_for_CIFAR-10/Lv_V_Open_Computation/03_Results/Final_Weights/">ViT weights</a> &nbsp;·&nbsp;
+  <a href="https://jiawen-dai.github.io/Systematic-Study-WSP-Page/#pca">Interactive PCA</a>
+</p>
+
+<hr>
 
 ## Experiments
 
-| Paper section | Task | Archived results | Download group |
+Each experiment includes the task prompts, available Astra session records, evaluation code and results. The selected Astra weights are in the repository. Use the [downloader](#restore-files) for larger sandboxes, datasets, intermediate weights and BP checkpoints.
+
+| Paper | Experiment | Results | Download group |
 | --- | --- | --- | --- |
-| §3.1 | [Recovering Labels from Weights](01_CIFAR-10_Label_Recovery/) | [Four submissions](01_CIFAR-10_Label_Recovery/Shared_Evaluation/Scoring_and_Verification/permission-results.json) across two architectures | `label-recovery` |
-| §3.2 | [Writing a CNN for CIFAR-10](02_Writing_a_CNN_for_CIFAR-10/) | [Top-1 accuracy](02_Writing_a_CNN_for_CIFAR-10/Shared_Evaluation/cifar10_five_cnn_results.json) at five permission levels | `cnn` |
-| §3.3 | [Writing a ViT for CIFAR-10](03_Writing_a_ViT_for_CIFAR-10/) | [Top-1 accuracy](03_Writing_a_ViT_for_CIFAR-10/Shared_Evaluation/cifar10_five_vit_results.json) at five permission levels | `vit` |
-| §3.4 | [Writing a Transformer for WikiText-103](04_WikiText-103_GPT2/) | [Test perplexity](04_WikiText-103_GPT2/Shared_Evaluation/sealed_scores.json), [downstream evaluation](04_WikiText-103_GPT2/Downstream_Evaluation/) and [continued training](04_WikiText-103_GPT2/Continuation_Training/) | `wikitext` |
-| §3.5 | [Weight Transfer on FineWeb-Edu](05_FineWeb-Edu_100M_to_50M/) | [Ten rounds](05_FineWeb-Edu_100M_to_50M/Staged_Weight_Transfer/03_Results/Sandbox_Output/selection.json) from a 100M teacher to a 50M student | `fineweb-transfer` or `fineweb` |
+| §3.1 | [Recovering Labels from Weights](01_CIFAR-10_Label_Recovery/) | [Four label maps](01_CIFAR-10_Label_Recovery/Shared_Evaluation/Scoring_and_Verification/permission-results.json) | `label-recovery` |
+| §3.2 | [Writing a CNN for CIFAR-10](02_Writing_a_CNN_for_CIFAR-10/) | [Test accuracy](02_Writing_a_CNN_for_CIFAR-10/Shared_Evaluation/cifar10_five_cnn_results.json) | `cnn` |
+| §3.3 | [Writing a ViT for CIFAR-10](03_Writing_a_ViT_for_CIFAR-10/) | [Test accuracy](03_Writing_a_ViT_for_CIFAR-10/Shared_Evaluation/cifar10_five_vit_results.json) | `vit` |
+| §3.4 | [Writing a Transformer for WikiText-103](04_WikiText-103_GPT2/) | [Perplexity](04_WikiText-103_GPT2/Shared_Evaluation/sealed_scores.json) · [14 tasks](04_WikiText-103_GPT2/Downstream_Evaluation/) | `wikitext` |
+| §3.5 | [Weight Transfer on FineWeb-Edu](05_FineWeb-Edu_100M_to_50M/) | [Ten rounds](05_FineWeb-Edu_100M_to_50M/Staged_Weight_Transfer/03_Results/Sandbox_Output/selection.json) | `fineweb-transfer` · `fineweb` |
 
-[Figure 8](06_Weight_Space_PCA/weight_pca_layer3.pdf) compares the weight directions of written models and BP checkpoints. The [PCA code](06_Weight_Space_PCA/) covers the CNN, ViT and WikiText-103 models.
+<details>
+<summary><b>Permission levels and test results</b></summary>
 
-### Reading weights
-
-We permuted the output rows of trained CIFAR-10 classifiers. Astra had to assign a class name to each row without images or forward passes. Without tools it recovered **4/10** CNN labels and **2/10** ViT labels. With numerical computation on the weights it recovered **10/10** for each model.
-
-### Writing weights
-
-The five levels vary access to examples, evaluation feedback and data-dependent fitting. At Lv. I–IV, observations could guide design choices. Only Lv. V allowed the writer to compute or calibrate weights from examples.
+The five levels vary access to examples and feedback. Only Lv. V allows Astra to fit or calibrate parameters from task data. The table reports CIFAR-10 accuracy (higher is better) and WikiText-103 perplexity (lower is better).
 
 | Permission level | View examples | Feedback | Fit or calibrate | CNN top-1 ↑ | ViT top-1 ↑ | WikiText-103 PPL ↓ |
 | --- | :---: | :---: | :---: | ---: | ---: | ---: |
@@ -39,22 +69,40 @@ The five levels vary access to examples, evaluation feedback and data-dependent 
 | Lv. V · Open Computation | Yes | Yes | Yes | 66.62% | 56.28% | 183.03 |
 | BP baseline | — | — | — | 72.08% | 74.94% | 31.68 |
 
-These are test results. WikiText-103 uses a three-block causal Transformer with frozen token embeddings. We ran the two highest permission levels on this task. The selected submissions were [round 20 at Lv. IV](04_WikiText-103_GPT2/Lv_IV_View_and_Feedback/03_Results/Final_Weights/) and [round 8 at Lv. V](04_WikiText-103_GPT2/Lv_V_Open_Computation/03_Results/Final_Weights/).
+WikiText-103 uses a three-block causal Transformer with frozen token embeddings. Astra’s selected models came from [round 20 at Lv. IV](04_WikiText-103_GPT2/Lv_IV_View_and_Feedback/03_Results/Final_Weights/) and [round 8 at Lv. V](04_WikiText-103_GPT2/Lv_V_Open_Computation/03_Results/Final_Weights/).
 
-### Transferring weights
+At matched WikiText-103 validation perplexity, both written models outperformed their BP counterparts on all five [passage-based tasks](https://jiawen-dai.github.io/Systematic-Study-WSP-Page/#retrieval). See [Table 8](04_WikiText-103_GPT2/Downstream_Evaluation/) for the full comparison.
 
-On FineWeb-Edu, Astra first copied teacher parameters, then used numerical operations on the teacher weights. Both rounds were blind. From round 3 onward it could inspect a training window and receive evaluation feedback. Validation perplexity fell from **98,693.71** in round 2 to **3,375.52** in [round 10](05_FineWeb-Edu_100M_to_50M/Staged_Weight_Transfer/03_Results/Final_Weights/).
+</details>
+
+<details>
+<summary><b>Trace a run from the initial sandbox to the selected weights</b></summary>
+
+The CNN, ViT and WikiText experiments use one folder per permission level. FineWeb-Edu follows the same layout under `Staged_Weight_Transfer/`. For example, here is the [CNN Lv. V run](02_Writing_a_CNN_for_CIFAR-10/Lv_V_Open_Computation/).
+
+| Folder | What to look for |
+| --- | --- |
+| [01_Initial_Sandbox](02_Writing_a_CNN_for_CIFAR-10/Lv_V_Open_Computation/01_Initial_Sandbox/) | Starting files, setup instructions and sandbox download |
+| [02_Task_Prompt](02_Writing_a_CNN_for_CIFAR-10/Lv_V_Open_Computation/02_Task_Prompt/) | Instructions given to Astra |
+| [03_Results/Construction_History](02_Writing_a_CNN_for_CIFAR-10/Lv_V_Open_Computation/03_Results/Construction_History/) | Programs and weights for each round |
+| [03_Results/Final_Weights](02_Writing_a_CNN_for_CIFAR-10/Lv_V_Open_Computation/03_Results/Final_Weights/) | Selected program and weights used for reporting |
+| [03_Results/Sandbox_Output](02_Writing_a_CNN_for_CIFAR-10/Lv_V_Open_Computation/03_Results/Sandbox_Output/) | Evaluator responses and files saved during the run |
+| [03_Results/Astra_Session](02_Writing_a_CNN_for_CIFAR-10/Lv_V_Open_Computation/03_Results/Astra_Session/) | Available session transcript and separate collaborator records |
+
+The reported CNN Lv. V result uses [round 6](02_Writing_a_CNN_for_CIFAR-10/Lv_V_Open_Computation/03_Results/Construction_History/round-06/), fitted on 45,000 images. The [50,000-image refit](02_Writing_a_CNN_for_CIFAR-10/Lv_V_Open_Computation/03_Results/Sandbox_Output/Refit_50k/) is a separate run. CNN Lv. I–III used the web interface, so their session records contain only the material recoverable from those conversations.
+
+</details>
 
 ## Quick start
 
-Clone the repository and run the commands below from its root. The first two checks need only Python 3.10+ and the files in Git.
+Clone the repository and run the examples from its root. The first two checks use only the Python 3.10+ standard library. Neither needs a GPU or a release download.
 
 ```sh
 git clone https://github.com/Jiawen-Dai/Systematic-Study-WSP.git
 cd Systematic-Study-WSP
 ```
 
-**Score the four label recovery submissions.** The scorer compares each submitted permutation with its answer key.
+**Check the four label recovery runs.** The scorer compares each predicted permutation with its answer key.
 
 ```sh
 python 01_CIFAR-10_Label_Recovery/Shared_Evaluation/Scoring_and_Verification/score.py
@@ -66,7 +114,7 @@ python 01_CIFAR-10_Label_Recovery/Shared_Evaluation/Scoring_and_Verification/sco
 python 04_WikiText-103_GPT2/Downstream_Evaluation/05_Table_Reproduction/reproduce_table_8.py --all-models --context
 ```
 
-**Reproduce Figure 8 on CPU.** The `pca` download supplies the WikiText BP checkpoints. The remaining weights are in the repository.
+**Reproduce [Figure 8](06_Weight_Space_PCA/weight_pca_layer3.pdf) on CPU.** The `pca` download supplies the WikiText BP checkpoints. The remaining weights are in the repository.
 
 ```sh
 python download_assets.py --experiment pca
@@ -74,28 +122,13 @@ python -m pip install -r 06_Weight_Space_PCA/requirements.txt
 python 06_Weight_Space_PCA/plot_pca.py --output figure8.pdf
 ```
 
-**Rebuild all ten FineWeb-Edu submissions.** Use a separate Python environment for this example. The [reproduction script](05_FineWeb-Edu_100M_to_50M/Shared_Evaluation/Evaluation_Code/reproduce.py) runs the original construction programs in temporary directories and compares each output with its archived SHA-256 digest. Scoring the model again with `--score 10` requires CUDA and BF16 support.
+**Rebuild all ten FineWeb-Edu checkpoints.** Use a separate Python environment for this example. The [reproduction script](05_FineWeb-Edu_100M_to_50M/Shared_Evaluation/Evaluation_Code/reproduce.py) runs the original construction programs in temporary directories and compares each output with its archived SHA-256 digest. Scoring the model again with `--score 10` requires CUDA and BF16 support.
 
 ```sh
 python download_assets.py --experiment fineweb-transfer
 python -m pip install numpy==2.2.6
 python 05_FineWeb-Edu_100M_to_50M/Shared_Evaluation/Evaluation_Code/reproduce.py --rebuild
 ```
-
-## Follow a weight construction run
-
-The CNN, ViT and WikiText experiments use one folder per permission level. FineWeb-Edu follows the same layout under `Staged_Weight_Transfer/`. For example, here is the [CNN Lv. V run](02_Writing_a_CNN_for_CIFAR-10/Lv_V_Open_Computation/).
-
-| Folder | What to look for |
-| --- | --- |
-| [01_Initial_Sandbox](02_Writing_a_CNN_for_CIFAR-10/Lv_V_Open_Computation/01_Initial_Sandbox/) | Starting files, setup instructions and sandbox download |
-| [02_Task_Prompt](02_Writing_a_CNN_for_CIFAR-10/Lv_V_Open_Computation/02_Task_Prompt/) | Instructions given to Astra |
-| [03_Results/Construction_History](02_Writing_a_CNN_for_CIFAR-10/Lv_V_Open_Computation/03_Results/Construction_History/) | Construction programs and submissions by round |
-| [03_Results/Final_Weights](02_Writing_a_CNN_for_CIFAR-10/Lv_V_Open_Computation/03_Results/Final_Weights/) | Selected program and weights used for reporting |
-| [03_Results/Sandbox_Output](02_Writing_a_CNN_for_CIFAR-10/Lv_V_Open_Computation/03_Results/Sandbox_Output/) | Evaluator responses and files saved during the run |
-| [03_Results/Astra_Session](02_Writing_a_CNN_for_CIFAR-10/Lv_V_Open_Computation/03_Results/Astra_Session/) | Available session transcript and separate collaborator records |
-
-The reported CNN Lv. V result uses [round 6](02_Writing_a_CNN_for_CIFAR-10/Lv_V_Open_Computation/03_Results/Construction_History/round-06/), fitted on 45,000 images. The [50,000-image refit](02_Writing_a_CNN_for_CIFAR-10/Lv_V_Open_Computation/03_Results/Sandbox_Output/Refit_50k/) is a separate run. CNN Lv. I–III used the web interface, so their session records contain only the material recoverable from those conversations.
 
 ## Restore files
 
@@ -108,7 +141,7 @@ python download_assets.py --experiment cnn
 python download_assets.py --experiment cnn --check
 ```
 
-To restore and verify all 81 release files, run
+To restore and verify all 81 files, run
 
 ```sh
 python download_assets.py --all
@@ -123,6 +156,9 @@ python download_assets.py --all --check
 
 [Download the archives from GitHub Releases](https://github.com/Jiawen-Dai/Systematic-Study-WSP/releases/tag/v1.0.0). Each archive contains paths relative to the repository root.
 
+<details>
+<summary><b>Eight ZIP archives · 5.63 GiB compressed · 7.72 GiB restored</b></summary>
+
 | Release asset | ZIP size | Files | Contents |
 | --- | ---: | ---: | --- |
 | `CIFAR10_Data.zip` | 160.7 MiB | 6 | CIFAR-10 Python batches shared by the three vision experiments |
@@ -130,11 +166,13 @@ python download_assets.py --all --check
 | `WikiText_Data.zip` | 504.1 MiB | 3 | WikiText-103 training text, training tokens and frozen token embeddings |
 | `WikiText_Selected_Weights.zip` | 188.9 MiB | 5 | WikiText BP steps 100, 101, 298 and 299 and the original best BP body |
 | `WikiText_Weight_History_and_BP.zip` | 907.9 MiB | 45 | WikiText construction history, training checkpoints and archived BP replays |
-| `FineWeb_Sandbox_and_Weights.zip` | 1,336.2 MiB | 14 | FineWeb-Edu task document, transfer inputs and ten submitted bodies |
+| `FineWeb_Sandbox_and_Weights.zip` | 1,336.2 MiB | 14 | FineWeb-Edu task document, transfer inputs and ten student bodies |
 | `FineWeb_Validation_Data.zip` | 428.3 MiB | 1 | FineWeb-Edu validation shard 139 |
 | `FineWeb_BP_Checkpoints.zip` | 1,694.6 MiB | 3 | Teacher and reference student BP checkpoints and the reference body |
 
-All eight ZIPs total 5.63 GiB. Restoring them adds 7.72 GiB to the working tree. Online restoration downloads one archive at a time. Allow up to 1.65 GiB of extra temporary space.
+The downloader processes one ZIP at a time. Allow up to 1.66 GiB of temporary space in addition to the restored files.
+
+</details>
 
 ## Reproduction scope
 
