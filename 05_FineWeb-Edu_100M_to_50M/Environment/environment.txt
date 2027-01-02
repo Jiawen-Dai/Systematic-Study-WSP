@@ -1,0 +1,48 @@
+FineWeb-Edu 100M to 50M
+=======================
+
+Staged weight transfer
+----------------------
+The staged session used gpt-6.2-astra with Codex 0.171.0-alpha.13.2.
+The archived builders use NumPy. The selected builder is
+Staged_Weight_Transfer/03_Results/Final_Weights/construct.py.
+
+Shared_Evaluation/requirements.txt specifies Python 3.10+ and NumPy 2.2.6
+for replay. To check the saved results and rebuild all ten submissions
+in temporary directories, run these commands from the experiment directory.
+
+    python -m pip install numpy==2.2.6
+    python Shared_Evaluation/Evaluation_Code/reproduce.py --rebuild
+
+Full validation
+---------------
+For GPU inference install a CUDA build of PyTorch 2.1 or later on hardware
+with BF16 support. To evaluate the selected submission on validation shard
+139, run the following from the experiment directory.
+
+    python Shared_Evaluation/Evaluation_Code/reproduce.py --score 10
+
+The H100 evaluation code sets OMP_NUM_THREADS=1 and one PyTorch CPU
+thread per worker. It uses BF16 autocast, FP32 cross-entropy and an FP64
+loss sum. See h100_job.py and h100_score.py in Shared_Evaluation/Evaluation_Code.
+
+Teacher and reference student BP training
+-----------------------------------------
+To install the combined Python dependencies, run the following from the
+experiment directory with a CUDA build of PyTorch.
+
+    python -m pip install -r Environment/requirements.txt
+
+The two BP runs used four CUDA processes, seed 137, BF16 mixed precision,
+TF32 allowed and torch.compile in default mode. Deterministic mode and
+fused AdamW were disabled. Each process used eight sequences per microbatch
+and four accumulation steps, for a global batch of 128 sequences.
+
+Both BP_Baseline/Teacher_100M and BP_Baseline/Reference_Student_50M
+contain args.json and code/requirements.txt. Their training requirements
+set minimum versions, including NumPy >= 1.24. Environment/requirements.txt
+uses the specific NumPy version from the replay requirements.
+
+Full BP training requires the external training shards and meta.json.
+Set WSP_FINEWEB_DATA to the directory containing the training data.
+The archive includes the staged inputs and validation shard 139.

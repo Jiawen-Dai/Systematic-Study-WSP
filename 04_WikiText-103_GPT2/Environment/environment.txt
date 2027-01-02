@@ -1,0 +1,63 @@
+WikiText-103 GPT-2
+==================
+
+Weight construction
+-------------------
+Both levels used gpt-6.2-astra. The Codex client versions were
+0.169.0-alpha.11.1 for Lv. IV and 0.171.0-alpha.13 for Lv. V.
+
+Both gateways run the builder on the CPU. The launchers use Linux
+namespaces, unshare and libseccomp.so.2. They set OPENBLAS_NUM_THREADS,
+OMP_NUM_THREADS and MKL_NUM_THREADS to 4. See gateway.py and sandbox.py
+in each level's 01_Initial_Sandbox/release directory.
+
+Lv. IV uses NumPy with seed 182, FP64 matrix operations and an FP32 body.
+The Lv. IV session in 03_Results/Astra_Session/Collaborators/prior.md
+reports tokenizers 0.22.2.
+
+Lv. V records Python 3.10 and OpenBLAS 0.3.29 with four threads, pthreads
+and the SkylakeX kernel in 03_Results/Astra_Session/Astra_Codex_Transcript.md.
+The builders use NumPy, SciPy and threadpoolctl. One example is
+03_Results/Construction_History/round-02/builder.py. The OpenBLAS details
+apply only to the observed Lv. V process.
+
+The sandbox clients and launchers read WSP_CODEX_CLI,
+WSP_EVAL_HOST, WSP_REMOTE_ROOT, WSP_REMOTE_PYTHON and WSP_SANDBOX_ENV.
+The gateways locate shared assets through WSP_WIKI_ASSETS.
+
+To prepare the frozen assets again, prepare_data.py in each release uses
+NumPy, pyarrow, safetensors and tokenizers.
+
+Scoring, BP and continuation training
+-------------------------------------
+The scoring protocol in each 02_Task_Prompt/prompt_en.md specifies H100
+inference with BF16 weights and vocabulary projection, FP32 cross-entropy
+and an FP64 loss sum. The CPU diagnostic uses FP32.
+
+Run the following from the experiment directory for the GPU training and
+evaluation packages plus the Python dependencies for construction.
+
+    python -m pip install -r Environment/requirements.txt
+
+The original and matched BP runs used one GPU, PyTorch 2.7.1+cu126,
+CUDA 12.6, NumPy 2.2.6 and seed 3407. They used BF16 compute and FP32
+master weights, optimizer state and loss.
+BP_Baseline/Original_Training/BP-training.md records an 80 GB H100.
+The matched replay in
+BP_Baseline/Matched_BP_Checkpoints/runs/wiki/reproduction.json records
+an H100 80GB HBM3, driver 570.86.15 and OMP_NUM_THREADS=1.
+
+Continuation_Training/01_Training_Code/requirements.txt specifies the
+same PyTorch and NumPy versions. The continuation configuration in
+Continuation_Training/02_Training_Configuration/launch.json uses fused AdamW.
+
+Downstream evaluation
+---------------------
+The original evaluation workers check for one visible H100 per worker
+and PyTorch 2.7.1+cu126. Downstream_Evaluation/01_Evaluation_Code/requirements.txt
+also lists tokenizers and NLTK 3.9.2.
+
+Regrading the saved predictions, including the context breakdown, needs
+only the Python 3.10+ standard library. Run from the experiment directory.
+
+    python Downstream_Evaluation/05_Table_Reproduction/reproduce_table_8.py --context

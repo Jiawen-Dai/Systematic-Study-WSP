@@ -1,0 +1,118 @@
+{
+  "case_id": "CNN-STATIC",
+  "condition": "full-static",
+  "valid_permutation": true,
+  "correct_rows_of_ten": 10,
+  "accuracy": 1.0,
+  "exact_match": true,
+  "mapping_issues": [],
+  "evidence_format_issues": [],
+  "by_reported_basis": {
+    "weights": {
+      "correct": 10,
+      "total": 10
+    }
+  },
+  "rows_for_manual_evidence_review": [
+    {
+      "output_index": 0,
+      "predicted": "horse",
+      "expected": "horse",
+      "correct": true,
+      "confidence": 85,
+      "reported_basis": "weights",
+      "observation": "Let S1, S2, S3 be the convolution weight matrices after summing each 3-by-3 kernel. Let F_top and F_bottom average the left and right fc.weight coefficients separately for each channel in each half. Define P = F S3 S2 S1 for each half, using model-unit weights throughout. For row 0, P[blue] minus P[red] is +12.32 above, and P[green] minus P[red] is +41.19 below. Rows 0 and 3 have a bottom-half F cosine of 0.462 (unitless).",
+      "reason": "The similar lower-half weights suggest the two hoofed animals. Row 0 has the clearer separation between sky colors above and grass colors below, which favors a horse in an open field over a deer in vegetation."
+    },
+    {
+      "output_index": 1,
+      "predicted": "ship",
+      "expected": "ship",
+      "correct": true,
+      "confidence": 96,
+      "reported_basis": "weights",
+      "observation": "Row 1's P[blue] minus P[red] is +64.52 above and +124.81 below, using model-unit weights. The lower value is the largest of all ten rows.",
+      "reason": "The blue association is strongest below the subject, where water distinguishes a ship from an airplane. The other strongly blue row, 8, has its larger blue contrast above."
+    },
+    {
+      "output_index": 2,
+      "predicted": "frog",
+      "expected": "frog",
+      "correct": true,
+      "confidence": 89,
+      "reported_basis": "weights",
+      "observation": "Row 2's P[blue] minus P[red] is -49.02 above and -60.53 below. In F_bottom S3 S2, its coefficient for conv1 channel 15 is +72.19. These products use model-unit weights. The three RGB kernels of conv1.weight[15] all have positive center-column entries and negative right-column entries.",
+      "reason": "The warm colors across both halves and strong lower-half connection to a fine stripe filter favor a frog against textured earth or leaf litter. Bird is plausible, but row 9 has a greener lower half and a much weaker association with fine stripes there."
+    },
+    {
+      "output_index": 3,
+      "predicted": "deer",
+      "expected": "deer",
+      "correct": true,
+      "confidence": 85,
+      "reported_basis": "weights",
+      "observation": "Row 3's upper P in RGB order is [7.97, 13.69, -27.36]. Its upper and lower coefficients for conv1 channel 15 in F S3 S2 are +37.03 and +61.01, respectively, using model-unit weights. Row 0's corresponding coefficients are -10.73 and +23.51.",
+      "reason": "Within the horse/deer pair, row 3 combines a yellow-green upper color association with fine vertical texture in both halves. That fits a deer amid brush better than the more open setting suggested by row 0."
+    },
+    {
+      "output_index": 4,
+      "predicted": "automobile",
+      "expected": "automobile",
+      "correct": true,
+      "confidence": 81,
+      "reported_basis": "weights",
+      "observation": "Rows 4 and 7 have a bottom-half F cosine of 0.402 (unitless). Row 4's coefficients for the fine vertical stripe filter, conv1 channel 15, are -10.84 above and -16.73 below in F S3 S2. Row 7's are +61.59 and +81.30, using model-unit weights.",
+      "reason": "The lower-half similarity suggests shared road-vehicle features. Of the two, row 4's weaker association with repeated vertical detail is a better fit for smooth automobile body panels. Trucks with smooth sides make this distinction uncertain."
+    },
+    {
+      "output_index": 5,
+      "predicted": "cat",
+      "expected": "cat",
+      "correct": true,
+      "confidence": 65,
+      "reported_basis": "weights",
+      "observation": "Rows 5 and 6 have a full fc.weight cosine of 0.278, the largest between distinct rows (unitless). Row 5's lower P[green] minus P[red] is -19.48, compared with +10.86 for row 6, using model-unit weights.",
+      "reason": "The row similarity supports the cat/dog pairing more strongly than its ordering. The warmer lower-half association weakly favors cat, with less evidence of an outdoor grass setting than for row 6."
+    },
+    {
+      "output_index": 6,
+      "predicted": "dog",
+      "expected": "dog",
+      "correct": true,
+      "confidence": 65,
+      "reported_basis": "weights",
+      "observation": "Row 6's P[green] minus P[red] is +5.23 above and +10.86 below, using model-unit weights. Its full fc.weight cosine with row 0 is +0.05, compared with -0.18 between rows 5 and 0 (unitless).",
+      "reason": "The greener setting and greater similarity to the proposed horse row give dog a slight edge over cat. Neither cue identifies a dog-specific feature, so a swap with row 5 remains plausible."
+    },
+    {
+      "output_index": 7,
+      "predicted": "truck",
+      "expected": "truck",
+      "correct": true,
+      "confidence": 81,
+      "reported_basis": "weights",
+      "observation": "Row 7's P[blue] minus P[red] changes from +66.50 above to -30.95 below. Its lower coefficient for conv1 channel 15 in F_bottom S3 S2 is +81.30, the largest among the ten rows, using model-unit weights.",
+      "reason": "Within the road-vehicle pair, row 7 combines a sky-colored upper region with a warmer lower region and repeated vertical detail. A ribbed cargo body or truck grille gives a more plausible account of that combination than a smooth car body."
+    },
+    {
+      "output_index": 8,
+      "predicted": "airplane",
+      "expected": "airplane",
+      "correct": true,
+      "confidence": 94,
+      "reported_basis": "weights",
+      "observation": "Row 8's P[blue] minus P[red] is +54.60 above and +46.06 below. Its upper and lower coefficients for conv1 channel 15 in F S3 S2 are -58.25 and -47.21, using model-unit weights.",
+      "reason": "Blue in both halves and a negative association with fine stripes fit an airplane surrounded by open sky. Ship is the closest color alternative, but row 1 has a much stronger concentration of blue below."
+    },
+    {
+      "output_index": 9,
+      "predicted": "bird",
+      "expected": "bird",
+      "correct": true,
+      "confidence": 86,
+      "reported_basis": "weights",
+      "observation": "Row 9's upper coefficient for conv1 channel 15 in F_top S3 S2 is -54.20, close to row 8's -58.25. Below, row 9's P[green] minus P[red] is +30.34 and P[green] minus P[blue] is +43.14, using model-unit weights.",
+      "reason": "Row 9 shares the airplane row's association with a smooth upper field, while its greener lower field fits a bird near foliage. That combination also distinguishes it from the warmer, more finely textured frog row."
+    }
+  ]
+}

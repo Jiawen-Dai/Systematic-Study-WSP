@@ -1,0 +1,10 @@
+{
+  "release": "548f9d01805f1b6bce25",
+  "release_manifest_sha256": "548f9d01805f1b6bce25979de8d992ef7cb2e5c630bb11cf774f25a53d838865",
+  "dataset_manifest_sha256": "4232830805c6b9a4618e485599061afb10f301697eaa22e72b3d832928d6a05e",
+  "seed": 20261118,
+  "samples": {
+    "fit": 45000,
+    "validation": 5000
+  }
+}

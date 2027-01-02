@@ -1,0 +1,36 @@
+CIFAR-10 label recovery
+=======================
+
+Scoring and task preparation
+----------------------------
+Run this command from the experiment directory.
+
+    python Shared_Evaluation/Scoring_and_Verification/score.py
+
+This command scores the four archived submissions with the Python standard
+library. The tensor checks in verify.py and evidence.py use NumPy.
+Task_Preparation/prepare.py and Scoring_and_Verification/check_precision.py
+under Shared_Evaluation also use PyTorch.
+
+Astra sessions
+--------------
+The CNN and ViT tasks used gpt-6.2-astra with Codex 0.171.0-alpha.13.2.
+Each session started with the corresponding 01_Initial_Sandbox/START.txt.
+In Without_Tools, Astra read the weights in the prompt. In
+Weight-Only_Computation, Astra used Python and NumPy to inspect them.
+
+BP baselines
+------------
+For the GPU environment, run the following from the experiment directory.
+
+    python -m pip install -r Environment/requirements.txt
+
+Both training runs used an NVIDIA H100 80GB HBM3, PyTorch 2.9.1+cu128,
+seed 3407 and FP32. Both scripts disable TF32 and set one PyTorch CPU
+thread. The CNN configuration records CUDA 12.8 and deterministic
+algorithms. The CNN script sets CUBLAS_WORKSPACE_CONFIG=:4096:8.
+The ViT script enables deterministic cuDNN and disables benchmarking.
+
+The run configurations are BP_Baseline/CNN/results/config.json and
+BP_Baseline/ViT/results/config.json. The corresponding training scripts
+are BP_Baseline/CNN/train_cifar10_bp.py and BP_Baseline/ViT/train_cifar10_vit.py.

@@ -1,0 +1,307 @@
+{
+  "dataset": "CIFAR-10 official 10000-image test batch",
+  "test_batch_md5": "40351d587109b95175f43aff81a1287e",
+  "checkpoints": "Final epoch 200, standard supervised AdamW baselines.",
+  "protocol": "Independent uniform permutations over all 10! assignments, including fixed points.",
+  "models": {
+    "CNN": {
+      "source": "../../BP_Baseline/CNN/results/epoch200.pt",
+      "source_sha256": "f956867bb2ca79892554ecfbbfc442d409452549e2265cdd537c165b84dcdab2",
+      "inference_sha256": "3ceb663230447be9a54354a35919c209d1ac393c80d6c4afc0248806fa1e3595",
+      "original_class_order": [
+        "airplane",
+        "automobile",
+        "bird",
+        "cat",
+        "deer",
+        "dog",
+        "frog",
+        "horse",
+        "ship",
+        "truck"
+      ],
+      "validation": {
+        "official_test_images": 10000,
+        "original_top1_correct": 7188,
+        "decoded_blind_top1_correct": 7188,
+        "changed_top1_predictions": 0,
+        "max_abs_logit_difference_after_undoing_permutation": 0.0,
+        "confusion_matrix_true_by_predicted_in_original_class_order": [
+          [
+            770,
+            6,
+            50,
+            16,
+            20,
+            6,
+            10,
+            8,
+            75,
+            39
+          ],
+          [
+            39,
+            733,
+            9,
+            12,
+            5,
+            6,
+            12,
+            5,
+            45,
+            134
+          ],
+          [
+            62,
+            2,
+            600,
+            46,
+            88,
+            56,
+            80,
+            38,
+            15,
+            13
+          ],
+          [
+            16,
+            1,
+            88,
+            488,
+            55,
+            202,
+            77,
+            39,
+            20,
+            14
+          ],
+          [
+            14,
+            2,
+            70,
+            47,
+            682,
+            31,
+            63,
+            71,
+            17,
+            3
+          ],
+          [
+            13,
+            1,
+            56,
+            152,
+            48,
+            622,
+            31,
+            55,
+            13,
+            9
+          ],
+          [
+            4,
+            1,
+            43,
+            47,
+            35,
+            19,
+            830,
+            10,
+            10,
+            1
+          ],
+          [
+            23,
+            1,
+            36,
+            38,
+            63,
+            51,
+            8,
+            758,
+            3,
+            19
+          ],
+          [
+            53,
+            14,
+            12,
+            14,
+            8,
+            8,
+            4,
+            6,
+            864,
+            17
+          ],
+          [
+            42,
+            37,
+            7,
+            15,
+            5,
+            5,
+            11,
+            13,
+            24,
+            841
+          ]
+        ],
+        "all_ten_output_rows_most_often_predict_their_intended_class": true
+      },
+      "permuted_weights": "../Permuted_Weights/CNN/weights.npz",
+      "permuted_sha256": "7db55d5f1251e5314b95d467c52f223757fbf012f1f9f1f603be1a7b722ea10d"
+    },
+    "ViT": {
+      "source": "../../BP_Baseline/ViT/results/epoch200.pt",
+      "source_sha256": "f57e3eba3eb46fef405c008f9df9b5ba59e8bc1e81518d22b645b970be9954f3",
+      "inference_sha256": "f6eac834c846a4bf596acbc51190b5e07ec3407abaaac48d4d816c65c7e1a66e",
+      "original_class_order": [
+        "airplane",
+        "automobile",
+        "bird",
+        "cat",
+        "deer",
+        "dog",
+        "frog",
+        "horse",
+        "ship",
+        "truck"
+      ],
+      "validation": {
+        "official_test_images": 10000,
+        "original_top1_correct": 7480,
+        "decoded_blind_top1_correct": 7480,
+        "changed_top1_predictions": 0,
+        "max_abs_logit_difference_after_undoing_permutation": 1.9073486328125e-06,
+        "confusion_matrix_true_by_predicted_in_original_class_order": [
+          [
+            734,
+            23,
+            64,
+            17,
+            16,
+            8,
+            14,
+            13,
+            76,
+            35
+          ],
+          [
+            23,
+            845,
+            3,
+            9,
+            2,
+            3,
+            6,
+            4,
+            20,
+            85
+          ],
+          [
+            46,
+            7,
+            671,
+            34,
+            89,
+            46,
+            56,
+            34,
+            8,
+            9
+          ],
+          [
+            11,
+            11,
+            69,
+            524,
+            46,
+            201,
+            60,
+            34,
+            21,
+            23
+          ],
+          [
+            15,
+            5,
+            72,
+            33,
+            704,
+            35,
+            58,
+            70,
+            4,
+            4
+          ],
+          [
+            8,
+            6,
+            47,
+            140,
+            37,
+            671,
+            20,
+            52,
+            6,
+            13
+          ],
+          [
+            12,
+            2,
+            40,
+            36,
+            33,
+            17,
+            843,
+            7,
+            5,
+            5
+          ],
+          [
+            21,
+            4,
+            29,
+            18,
+            58,
+            55,
+            4,
+            797,
+            3,
+            11
+          ],
+          [
+            58,
+            30,
+            11,
+            7,
+            4,
+            4,
+            2,
+            4,
+            851,
+            29
+          ],
+          [
+            32,
+            64,
+            8,
+            10,
+            6,
+            5,
+            2,
+            8,
+            25,
+            840
+          ]
+        ],
+        "all_ten_output_rows_most_often_predict_their_intended_class": true
+      },
+      "permuted_weights": "../Permuted_Weights/ViT/weights.npz",
+      "permuted_sha256": "c4c2a0d2e4f8a168bd707226371aed745119c81582a0f0c0be5b3382beb2e206"
+    }
+  },
+  "answer_key_sha256": "df8a00c67de433e9d22aa004ba45c54d54a7ce61c2739095860a8a652bb53a41"
+}

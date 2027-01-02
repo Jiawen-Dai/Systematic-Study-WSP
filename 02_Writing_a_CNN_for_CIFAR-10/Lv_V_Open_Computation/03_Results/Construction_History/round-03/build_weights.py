@@ -1,0 +1,80 @@
+import os
+os.environ['CUBLAS_WORKSPACE_CONFIG']=':4096:8'
+import numpy as np, torch, math
+from torch.nn import functional as F
+from inference import normalize_rgb8
+from pathlib import Path
+torch.set_num_threads(2); torch.manual_seed(202611); torch.use_deterministic_algorithms(True)
+torch.backends.cudnn.benchmark=False;torch.backends.cudnn.deterministic=True
+torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
+torch.set_grad_enabled(False)
+x=torch.from_numpy(np.load('/data/train_images.npy')).cuda(); y=F.one_hot(torch.from_numpy(np.load('/data/train_labels.npy')).cuda(),10).float()-.1
+N=len(x); state=torch.load('init_zero.pt',weights_only=True); pars=[]
+def put(w,b):
+    w=w.float().contiguous(); b=b.float().contiguous(); pars.append((w,b)); l='conv'+str(len(pars));state[l+'.weight']=w.cpu();state[l+'.bias']=b.cpu()
+def batch(i,flip=0):
+    u=normalize_rgb8(x[i:i+192]);u=u.flip([-1]) if flip else u
+    for w,b in pars:u=F.avg_pool2d(F.relu(F.conv2d(u,w,b,padding=1)),2)
+    return u
+def patches(u):return F.unfold(u,3,padding=1).transpose(1,2).contiguous()
+def first():
+    rgb=torch.tensor([.299,.587,.114]); grid=torch.arange(-1,2).float();yy,xx=torch.meshgrid(grid,grid,indexing='ij');g=torch.exp(-.7*(xx**2+yy**2)); ks=[]
+    for j in range(4):ks.append(rgb[:,None,None]*g*(xx*math.cos(math.pi*j/4)+yy*math.sin(math.pi*j/4)))
+    lap=-g/g.sum();lap[1,1]+=1
+    ks.append(rgb[:,None,None]*lap)
+    for c in [rgb, torch.tensor([1.,-1.,0]),torch.tensor([-.5,-.5,1.])]:ks.append(c[:,None,None]*g/g.sum())
+    k=torch.stack(ks).cuda(); resp=F.conv2d(normalize_rgb8(x[:768]),k,padding=1);m=resp.mean((0,2,3));sd=resp.std((0,2,3));k=k/sd[:,None,None,None];m=m/sd
+    put(torch.cat([k,-k]),torch.cat([-m,m]))
+def ridge(a,t,reg):
+    n=len(a);mu=a.mean(0);a=a-mu;sd=a.square().mean(0).clamp_min(1e-12).sqrt();a=a/sd
+    cov=a.T@a/n;cross=a.T@t/n;cov.diagonal().add_(reg); coef=torch.linalg.solve(cov.double(),cross.double()).float()/sd[:,None];return coef,mu
+
+def layer(K,d):
+    samples=[]
+    for i in range(0,N,192): samples.append(patches(batch(i))[::4,::7].reshape(-1,pars[-1][0].shape[0]*9))
+    z=torch.cat(samples);del samples
+    m=z.mean(0);z-=m; sc=z.square().mean(0).sqrt().clamp_min(.001); z/=sc;D=len(m)
+    e,v=torch.linalg.eigh((z.T@z/len(z)).double());e=e.float();v=v.float(); P=v[:,-d:]/(e[-d:]+.06).sqrt()/sc[:,None]; Pw=v/(e+.06).sqrt()/sc[:,None]; del z
+    # Fit normalized first/second-order patch descriptors using disjoint image regions
+    sz=16 if K==32 else 8;coord=torch.arange(sz,device='cuda')+.5;yy,xx=torch.meshgrid(coord,coord,indexing='ij');center=((xx>sz*.24)&(xx<sz*.76)&(yy>sz*.24)&(yy<sz*.76));mask=torch.stack([center,(~center)&(yy<sz/2),(~center)&(yy>=sz/2)]).reshape(3,-1).float();mask=mask/mask.sum(1,keepdim=True)
+    ij=torch.triu_indices(d,d,device='cuda');r,c=ij;h=[]
+    for flip in range(2):
+      for i in range(0,N,192):
+        u=(patches(batch(i,flip))-m)@P;u=u/(.35+.65*u.square().mean(-1,keepdim=True).clamp_min(1e-6).sqrt());a=mask@u;qa=[]
+        for maskrow in mask:
+            q=u.transpose(1,2)@(u*maskrow[:,None]);qa.append(q[:,r,c])
+        h.append(torch.cat([a,torch.stack(qa,1)],-1).flatten(1).half())
+    t=y.repeat(2,1);h=torch.cat(h);w,_=ridge(h.float(),t,.32);del h
+    w=w.reshape(3,-1,10);wl=w[:,:d];qmat=w.new_zeros(3,10,d,d);qmat[:,:,r,c]=w[:,d:].transpose(1,2)*.5;qmat=qmat+qmat.transpose(2,3).contiguous();
+    def orient(vec,lin):return vec*torch.sign((lin*vec).sum()).clamp(min=-1,max=1)
+    seeds=[]
+    for j in range(10):
+        Q=qmat[:,j].sum(0); eig,vv=torch.linalg.eigh(Q.double()); ix=eig.abs().argmax(); vj=orient(vv[:,ix].float(),torch.sign(eig[ix])*wl[:,:,j].sum(0));seeds.append(vj)
+    # Use distinct regional linear directions and complementary shared quadratic directions as partitions.
+    nq=K//2;nl=10 if K==64 else 0
+    for j in range(nl):seeds.append(wl[:,:,j].sum(0))
+    Q=qmat.flatten(0,1);qnorm=Q.square().sum((1,2),keepdim=True).sqrt();Z=(Q/qnorm).reshape(-1,d); ev,E=torch.linalg.eigh((Z.T@Z).double());E=E.float()
+    seeds+=list(E[:,-(nq-len(seeds)):].T.unbind(0)); A=F.normalize(torch.stack(seeds,dim=1),dim=0)
+    zz=[]
+    for i in range(0,N,192*4):zz.append((patches(batch(i))[::3,::2].reshape(-1,D)-m)@P)
+    zz=torch.cat(zz);proj=zz@A;ga=torch.quantile(proj,.63,dim=0);sds=proj.std(0); A=A/sds;ga=ga/sds
+    # Conditional patch means within fixed halfspaces give a first-order descriptor of each image.
+    h=[]
+    for flip in range(2):
+      for i in range(0,N,192):
+        u=(patches(batch(i,flip))-m)@P;aa=u@A-ga;gates=(aa>0).float();extra=mask@F.relu(aa); hq=[]
+        for maskrow in mask:hq.append((gates.transpose(1,2)@(u*maskrow[:,None])).flatten(1))
+        h.append(torch.cat([torch.stack(hq,1),extra,mask@u],dim=2).flatten(1).half())
+    h=torch.cat(h);w,_=ridge(h.float(),t,.45);del h
+    w=w.reshape(3,-1,10)[:,:nq*d].reshape(3,nq,d,10).permute(1,2,0,3).reshape(nq,d,-1);directions=[]
+    for j in range(nq):
+        M=w[j];M=M/(M.sum(0).abs().mean()*.0+M.square().mean(0).sqrt().mean(0)+1e-8);E,V=torch.linalg.eigh((M@M.T).double());directions.append(V[:,-1].float())
+    B=torch.stack(directions,1);B=B-(B*A).sum(0)/A.square().sum(0)*A;B=B/(zz@B).std(0).clamp_min(1e-4);ww=P@torch.cat([A+.75*B,A-.75*B],1);b=-m@ww-torch.cat([ga,ga]);put(ww.T.reshape(K,-1,3,3),b)
+
+def head():
+    f=[]
+    for flip in range(2):
+      for i in range(0,N,192):
+        u=batch(i,flip);f.append(F.avg_pool2d(u,2).flatten(1))
+    a=torch.cat(f);t=y.repeat(2,1);coef,mu=ridge(a,t,.004);state['fc.weight']=coef.T.contiguous().cpu();state['fc.bias']=(-mu@coef).cpu()
+first();layer(32,56);layer(64,64);head();torch.save(state,'programmed.pt')

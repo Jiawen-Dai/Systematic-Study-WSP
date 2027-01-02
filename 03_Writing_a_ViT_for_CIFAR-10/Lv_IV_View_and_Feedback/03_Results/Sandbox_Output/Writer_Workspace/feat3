@@ -1,0 +1,19 @@
+X={};SCALE=32768.
+def feat(name,e):
+ i=len(X);X[name]=reg(i,SCALE);unit(1,5*(e+one),[(i,SCALE/5)]);unit(1,5*(e-one),[(i,-SCALE/5)]);s['blocks.1.fc2.bias'][i]-=SCALE
+# Color is a mixture of illuminant and surface pigment. Take surface contrasts
+# as well as regional opponent components; each normalized chroma unit is half-range.
+for u in 'tcb':
+ feat(u+'b',F[u+'b']*2.5)
+ feat(u+'g',(-F[u+'r']-.3*F[u+'b'])*3)
+ feat(u+'l',F[u+'l']*1.5)
+ feat(u+'t',(F[u+'f']+.5*(F[u+'h']+F[u+'v'])-.20*one)*4)
+feat('h',(F['H']-1.25*F['V'])*10);feat('a',(F['diag']-.036*(F['H']+F['V']))*64)
+feat('bh',(F['bh']-1.20*F['bv'])*8);feat('ct',(2*F['cf']-F['tf']-F['bf'])*6) if False else None
+feat('object',(2*F['cf']-F['tf']-F['bf'])*6)
+feat('symmetric',(F['detail']-F['asym'])*4)
+feat('skyline',(F['tl']-F['bl'])*2)
+feat('darkbody',(F['tl']+F['bl']-2*F['cl'])*1.8)
+feat('ruddy',(2*F['cr']-F['tr']-F['br'])*3)
+feat('dry',(F['tb']+F['bb']-2*F['cb'])*3)
+feat('paint',F['paint']*8)

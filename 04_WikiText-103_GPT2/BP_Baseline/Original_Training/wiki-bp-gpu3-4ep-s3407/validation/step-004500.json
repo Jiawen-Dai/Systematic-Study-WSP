@@ -1,0 +1,8 @@
+{
+  "split": "validation",
+  "step": 4500,
+  "body_sha256": "02fa1df3bb0a699a413886e72655e5f9854a50acfae92ccf39a740b698820889",
+  "token_sha256": "0df34284d53d07797b538755c0124374e94b82ed6a3002a514bbee2f0acb2f4a",
+  "ppl": 35.3085575303416,
+  "scored_tokens": 251047
+}

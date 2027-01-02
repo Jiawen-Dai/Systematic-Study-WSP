@@ -1,0 +1,171 @@
+{
+  "metric": "official ReCoRD exact match",
+  "group_definition": "Any gold surface form immediately follows the final word before the blank in a passage line, after NFKC, case folding and Unicode word normalization. The label is used for analysis only.",
+  "articles": 7481,
+  "replicates": 2000,
+  "seed": 20261202,
+  "interval_method": "95% paired percentile bootstrap resampling articles jointly for the two groups and all four comparisons. Each question has equal weight.",
+  "groups": {
+    "seen": {
+      "n": 1426,
+      "models": {
+        "R20": {
+          "correct": 623,
+          "em_pct": 43.688639551192146
+        },
+        "BP100": {
+          "correct": 319,
+          "em_pct": 22.370266479663396
+        },
+        "BP101": {
+          "correct": 315,
+          "em_pct": 22.08976157082749
+        },
+        "R8": {
+          "correct": 541,
+          "em_pct": 37.9382889200561
+        },
+        "BP298": {
+          "correct": 464,
+          "em_pct": 32.53856942496493
+        },
+        "BP299": {
+          "correct": 468,
+          "em_pct": 32.81907433380084
+        }
+      }
+    },
+    "unseen": {
+      "n": 8574,
+      "models": {
+        "R20": {
+          "correct": 2001,
+          "em_pct": 23.337998600419873
+        },
+        "BP100": {
+          "correct": 1400,
+          "em_pct": 16.328434802892467
+        },
+        "BP101": {
+          "correct": 1385,
+          "em_pct": 16.15348728714719
+        },
+        "R8": {
+          "correct": 2212,
+          "em_pct": 25.7989269885701
+        },
+        "BP298": {
+          "correct": 2035,
+          "em_pct": 23.734546302775833
+        },
+        "BP299": {
+          "correct": 2023,
+          "em_pct": 23.594588290179612
+        }
+      }
+    }
+  },
+  "paired": {
+    "R20-BP100": {
+      "seen": {
+        "net_correct": 304,
+        "difference_pp": 21.31837307152875,
+        "ci95_pp": [
+          17.977346839841044,
+          24.61775426933502
+        ]
+      },
+      "unseen": {
+        "net_correct": 601,
+        "difference_pp": 7.0095637975274085,
+        "ci95_pp": [
+          5.962212024253003,
+          8.084979303938375
+        ]
+      },
+      "seen_minus_unseen": {
+        "difference_pp": 14.30880927400134,
+        "ci95_pp": [
+          10.850810102373524,
+          17.835401298928616
+        ]
+      }
+    },
+    "R20-BP101": {
+      "seen": {
+        "net_correct": 308,
+        "difference_pp": 21.598877980364655,
+        "ci95_pp": [
+          18.088503142536833,
+          24.966127638066848
+        ]
+      },
+      "unseen": {
+        "net_correct": 616,
+        "difference_pp": 7.184511313272685,
+        "ci95_pp": [
+          6.135912242140501,
+          8.24653435377333
+        ]
+      },
+      "seen_minus_unseen": {
+        "difference_pp": 14.41436666709197,
+        "ci95_pp": [
+          10.89088956384387,
+          17.9061877130741
+        ]
+      }
+    },
+    "R8-BP298": {
+      "seen": {
+        "net_correct": 77,
+        "difference_pp": 5.399719495091164,
+        "ci95_pp": [
+          2.7979147607697703,
+          8.116307601707803
+        ]
+      },
+      "unseen": {
+        "net_correct": 177,
+        "difference_pp": 2.0643806857942617,
+        "ci95_pp": [
+          1.1556730709259462,
+          2.9976761089960866
+        ]
+      },
+      "seen_minus_unseen": {
+        "difference_pp": 3.335338809296902,
+        "ci95_pp": [
+          0.523889836627374,
+          6.117459280609782
+        ]
+      }
+    },
+    "R8-BP299": {
+      "seen": {
+        "net_correct": 73,
+        "difference_pp": 5.119214586255259,
+        "ci95_pp": [
+          2.445780338479932,
+          7.803971291297946
+        ]
+      },
+      "unseen": {
+        "net_correct": 189,
+        "difference_pp": 2.2043386983904827,
+        "ci95_pp": [
+          1.3232556649842078,
+          3.089022284333967
+        ]
+      },
+      "seen_minus_unseen": {
+        "difference_pp": 2.9148758878647762,
+        "ci95_pp": [
+          0.19959758368754443,
+          5.665445798404054
+        ]
+      }
+    }
+  },
+  "full_summary_sha256": "f804a0b3bd07d463c6d0e7cebb65fcf10580b27eca92babbcef8a1dd70628cb2"
+}

@@ -1,0 +1,6 @@
+{
+  "job": "r20-full",
+  "configuration": "../../02_Training_Configuration/launch.json",
+  "written_body": "../../../Lv_IV_View_and_Feedback/03_Results/Final_Weights/body.f32",
+  "script": "../../01_Training_Code/train_written_full.py"
+}

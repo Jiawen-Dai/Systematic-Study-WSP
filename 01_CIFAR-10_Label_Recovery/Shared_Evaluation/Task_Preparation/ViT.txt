@@ -1,0 +1,16 @@
+Input is a 32 by 32 RGB image in channel-first order. The original preprocessing divided each byte value by 127.5 and subtracted one.
+
+patch is a learned 4 by 4 convolution with stride 4, no padding, 3 input channels, 32 output channels and a bias. Its weights use (output channel, input channel, kernel row, kernel column). The 8 by 8 patch grid becomes 64 tokens in row-major order.
+
+Each token receives a fixed 32-dimensional position encoding. Its first 16 entries encode the row and the remaining 16 encode the column. For coordinate u in 0 through 7 and j in 0 through 7, the entries at axis positions 2*j and 2*j+1 are sin(u * 10000^(-j/8)) and cos(u * 10000^(-j/8)).
+
+Three pre-LayerNorm transformer blocks operate at width 32. The block keys are blocks.0, blocks.1 and blocks.2. All affine layers have biases, linear weights use (output, input) and LayerNorm uses epsilon 1e-5.
+
+  Attention    norm1, then one qkv linear map (96, 32). The first 32 rows
+               are queries, the next 32 keys and the final 32 values. Each
+               group contains four consecutive heads of width 8. Attention
+               is unmasked scaled dot-product attention with scale 1/sqrt(8).
+               The concatenated outputs pass through proj, then a residual add.
+  MLP          norm2, fc1 (56, 32), GELU, fc2 (32, 56), then a residual add.
+
+After the third block, norm is applied separately to each token. All 64 normalized tokens are averaged. There is no class token. The classifier is head.weight of shape (10, 32) and head.bias of shape (10,). Each output logit is the dot product of its row and the pooled representation, plus its own bias.

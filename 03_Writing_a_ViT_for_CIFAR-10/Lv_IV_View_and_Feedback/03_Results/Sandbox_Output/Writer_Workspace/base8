@@ -1,0 +1,112 @@
+import torch,math
+from inference import position_encoding
+s=torch.load('init_zero.pt',map_location='cpu',weights_only=True)
+for k in s:
+ if '.norm' in k and k.endswith('weight') or k=='norm.weight': s[k].fill_(2**18)
+ref=29
+s['patch.bias']-=position_encoding()[0].mean(0)
+s['patch.bias'][30]+=2**20;s['patch.bias'][31]-=2**20
+D=torch.eye(33);one=D[-1]
+def raw(i):return D[i]-D[ref]
+def reg(i,g):return raw(i)/g
+P=[*range(4,16),*range(20,29)]
+def p(i):return reg(P[i],16)
+def coord(i):return raw(i)+one*(position_encoding()[0,:,i].mean()-position_encoding()[0,:,ref].mean()+position_encoding()[0,:,ref].mean()) # ref centered so add i's mean
+axes=[0,16]
+def sin(a,k,o=0):
+ f=[1.,10**-.5][k];return coord(a+2*k)*math.cos(f*o)-coord(a+2*k+1)*math.sin(f*o)
+def cos(a,k,o=0):
+ f=[1.,10**-.5][k];return coord(a+2*k+1)*math.cos(f*o)+coord(a+2*k)*math.sin(f*o)
+def wmat(name,row,e):
+ s[name+'.weight'][row]=e[:32];s[name+'.bias'][row]=e[32]
+def att(b,h,qk,vs,projs):
+ pre=f'blocks.{b}.'
+ for i,(q,k) in enumerate(qk):
+  wmat(pre+'qkv',8*h+i,q*math.sqrt(8));wmat(pre+'qkv',32+8*h+i,k)
+ for i,v in enumerate(vs):
+  wmat(pre+'qkv',64+8*h+i,v)
+  for dest,sc in projs[i]: s[pre+'proj.weight'][dest,8*h+i]+=sc
+used=[0]*3
+def unit(b,e,dests):
+ n=used[b];assert n<56,(b,n);used[b]+=1;pre=f'blocks.{b}.';wmat(pre+'fc1',n,e)
+ for i,sc in dests:s[pre+'fc2.weight'][i,n]+=sc
+# Convolution descriptors; R,G,B input [-1,1].
+Y=torch.tensor([.27,.54,.19]); Red=torch.tensor([1.,-1.,0.]); Blue=torch.tensor([-.5,-.5,1.]); mask=torch.ones(4,4);Haar=torch.tensor([-1.,-1,1,1]);fine=torch.tensor([-1.,1,-1,1]);dct2=torch.tensor([1.,-1,-1,1]);ones=torch.ones(4)
+filters=[(Y,mask),(Red,mask),(Blue,mask),(Y,torch.outer(Haar,ones)),(Y,torch.outer(ones,Haar)),(Y,torch.outer(Haar,Haar)),(Y,torch.outer(fine,ones)),(Y,torch.outer(ones,fine)),(Y,torch.outer(dct2,Haar)),(Y,torch.outer(Haar,dct2))]
+for i,(col,filt) in enumerate(filters):s['patch.weight'][P[i]]=col[:,None,None]*filt
+# Directional local sampling and row/column border contexts.
+for h in range(4):
+ qk=[]
+ for a,o in [(0,-1 if h==1 else 0),(16,-1 if h==0 else 0)]:
+  if h==2 and a==16 or h==3 and a==0:
+   qk.append((one,-4*cos(a,1,3.5)));continue
+  for k,st in enumerate([5.,16.]):qk.extend([(st*sin(a,k,-o),sin(a,k)),(st*cos(a,k,-o),cos(a,k))])
+ inds=[[10],[11],[12,13,14],[15,16,17]][h];att(0,h,qk,[p(i) for i in range(len(inds))],[[(P[t],16.)] for t in inds])
+# p0..p2 color basis. p3/4 principal axis, p5 fine-scale contrast.
+# p6 and p7 color distance to horizontal and vertical ends, p8 axiality.
+for i in range(3,12):
+ unit(0,p(i)+8*one,[(P[i],-16.)]);s['blocks.0.fc2.bias'][P[i]]+=16.*8
+
+def mag(e,i,c):
+ for sg in [-1,1]:unit(0,120*sg*e,[(P[i],16*c/120)])
+mag(p(3),3,1.5);mag(p(0)-p(11),3,.5);mag(p(4),4,1.5);mag(p(0)-p(10),4,.5)
+for i in [5,6,7,8,9]:mag(p(i),5,[.6,.8,.8,.5,.5][i-5])
+for dst,i in [(6,12),(7,15)]:
+ for j,w in enumerate([1,.35,.35]):mag(p(j)-p(i+j),dst,w)
+for z,w in [(p(3)+p(4),.7071),(p(3)-p(4),.7071),(p(3),-1),(p(4),-1)]:mag(z,8,w)
+mag(p(1),9,1);mag(p(2),9,1)
+unit(0,50*(-p(1)-.25*p(2)),[(P[10],16/50)])
+unit(0,40*(p(1)-.18*one),[(P[11],16/40)])
+# Duplicate signed gradient for coherent row-edge measurement. p(18) and p(19) are vacant.
+for j,delta in [(18,p(0)-p(11)),(19,p(0)-p(10))]:
+ unit(0,delta+4*one,[(P[j],16.)]);s['blocks.0.fc2.bias'][P[j]]-=64.
+# Context-dependent second block. Allocate fresh values on scratch 12..20,
+# and use affine combinations for relative contrast at each token.
+def puthead(h,qk,values,start):att(1,h,qk,values,[[(P[start+j],256)] for j in range(len(values))])
+def r(i):return reg(P[i],256)
+rough=p(3)+p(4)+p(5)
+puthead(0,[],[p(0),rough],12)
+# near-side luma/texture on same row
+qk=[(one,-4*cos(16,1,3.5))]+[(6*fn(0,1),fn(0,1)) for fn in [sin,cos]]
+puthead(1,qk,[p(0),rough],14)
+# local surround
+qk=[(3*fn(a,1),fn(a,1)) for a in [0,16] for fn in [sin,cos]]
+puthead(2,qk,[p(0),rough],16)
+# Mean signed two-patch derivative along a row; incoherent contrast cancels.
+qk=[(6*fn(0,k),fn(0,k)) for k in [0,1] for fn in [sin,cos]];puthead(3,qk,[p(18)],20)
+# local clipped measurements to be pooled spatially in block 3.
+Z={};gx=2048.
+def zfeat(name,e,lo=-1.,hi=1.):
+ i=len(Z);Z[name]=reg(P[i],gx);unit(1,5*(e-lo*one),[(P[i],gx/5)]);unit(1,5*(e-hi*one),[(P[i],-gx/5)]);s['blocks.1.fc2.bias'][P[i]]+=lo*gx
+# Soft histograms on chroma, brightness and roughness. Opposite halves
+# cannot both carry mass; a remaining middle bin is implicit.
+for name,e in [('bp',3*p(2)),('bm',-3*p(2)),('rp',4*p(1)),('rm',-4*p(1)),('lp',1.6*p(0)),('lm',-1.6*p(0))]:zfeat(name,e,0,1)
+zfeat('smooth',1.2*one-5*rough,0,1);zfeat('sharp',2.5*rough-.6*one,0,1)
+zfeat('h',8*(p(3)-p(4)));zfeat('axis',70*p(8));zfeat('layer',3*(p(7)-p(6)))
+zfeat('focus',4*(rough-r(13)));zfeat('torso',3*(r(14)-p(0)))
+zfeat('fur',10*(p(5)-.25*(p(3)+p(4))))
+zfeat('leg',7*p(4)-5*p(3)+5*(cos(0,1,5.5)-one),0,1)
+# Soft spatial masks for a local signed contrast, declining to zero as
+# the gate moves outside its elliptical receptive field.
+def masked(name,items):
+ i=len(Z);Z[name]=reg(P[i],gx)
+ for v,gate,weight in items:
+  for sg in [-1,1]:unit(1,6*(sg*v+gate),[(P[i],weight*sg*gx/6)])
+val=3*(r(16)-p(0));Gx=lambda pos:cos(16,1,pos)-one;Gy=lambda pos:cos(0,1,pos)-one
+masked('wheel',[(val,5*Gx(x)+7*Gy(5.6),2.5) for x in [1.5,5.5]])
+# Signed-vs-unsigned directional coherence with a random-sign 1/sqrt(8) null.
+def abs_sum(name,terms):
+ i=len(Z);Z[name]=reg(P[i],gx)
+ for e,w in terms:
+  for sg in [-1,1]:unit(1,40*sg*e,[(P[i],gx*w/40)])
+abs_sum('coherent',[(r(20),4),(p(18),-4/math.sqrt(8))])
+abs_sum('contrast',[(p(0)-r(12),1)])
+# Underbody signal: unusually dark lower-middle band, brightest just beneath.
+masked('bodyline',[(val,6*Gy(5.35),2.5),(-val,8*Gy(7.),2.5)])
+G=32768.;X={}
+def pool(h,exprs,start,key):
+ vs=[v for name,v in exprs];att(2,h,[(one,key)] if key is not None else [],vs,[[(start+j,G)] for j in range(len(vs))]);
+ for j,(q,v) in enumerate(exprs):X[q]=reg(start+j,G)
+pool(0,[(k,Z[k]) for k in ['h','axis','layer','wheel','coherent','contrast','bodyline','fur']],0,None)
+for h,(u,key) in enumerate([('t',8*cos(0,1,.3)-2*cos(16,1,3.5)),('c',5*cos(0,1,3.75)+5*cos(16,1,3.5)),('b',9*cos(0,1,6.8))]):
+ v=[(u+k,Z[k]) for k in ['bp','bm','rp','rm']]+[(u+'l',Z['lp']-Z['lm']),(u+'tex',Z['sharp']-Z['smooth']),(u+'focus',Z['focus']+.35*Z['fur'])];pool(1+h,v,8+h*7,key)

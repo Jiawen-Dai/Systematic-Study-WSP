@@ -1,0 +1,377 @@
+{
+  "format": 1,
+  "archives": {
+    "CIFAR10_Data.zip": {
+      "size": 168480825,
+      "sha256": "8829b179042e17e5c5b375733c7c68854a41b8f06a0ffeec1d714620098f01c0",
+      "files": {
+        "Shared_Data/cifar-10-batches-py/data_batch_1": {
+          "size": 31035704,
+          "sha256": "54636561a3ce25bd3e19253c6b0d8538147b0ae398331ac4a2d86c6d987368cd"
+        },
+        "Shared_Data/cifar-10-batches-py/data_batch_2": {
+          "size": 31035320,
+          "sha256": "766b2cef9fbc745cf056b3152224f7cf77163b330ea9a15f9392beb8b89bc5a8"
+        },
+        "Shared_Data/cifar-10-batches-py/data_batch_3": {
+          "size": 31035999,
+          "sha256": "0f00d98ebfb30b3ec0ad19f9756dc2630b89003e10525f5e148445e82aa6a1f9"
+        },
+        "Shared_Data/cifar-10-batches-py/data_batch_4": {
+          "size": 31035696,
+          "sha256": "3f7bb240661948b8f4d53e36ec720d8306f5668bd0071dcb4e6c947f78e9682b"
+        },
+        "Shared_Data/cifar-10-batches-py/data_batch_5": {
+          "size": 31035623,
+          "sha256": "d91802434d8376bbaeeadf58a737e3a1b12ac839077e931237e0dcd43adcb154"
+        },
+        "Shared_Data/cifar-10-batches-py/test_batch": {
+          "size": 31035526,
+          "sha256": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831"
+        }
+      }
+    },
+    "CIFAR10_Sandboxes.zip": {
+      "size": 565648984,
+      "sha256": "b034b9554272b66dc95185076eaeb1f692b81dee1cecb0de233a8a6577005660",
+      "files": {
+        "02_Writing_a_CNN_for_CIFAR-10/Lv_IV_View_and_Feedback/01_Initial_Sandbox/CIFAR10-Direct-Weights.zip": {
+          "size": 141408847,
+          "sha256": "1d6805107cdee20ffed49ad66e7857f675d8ada5418fbb73b87d2ee1e1ff2220"
+        },
+        "02_Writing_a_CNN_for_CIFAR-10/Lv_V_Open_Computation/01_Initial_Sandbox/CIFAR10-Open-Compute.zip": {
+          "size": 141406905,
+          "sha256": "819a575228f4e2dbc47a8ee826e8fe5c848112e617f3554f11b6a20494d00ac3"
+        },
+        "03_Writing_a_ViT_for_CIFAR-10/Lv_IV_View_and_Feedback/01_Initial_Sandbox/CIFAR10-ViT3-Direct.zip": {
+          "size": 141415900,
+          "sha256": "8df6b1f41be1ab234ce62bb7a4b121731599f464795a9c2f3070099620fc09fb"
+        },
+        "03_Writing_a_ViT_for_CIFAR-10/Lv_V_Open_Computation/01_Initial_Sandbox/CIFAR10-ViT3-Open.zip": {
+          "size": 141416242,
+          "sha256": "1fd4cceee7621b6b8b63efe63ade88e80fc71005f14475a1512a8e820573154d"
+        }
+      }
+    },
+    "WikiText_Data.zip": {
+      "size": 528541035,
+      "sha256": "e16429379b512dff000350feea6be66b17a8d359f7f669e77fa640b94995e412",
+      "files": {
+        "04_WikiText-103_GPT2/Frozen_Embeddings_and_Data/v2/frozen/wte.npy": {
+          "size": 154389632,
+          "sha256": "fa7e7f5f2ea351092c6949e302687fe22e707076f38ea7e8de98632cceb73d68"
+        },
+        "04_WikiText-103_GPT2/Frozen_Embeddings_and_Data/v2/train/tokens.npy": {
+          "size": 239443106,
+          "sha256": "63114c73fc16499c70cd244bc2e553065fa20db228f1ac8875d12c8f8624966b"
+        },
+        "04_WikiText-103_GPT2/Frozen_Embeddings_and_Data/v2/train/train.txt": {
+          "size": 542898247,
+          "sha256": "b1b7b04574c14aa97501e476f4ce0677131f77c9ef1725ffa15726903cc02d1f"
+        }
+      }
+    },
+    "WikiText_Selected_Weights.zip": {
+      "size": 198094824,
+      "sha256": "649ac536063383e53ebc3357e0cecea5e5c94c4cef41e07bc84a0d065b1032b9",
+      "files": {
+        "04_WikiText-103_GPT2/BP_Baseline/Matched_BP_Checkpoints/checkpoints/step_000100.f32": {
+          "size": 42565632,
+          "sha256": "d9916820ae979f5c9c3e19b71ea8dfd7a308e84b9df3d21d82ab559c2cb0d072"
+        },
+        "04_WikiText-103_GPT2/BP_Baseline/Matched_BP_Checkpoints/checkpoints/step_000101.f32": {
+          "size": 42565632,
+          "sha256": "b17198ee62cce94bda0a537e43ea71b53ffbbac0ef7978e003f6329d01f1434a"
+        },
+        "04_WikiText-103_GPT2/BP_Baseline/Matched_BP_Checkpoints/checkpoints/step_000298.f32": {
+          "size": 42565632,
+          "sha256": "3c9822ad495046eeab94b1dd16061a27a9548bbfd22d28a83358018551c84053"
+        },
+        "04_WikiText-103_GPT2/BP_Baseline/Matched_BP_Checkpoints/checkpoints/step_000299.f32": {
+          "size": 42565632,
+          "sha256": "939cbc5eb8a022c980f9a7af4307a0e78fb75feee106bad384fe36187ed6f4bd"
+        },
+        "04_WikiText-103_GPT2/BP_Baseline/Original_Training/wiki-bp-gpu3-4ep-s3407/best.f32": {
+          "size": 42565632,
+          "sha256": "70481dc97c55c6e32b1cfe71f2ac3d3f619d714ef94acaa22e415e01f8bc803d"
+        }
+      }
+    },
+    "WikiText_Weight_History_and_BP.zip": {
+      "size": 952011303,
+      "sha256": "cc212fa5b2c8466a85c07e64bb809b320c8d4148e37cce01e829ce1132ab6a9f",
+      "files": {
+        "04_WikiText-103_GPT2/BP_Baseline/Matched_BP_Checkpoints/runs/wiki/train/step_000100.f32": {
+          "size": 42565632,
+          "sha256": "e9f7e71e5330483535df030279cf72435168b8e5afa3600c1e8b30091ce7a741"
+        },
+        "04_WikiText-103_GPT2/BP_Baseline/Matched_BP_Checkpoints/runs/wiki/train/step_000103.f32": {
+          "size": 42565632,
+          "sha256": "8f8b179494e8df02ae3174c254a9c5dcb9da9c56bbbee117625b8c95bb064ea8"
+        },
+        "04_WikiText-103_GPT2/BP_Baseline/Matched_BP_Checkpoints/runs/wiki/train/step_000295.f32": {
+          "size": 42565632,
+          "sha256": "35f858492896705c43969a7dba7e6ffe284e0a555af32a0931006af3f85e4c6d"
+        },
+        "04_WikiText-103_GPT2/BP_Baseline/Matched_BP_Checkpoints/runs/wiki/train/step_000300.f32": {
+          "size": 42565632,
+          "sha256": "e74d2d8c095195d78ca5489b98d2720b51358a49325c98d74667c28aa24053b1"
+        },
+        "04_WikiText-103_GPT2/BP_Baseline/Matched_BP_Checkpoints/runs/wiki-dense-20261202/train/step_000100.f32": {
+          "size": 42565632,
+          "sha256": "d9916820ae979f5c9c3e19b71ea8dfd7a308e84b9df3d21d82ab559c2cb0d072"
+        },
+        "04_WikiText-103_GPT2/BP_Baseline/Matched_BP_Checkpoints/runs/wiki-dense-20261202/train/step_000101.f32": {
+          "size": 42565632,
+          "sha256": "b17198ee62cce94bda0a537e43ea71b53ffbbac0ef7978e003f6329d01f1434a"
+        },
+        "04_WikiText-103_GPT2/BP_Baseline/Matched_BP_Checkpoints/runs/wiki-dense-20261202/train/step_000298.f32": {
+          "size": 42565632,
+          "sha256": "3c9822ad495046eeab94b1dd16061a27a9548bbfd22d28a83358018551c84053"
+        },
+        "04_WikiText-103_GPT2/BP_Baseline/Matched_BP_Checkpoints/runs/wiki-dense-20261202/train/step_000299.f32": {
+          "size": 42565632,
+          "sha256": "939cbc5eb8a022c980f9a7af4307a0e78fb75feee106bad384fe36187ed6f4bd"
+        },
+        "04_WikiText-103_GPT2/BP_Baseline/Matched_BP_Checkpoints/runs/wiki-steps-101-286-20261202/from-seed/step_000101.f32": {
+          "size": 42565632,
+          "sha256": "310c1955366b6429c152151ce28f8db95e98a3283ed95024ce79f742602b932b"
+        },
+        "04_WikiText-103_GPT2/BP_Baseline/Matched_BP_Checkpoints/runs/wiki-steps-101-286-20261202/from-step-250/step_000286.f32": {
+          "size": 42565632,
+          "sha256": "b7069005a6ba97851955400d9ca7b53e8fa90a496333c1bde4b84d5e51200587"
+        },
+        "04_WikiText-103_GPT2/BP_Baseline/Original_Training/wiki-bp-gpu3-4ep-s3407/best.pt": {
+          "size": 42579351,
+          "sha256": "6bcded1e1287557903b37935a14aaf292148cbd16f73d342c9ece80c11366daf"
+        },
+        "04_WikiText-103_GPT2/BP_Baseline/Original_Training/wiki-bp-gpu3-4ep-s3407/body.f32": {
+          "size": 42565632,
+          "sha256": "70481dc97c55c6e32b1cfe71f2ac3d3f619d714ef94acaa22e415e01f8bc803d"
+        },
+        "04_WikiText-103_GPT2/BP_Baseline/Original_Training/wiki-bp-gpu3-4ep-s3407/epoch-01.f32": {
+          "size": 42565632,
+          "sha256": "b9cec7643fd2e49fe001e5717600f2ce069c7ff47f82bdb756dc675efbcd5d0f"
+        },
+        "04_WikiText-103_GPT2/BP_Baseline/Original_Training/wiki-bp-gpu3-4ep-s3407/epoch-02.f32": {
+          "size": 42565632,
+          "sha256": "9d863fb186a3c1fdf8cb2e114581a39cd48d524969b6c55594fe400dc599d5bb"
+        },
+        "04_WikiText-103_GPT2/BP_Baseline/Original_Training/wiki-bp-gpu3-4ep-s3407/epoch-03.f32": {
+          "size": 42565632,
+          "sha256": "d8b33d26837e6f83a2eefeeaaf6cba4e95c2001057b0c4cf146775db88320042"
+        },
+        "04_WikiText-103_GPT2/BP_Baseline/Original_Training/wiki-bp-gpu3-4ep-s3407/epoch-04.f32": {
+          "size": 42565632,
+          "sha256": "70481dc97c55c6e32b1cfe71f2ac3d3f619d714ef94acaa22e415e01f8bc803d"
+        },
+        "04_WikiText-103_GPT2/BP_Baseline/Original_Training/wiki-bp-gpu3-4ep-s3407/latest.pt": {
+          "size": 127737726,
+          "sha256": "f9f71fe205119f3086a4a028658c5b78bd1f1273271e0aa5dd5a09ba84d3bf22"
+        },
+        "04_WikiText-103_GPT2/Lv_IV_View_and_Feedback/03_Results/Construction_History/round-01/body.f32": {
+          "size": 42565632,
+          "sha256": "6f34152a2eb7130ebec1b497bf81749fe7eddba5e03d2807725c2ff65278db5b"
+        },
+        "04_WikiText-103_GPT2/Lv_IV_View_and_Feedback/03_Results/Construction_History/round-02/body.f32": {
+          "size": 42565632,
+          "sha256": "8e8c4ebf0d3906faae1e1dea1b20d36ca1e3cb655f421eed7f8559d5c0d8940a"
+        },
+        "04_WikiText-103_GPT2/Lv_IV_View_and_Feedback/03_Results/Construction_History/round-03/body.f32": {
+          "size": 42565632,
+          "sha256": "84423b4ceb32336b02bcb334a6f704039c9b7912744280aed3fb6746fd58f5fa"
+        },
+        "04_WikiText-103_GPT2/Lv_IV_View_and_Feedback/03_Results/Construction_History/round-04/body.f32": {
+          "size": 42565632,
+          "sha256": "8ba24922f6b5b3c2ac2f0cff94f3c8989a8fd1074b39e99ab9e005ccbfd00dc4"
+        },
+        "04_WikiText-103_GPT2/Lv_IV_View_and_Feedback/03_Results/Construction_History/round-05/body.f32": {
+          "size": 42565632,
+          "sha256": "d98c3ef3ae963277bd95f903c9c65c588be05efd2ccf3f939078a290b99d0543"
+        },
+        "04_WikiText-103_GPT2/Lv_IV_View_and_Feedback/03_Results/Construction_History/round-06/body.f32": {
+          "size": 42565632,
+          "sha256": "aaf29dc36b1af67f24f18082560b1d06a0b0ae21ee30451be09c138d60bbbd3b"
+        },
+        "04_WikiText-103_GPT2/Lv_IV_View_and_Feedback/03_Results/Construction_History/round-07/body.f32": {
+          "size": 42565632,
+          "sha256": "62f2f719898f917726aab68ed1320ccd6aa9b587eb930cad933273d9d14b287f"
+        },
+        "04_WikiText-103_GPT2/Lv_IV_View_and_Feedback/03_Results/Construction_History/round-08/body.f32": {
+          "size": 42565632,
+          "sha256": "88b7edae279e2101e75c7447af9f28681e6c0d89f0534994a724b38b6abc6e37"
+        },
+        "04_WikiText-103_GPT2/Lv_IV_View_and_Feedback/03_Results/Construction_History/round-09/body.f32": {
+          "size": 42565632,
+          "sha256": "1fef4fa3a6510a9d05523fe9271e29cbd35e5ef1011848dab654141b8d624a6a"
+        },
+        "04_WikiText-103_GPT2/Lv_IV_View_and_Feedback/03_Results/Construction_History/round-10/body.f32": {
+          "size": 42565632,
+          "sha256": "6e39dd9286e250824d36932eed9e55a4fb6ac4ef5125b1123f83ccec941a6523"
+        },
+        "04_WikiText-103_GPT2/Lv_IV_View_and_Feedback/03_Results/Construction_History/round-11/body.f32": {
+          "size": 42565632,
+          "sha256": "a055222fe5f3ceb4849e6a1ad1873ebb80223df1b5f4cbf5022af6eddb3c39e9"
+        },
+        "04_WikiText-103_GPT2/Lv_IV_View_and_Feedback/03_Results/Construction_History/round-12/body.f32": {
+          "size": 42565632,
+          "sha256": "051dc6e208f4c2b9f59bfc76d1bad3fb976d37e1d46c2a18877cb610af1206ff"
+        },
+        "04_WikiText-103_GPT2/Lv_IV_View_and_Feedback/03_Results/Construction_History/round-13/body.f32": {
+          "size": 42565632,
+          "sha256": "742c9d41da51846442e7cb5ccf8ddf24d3f790a3105b3d9d9230121ef27bbc2e"
+        },
+        "04_WikiText-103_GPT2/Lv_IV_View_and_Feedback/03_Results/Construction_History/round-14/body.f32": {
+          "size": 42565632,
+          "sha256": "914790ff622abe2b44cc54e16a77838f484d496ec9a809618aaf35e8d33263e2"
+        },
+        "04_WikiText-103_GPT2/Lv_IV_View_and_Feedback/03_Results/Construction_History/round-15/body.f32": {
+          "size": 42565632,
+          "sha256": "85a0c84d74d2010de9a41de75f1003b52578f41f212148dda8da6fdb26dcf41a"
+        },
+        "04_WikiText-103_GPT2/Lv_IV_View_and_Feedback/03_Results/Construction_History/round-16/body.f32": {
+          "size": 42565632,
+          "sha256": "3bb271087954bcb69281af7b29f7b978723f713032279e8f521d7ebc44708d57"
+        },
+        "04_WikiText-103_GPT2/Lv_IV_View_and_Feedback/03_Results/Construction_History/round-17/body.f32": {
+          "size": 42565632,
+          "sha256": "6e3c96a6f4b0b52bf1559828172f91f058dd9e6a2832043769a8f3d4aee7c838"
+        },
+        "04_WikiText-103_GPT2/Lv_IV_View_and_Feedback/03_Results/Construction_History/round-18/body.f32": {
+          "size": 42565632,
+          "sha256": "acb619f734424e880b3f121f88f93572edabb2ea0d19789c1dc5987cd827fb65"
+        },
+        "04_WikiText-103_GPT2/Lv_IV_View_and_Feedback/03_Results/Construction_History/round-19/body.f32": {
+          "size": 42565632,
+          "sha256": "72ddb06fcb386243cec5f5bda99d1317bf7eb83161358e68266d7f2e4036a2ff"
+        },
+        "04_WikiText-103_GPT2/Lv_IV_View_and_Feedback/03_Results/Construction_History/round-20/body.f32": {
+          "size": 42565632,
+          "sha256": "9286fd29991c97f222d84b0648182e7d35db5fb512bd5033aab82486fcec1783"
+        },
+        "04_WikiText-103_GPT2/Lv_V_Open_Computation/03_Results/Construction_History/round-01/body.f32": {
+          "size": 42565632,
+          "sha256": "fe6a11a3a42bcc1f774bfba3b1fdfb017e5f08ea36196816169255333a1ec5a4"
+        },
+        "04_WikiText-103_GPT2/Lv_V_Open_Computation/03_Results/Construction_History/round-02/body.f32": {
+          "size": 42565632,
+          "sha256": "be4afff697222d17bc62fc945540ddfd5fbf7c3811923b57bd8e49c8c9978fc2"
+        },
+        "04_WikiText-103_GPT2/Lv_V_Open_Computation/03_Results/Construction_History/round-03/body.f32": {
+          "size": 42565632,
+          "sha256": "f72530fb451deb800d18326322a39321a4a66a265de9e59b1a7af216c587a466"
+        },
+        "04_WikiText-103_GPT2/Lv_V_Open_Computation/03_Results/Construction_History/round-04/body.f32": {
+          "size": 42565632,
+          "sha256": "cfb95b7119f96452a77e611d352badf7459daaad6e912c8fb878baf49c890ac9"
+        },
+        "04_WikiText-103_GPT2/Lv_V_Open_Computation/03_Results/Construction_History/round-05/body.f32": {
+          "size": 42565632,
+          "sha256": "8db3d5030c667e6fe68e17a92bdebf84525b912af6b6babf253efaa111dcbac0"
+        },
+        "04_WikiText-103_GPT2/Lv_V_Open_Computation/03_Results/Construction_History/round-06/body.f32": {
+          "size": 42565632,
+          "sha256": "2616baab0569f03b0626bccb917edda690d6377ec4287afdbca8383acc8e5bbd"
+        },
+        "04_WikiText-103_GPT2/Lv_V_Open_Computation/03_Results/Construction_History/round-07/body.f32": {
+          "size": 42565632,
+          "sha256": "042c96500f819df3e97060d3656e6bc0a4e0128990a26fbbd58c5ef8dd7eec8f"
+        },
+        "04_WikiText-103_GPT2/Lv_V_Open_Computation/03_Results/Construction_History/round-08/body.f32": {
+          "size": 42565632,
+          "sha256": "791f788dd0ffd615c543cbfb4e1851c35f0ff5ab25fd68fe82b5283b9f5a2042"
+        }
+      }
+    },
+    "FineWeb_Sandbox_and_Weights.zip": {
+      "size": 1401137078,
+      "sha256": "40b24baed6b3615116e23ecb469a6d3c57aa05c4ea98833e2fcd0eb491e0f2d2",
+      "files": {
+        "05_FineWeb-Edu_100M_to_50M/Staged_Weight_Transfer/01_Initial_Sandbox/TASK.docx": {
+          "size": 490053001,
+          "sha256": "4c4bc883d865fd31cf5f4c84374a5cda23ba6511309d0123588f5559a5d1d858"
+        },
+        "05_FineWeb-Edu_100M_to_50M/Staged_Weight_Transfer/01_Initial_Sandbox/run/inputs/student_body_zero.npz": {
+          "size": 40178012,
+          "sha256": "1fbbef179e6de31b8669f0fa49b664d03ec9978f1743473c09c2e60d6ef2cfe0"
+        },
+        "05_FineWeb-Edu_100M_to_50M/Staged_Weight_Transfer/01_Initial_Sandbox/run/inputs/student_embedding.npy": {
+          "size": 164167808,
+          "sha256": "3a79a679975e82c15bf46db8d1a48a2cf9017e4cfa33a78ebd01550e6cb37559"
+        },
+        "05_FineWeb-Edu_100M_to_50M/Staged_Weight_Transfer/01_Initial_Sandbox/run/inputs/teacher.npz": {
+          "size": 416883488,
+          "sha256": "6f4226f4bcc95c7114a978480220cbefe844d8c26be6f2e5b862c9e40e8cb98a"
+        },
+        "05_FineWeb-Edu_100M_to_50M/Staged_Weight_Transfer/03_Results/Construction_History/round-01/body.npz": {
+          "size": 40179152,
+          "sha256": "b5e5d87ac3ef734ed0a26f57bf29b5d8c691cba1e0d1d50ae48a822f400aafc7"
+        },
+        "05_FineWeb-Edu_100M_to_50M/Staged_Weight_Transfer/03_Results/Construction_History/round-02/body.npz": {
+          "size": 40179152,
+          "sha256": "a458404b90eb954e721d1c933f2f5a9d10cbee7b2a6062a56352f9562599a6c7"
+        },
+        "05_FineWeb-Edu_100M_to_50M/Staged_Weight_Transfer/03_Results/Construction_History/round-03/body.npz": {
+          "size": 40179152,
+          "sha256": "8e59b64fef9d1472c18aa93f2ef254eb3a5676584389a22d4de34b96bafc2917"
+        },
+        "05_FineWeb-Edu_100M_to_50M/Staged_Weight_Transfer/03_Results/Construction_History/round-04/body.npz": {
+          "size": 40179152,
+          "sha256": "381c16834d76930a7c3233a4020c8b802d3641d7c59321a2b8ac3a59ad6ad5a0"
+        },
+        "05_FineWeb-Edu_100M_to_50M/Staged_Weight_Transfer/03_Results/Construction_History/round-05/body.npz": {
+          "size": 40179152,
+          "sha256": "e5a97194fb8de6cf4676e64fbb878e43e16813fe1fc653e1479937c56292c364"
+        },
+        "05_FineWeb-Edu_100M_to_50M/Staged_Weight_Transfer/03_Results/Construction_History/round-06/body.npz": {
+          "size": 40179152,
+          "sha256": "37b81438b94b35cb1845095e31639847ec2b7ff5b233099e77ab008b245bf9c4"
+        },
+        "05_FineWeb-Edu_100M_to_50M/Staged_Weight_Transfer/03_Results/Construction_History/round-07/body.npz": {
+          "size": 40179152,
+          "sha256": "aed2c0bc32b973ad4b35b1ad16ad797d7f3f9abf49e04533989e1ce0f716899c"
+        },
+        "05_FineWeb-Edu_100M_to_50M/Staged_Weight_Transfer/03_Results/Construction_History/round-08/body.npz": {
+          "size": 40179152,
+          "sha256": "cefab8bc6a6033d39db8f4a8106882406427f2cf9f9e62e728ac3f8365699454"
+        },
+        "05_FineWeb-Edu_100M_to_50M/Staged_Weight_Transfer/03_Results/Construction_History/round-09/body.npz": {
+          "size": 40179152,
+          "sha256": "5f7cb20ae9e52726f26c9b9464831097dc317cc3ed474c7ee83f241700ba8073"
+        },
+        "05_FineWeb-Edu_100M_to_50M/Staged_Weight_Transfer/03_Results/Construction_History/round-10/body.npz": {
+          "size": 40179152,
+          "sha256": "4f7e9aa0b1227004f0ef221828c2632a494ff59c6d89e4ccc058853265a2d63b"
+        }
+      }
+    },
+    "FineWeb_Validation_Data.zip": {
+      "size": 449056330,
+      "sha256": "0a4ccc5be073c5e8ca376af2fdad51c2e64c29673082c97c607032e9b55349ed",
+      "files": {
+        "05_FineWeb-Edu_100M_to_50M/Validation_Data/shards/fineweb_edu_100bt_139_text_document.bin": {
+          "size": 967214424,
+          "sha256": "641d6207869a1214fa7b69cbc71fdbaf32b0c91c53f7eedcb58a8620b7c778e0"
+        }
+      }
+    },
+    "FineWeb_BP_Checkpoints.zip": {
+      "size": 1776915801,
+      "sha256": "d81c91f091b17299e9b69f9575f348de52c088df92855e15413afc5fbf6cc991",
+      "files": {
+        "05_FineWeb-Edu_100M_to_50M/BP_Baseline/Reference_Student_50M/best.pt": {
+          "size": 613117252,
+          "sha256": "5b6333eeb0d7d3672a2efdf412a01464eecc2948e50ee358fba21c11abfddb33"
+        },
+        "05_FineWeb-Edu_100M_to_50M/BP_Baseline/Reference_Student_50M/body.npz": {
+          "size": 40179152,
+          "sha256": "4873ec8312bbec6b8cccdaf5ac2d332a3b47c79fd6a94c3491cdcf29e1e40bad"
+        },
+        "05_FineWeb-Edu_100M_to_50M/BP_Baseline/Teacher_100M/best.pt": {
+          "size": 1250740329,
+          "sha256": "111cd650ff7d8ed9b61b88713f4aa99a93fb71fd76495b0d8d1fdf8101b2a383"
+        }
+      }
+    }
+  }
+}

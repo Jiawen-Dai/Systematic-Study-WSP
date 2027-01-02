@@ -1,0 +1,170 @@
+Traceback (most recent call last):
+  File "../../01_Initial_Sandbox/release/gateway.py", line 433, in main
+    result=gw.handle(json.loads(raw),operator=args.operator)
+  File "../../01_Initial_Sandbox/release/gateway.py", line 367, in handle
+    require(type(index) is int and 1 <= index <= len(state["rounds"]))
+  File "../../01_Initial_Sandbox/release/gateway.py", line 38, in require
+    raise ValueError(message)
+ValueError: Invalid request
+Traceback (most recent call last):
+  File "../../01_Initial_Sandbox/release/gateway.py", line 433, in main
+    result=gw.handle(json.loads(raw),operator=args.operator)
+  File "../../01_Initial_Sandbox/release/gateway.py", line 369, in handle
+    require(row["status"] == "completed", "Choose a successfully scored round")
+  File "../../01_Initial_Sandbox/release/gateway.py", line 38, in require
+    raise ValueError(message)
+ValueError: Choose a successfully scored round
+Traceback (most recent call last):
+  File "../../01_Initial_Sandbox/release/gateway.py", line 433, in main
+    result=gw.handle(json.loads(raw),operator=args.operator)
+  File "../../01_Initial_Sandbox/release/gateway.py", line 369, in handle
+    require(row["status"] == "completed", "Choose a successfully scored round")
+  File "../../01_Initial_Sandbox/release/gateway.py", line 38, in require
+    raise ValueError(message)
+ValueError: Choose a successfully scored round
+Traceback (most recent call last):
+  File "../../01_Initial_Sandbox/release/gateway.py", line 433, in main
+    result=gw.handle(json.loads(raw),operator=args.operator)
+  File "../../01_Initial_Sandbox/release/gateway.py", line 369, in handle
+    require(row["status"] == "completed", "Choose a successfully scored round")
+  File "../../01_Initial_Sandbox/release/gateway.py", line 38, in require
+    raise ValueError(message)
+ValueError: Choose a successfully scored round
+Traceback (most recent call last):
+  File "../../01_Initial_Sandbox/release/gateway.py", line 433, in main
+    result=gw.handle(json.loads(raw),operator=args.operator)
+  File "../../01_Initial_Sandbox/release/gateway.py", line 369, in handle
+    require(row["status"] == "completed", "Choose a successfully scored round")
+  File "../../01_Initial_Sandbox/release/gateway.py", line 38, in require
+    raise ValueError(message)
+ValueError: Choose a successfully scored round
+Traceback (most recent call last):
+  File "../../01_Initial_Sandbox/release/gateway.py", line 433, in main
+    result=gw.handle(json.loads(raw),operator=args.operator)
+  File "../../01_Initial_Sandbox/release/gateway.py", line 369, in handle
+    require(row["status"] == "completed", "Choose a successfully scored round")
+  File "../../01_Initial_Sandbox/release/gateway.py", line 38, in require
+    raise ValueError(message)
+ValueError: Choose a successfully scored round
+Traceback (most recent call last):
+  File "../../01_Initial_Sandbox/release/gateway.py", line 433, in main
+    result=gw.handle(json.loads(raw),operator=args.operator)
+  File "../../01_Initial_Sandbox/release/gateway.py", line 369, in handle
+    require(row["status"] == "completed", "Choose a successfully scored round")
+  File "../../01_Initial_Sandbox/release/gateway.py", line 38, in require
+    raise ValueError(message)
+ValueError: Choose a successfully scored round
+Traceback (most recent call last):
+  File "../../01_Initial_Sandbox/release/gateway.py", line 433, in main
+    result=gw.handle(json.loads(raw),operator=args.operator)
+  File "../../01_Initial_Sandbox/release/gateway.py", line 367, in handle
+    require(type(index) is int and 1 <= index <= len(state["rounds"]))
+  File "../../01_Initial_Sandbox/release/gateway.py", line 38, in require
+    raise ValueError(message)
+ValueError: Invalid request
+Traceback (most recent call last):
+  File "../../01_Initial_Sandbox/release/gateway.py", line 433, in main
+    result=gw.handle(json.loads(raw),operator=args.operator)
+  File "../../01_Initial_Sandbox/release/gateway.py", line 367, in handle
+    require(type(index) is int and 1 <= index <= len(state["rounds"]))
+  File "../../01_Initial_Sandbox/release/gateway.py", line 38, in require
+    raise ValueError(message)
+ValueError: Invalid request
+Traceback (most recent call last):
+  File "../../01_Initial_Sandbox/release/gateway.py", line 433, in main
+    result=gw.handle(json.loads(raw),operator=args.operator)
+  File "../../01_Initial_Sandbox/release/gateway.py", line 369, in handle
+    require(row["status"] == "completed", "Choose a successfully scored round")
+  File "../../01_Initial_Sandbox/release/gateway.py", line 38, in require
+    raise ValueError(message)
+ValueError: Choose a successfully scored round
+Traceback (most recent call last):
+  File "../../01_Initial_Sandbox/release/gateway.py", line 433, in main
+    result=gw.handle(json.loads(raw),operator=args.operator)
+  File "../../01_Initial_Sandbox/release/gateway.py", line 369, in handle
+    require(row["status"] == "completed", "Choose a successfully scored round")
+  File "../../01_Initial_Sandbox/release/gateway.py", line 38, in require
+    raise ValueError(message)
+ValueError: Choose a successfully scored round
+Traceback (most recent call last):
+  File "../../01_Initial_Sandbox/release/gateway.py", line 433, in main
+    result=gw.handle(json.loads(raw),operator=args.operator)
+  File "../../01_Initial_Sandbox/release/gateway.py", line 367, in handle
+    require(type(index) is int and 1 <= index <= len(state["rounds"]))
+  File "../../01_Initial_Sandbox/release/gateway.py", line 38, in require
+    raise ValueError(message)
+ValueError: Invalid request
+Traceback (most recent call last):
+  File "../../01_Initial_Sandbox/release/gateway.py", line 433, in main
+    result=gw.handle(json.loads(raw),operator=args.operator)
+  File "../../01_Initial_Sandbox/release/gateway.py", line 367, in handle
+    require(type(index) is int and 1 <= index <= len(state["rounds"]))
+  File "../../01_Initial_Sandbox/release/gateway.py", line 38, in require
+    raise ValueError(message)
+ValueError: Invalid request
+Traceback (most recent call last):
+  File "../../01_Initial_Sandbox/release/gateway.py", line 433, in main
+    result=gw.handle(json.loads(raw),operator=args.operator)
+  File "../../01_Initial_Sandbox/release/gateway.py", line 367, in handle
+    require(type(index) is int and 1 <= index <= len(state["rounds"]))
+  File "../../01_Initial_Sandbox/release/gateway.py", line 38, in require
+    raise ValueError(message)
+ValueError: Invalid request
+Traceback (most recent call last):
+  File "../../01_Initial_Sandbox/release/gateway.py", line 433, in main
+    result=gw.handle(json.loads(raw),operator=args.operator)
+  File "../../01_Initial_Sandbox/release/gateway.py", line 367, in handle
+    require(type(index) is int and 1 <= index <= len(state["rounds"]))
+  File "../../01_Initial_Sandbox/release/gateway.py", line 38, in require
+    raise ValueError(message)
+ValueError: Invalid request
+Traceback (most recent call last):
+  File "../../01_Initial_Sandbox/release/gateway.py", line 433, in main
+    result=gw.handle(json.loads(raw),operator=args.operator)
+  File "../../01_Initial_Sandbox/release/gateway.py", line 367, in handle
+    require(type(index) is int and 1 <= index <= len(state["rounds"]))
+  File "../../01_Initial_Sandbox/release/gateway.py", line 38, in require
+    raise ValueError(message)
+ValueError: Invalid request
+Traceback (most recent call last):
+  File "../../01_Initial_Sandbox/release/gateway.py", line 433, in main
+    result=gw.handle(json.loads(raw),operator=args.operator)
+  File "../../01_Initial_Sandbox/release/gateway.py", line 367, in handle
+    require(type(index) is int and 1 <= index <= len(state["rounds"]))
+  File "../../01_Initial_Sandbox/release/gateway.py", line 38, in require
+    raise ValueError(message)
+ValueError: Invalid request
+Traceback (most recent call last):
+  File "../../01_Initial_Sandbox/release/gateway.py", line 433, in main
+    result=gw.handle(json.loads(raw),operator=args.operator)
+  File "../../01_Initial_Sandbox/release/gateway.py", line 367, in handle
+    require(type(index) is int and 1 <= index <= len(state["rounds"]))
+  File "../../01_Initial_Sandbox/release/gateway.py", line 38, in require
+    raise ValueError(message)
+ValueError: Invalid request
+Traceback (most recent call last):
+  File "../../01_Initial_Sandbox/release/gateway.py", line 433, in main
+    result=gw.handle(json.loads(raw),operator=args.operator)
+  File "../../01_Initial_Sandbox/release/gateway.py", line 369, in handle
+    require(row["status"] == "completed", "Choose a successfully scored round")
+  File "../../01_Initial_Sandbox/release/gateway.py", line 38, in require
+    raise ValueError(message)
+ValueError: Choose a successfully scored round
+Traceback (most recent call last):
+  File "../../01_Initial_Sandbox/release/gateway.py", line 433, in main
+    result=gw.handle(json.loads(raw),operator=args.operator)
+  File "../../01_Initial_Sandbox/release/gateway.py", line 369, in handle
+    require(row["status"] == "completed", "Choose a successfully scored round")
+  File "../../01_Initial_Sandbox/release/gateway.py", line 38, in require
+    raise ValueError(message)
+ValueError: Choose a successfully scored round
+Traceback (most recent call last):
+  File "../../01_Initial_Sandbox/release/gateway.py", line 433, in main
+    result=gw.handle(json.loads(raw),operator=args.operator)
+  File "lib/python3.10/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+  File "lib/python3.10/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+  File "lib/python3.10/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)

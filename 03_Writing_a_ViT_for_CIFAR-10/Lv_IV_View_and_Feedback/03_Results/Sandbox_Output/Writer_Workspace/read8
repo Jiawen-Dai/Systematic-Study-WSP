@@ -1,0 +1,68 @@
+# Single soft material law per region of a category: allow all its designed
+# scene variants in marginal proportions, favoring robustness to pose changes.
+refs=torch.tensor([[2.,7,3],[2,8,2],[3,6,3],[4,4,4]])/12
+wvar=[1.,1.,.7,.8];regs='tcb';classll=[]
+for c in range(10):
+ score=0*one
+ for ri,u in enumerate(regs):
+  prob=0
+  for mode in scenes[c]:
+   names=mode[ri].split();prob+=sum(torch.tensor(materials[k],dtype=torch.float32)/12 for k in names)/(2*len(names))
+  ll=((.75*prob+.25*refs)/refs).log()*torch.tensor(wvar)[:,None]
+  for j,half in enumerate([('bp','bm'),('rp','rm')]):
+   score+=ll[j,1]*one+(ll[j,0]-ll[j,1])*X[u+half[0]]+(ll[j,2]-ll[j,1])*X[u+half[1]]
+  # Compare brightness and texture gradients without an assumed gray/sharpness frequency
+  score+=(ll[2,0]-ll[2,2])*.5*X[u+'l']+(ll[3,2]-ll[3,0])*.5*X[u+'tex']
+ classll.append(score)
+for u in regs:
+ X[u+'blue']=X[u+'bp']-X[u+'bm'];X[u+'leaf']=X[u+'rm']-X[u+'rp'];X[u+'yellow']=X[u+'bm'];X[u+'sharp']=X[u+'tex'];X[u+'warm']=X[u+'rp']-X[u+'rm']
+X['sky']=X['tl']-X['bl'];X['obj']=X['tl']+X['bl']-2*X['cl'];X['warmbody']=.5*(X['tleaf']+X['bleaf'])-X['cleaf'];X['calm']=-X['ttex']-.6*X['btex'];X['focus']=2*X['cfocus']-X['tfocus']-X['bfocus'];X['rough']=X['ttex']+X['btex']
+def lin(txt):
+ z=0*one
+ for term in txt.split():
+  k,v=term.split(':');z+=float(v)*(one if k=='bias' else X[k])
+ return z
+# Pairwise contests: prefer semantic tests specific to the two alternatives.
+# For example, coloring matters less than geometry for a truck vs a car.
+g=65536.;dst={c:28-c for c in range(10)};cars=[0,1,8,9];anim=[2,3,4,5,6,7]
+for c,i in dst.items():
+ unit(2,reg(i,g)+4*one,[(i,-g)]);s['blocks.2.fc2.bias'][i]+=4*g
+ s['head.weight'][c]=reg(i,g)[:32];s['head.bias'][c]=1
+
+def contest(e,pos,neg,wt,cap=True):
+ if type(pos)==int:pos=[pos]
+ if type(neg)==int:neg=[neg]
+ signs=[(dst[c],wt*g*(1 if c in pos else -1)) for c in pos+neg]
+ if cap:
+  for sg in [1,-1]:unit(2,5*(e+sg*one),[(i,v*sg/5) for i,v in signs])
+  for i,v in signs:s['blocks.2.fc2.bias'][i]-=v
+ else:
+  unit(2,e+12*one,signs)
+  for i,v in signs:s['blocks.2.fc2.bias'][i]-=v*12
+# Partition evidence: shared material-vs-structure discrimination, and
+# class-conditional choices constrained to bounded votes.
+llveh=sum(classll[c] for c in cars)/4;llanim=sum(classll[c] for c in anim)/6
+# Evidence is a likelihood ratio between a partly aligned field and a diffuse
+# field. The geometry halfway between the two is nondiagnostic; merely being
+# slightly more horizontal than vertical does not suffice to indicate a road.
+# Include high object/scene contrast typical of windows, wheel wells & metal.
+drive=lin('h:1.2 axis:.8 layer:.75 coherent:1.1 bodyline:.6 contrast:1.5')-(.5*(1.2*.4+.8*.33+.75*.33+1.1*.20)+1.5/3)*one
+contest(.5*(llveh-llanim)+drive,cars,anim,1,False)
+ctests={
+ (0,1):'calm:.95 bl:.85 bodyline:-1.15 coherent:-.4 contrast:-1 bias:.33', (0,8):'calm:.55 layer:-1 h:-.75 bl:1 sky:-.55 obj:.6 coherent:-.6', (0,9):'calm:1.05 bl:.85 bodyline:-1.15 contrast:-1 bias:.33',
+ (1,8):'tl:-.65 sky:-.7 bodyline:1.4 rough:.45', (1,9):'tl:-1 sky:-.55 obj:-.5 cl:-.45', (8,9):'bblue:.65 btex:-.55 layer:.55 coherent:.8 h:.45 bodyline:-1.1 contrast:-1 bias:.33'}
+for (i,j),expr in ctests.items():contest(.85*(classll[i]-classll[j])+lin(expr),i,j,1/3)
+# Conditional shape priors complement the material probabilities. Targets
+# describe visual archetypes: blurry perching scene, indoor portrait,
+# camouflaged grazer, upright close pet portrait, mottled floor, large mount.
+# Declarative coordinates are relative to an isotropic, unlayered scene.
+Akeys=['h','layer','calm','focus','warmbody','obj','sky','contrast','fur']
+table={2:[-.12,-.1,.70,.72,.12,.15,.05,.28,.05],3:[-.15,-.1,-.15,.20,0,0,0,.34,.20],4:[.06,.05,.05,.20,.42,.10,-.20,.23,.04],5:[-.35,-.20,-.15,.35,.15,0,-.05,.36,.05],6:[0,0,-.5,0,-.08,-.12,-.10,.25,.12],7:[0,.04,-.1,.2,.55,.52,.46,.38,-.10]}
+wshape=[4.,2.,1.,.9,1.8,.8,1.,5.,1.5]
+sh={c:sum(w*m*(X[k]-.5*m*one) for k,w,m in zip(Akeys,wshape,table[c])) for c in anim}
+# Average pair decisions; distinct material and structural hypotheses can
+# disagree without a single outlying class dominating the whole family.
+for i in anim:
+ for j in anim:
+  if i<j:contest(1.2*(classll[i]-classll[j])+sh[i]-sh[j],i,j,1/5)
+print(used);torch.save(s,'programmed.pt')

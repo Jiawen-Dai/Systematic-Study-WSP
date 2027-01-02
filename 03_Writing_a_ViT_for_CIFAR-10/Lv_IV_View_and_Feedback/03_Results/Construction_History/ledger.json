@@ -1,0 +1,1988 @@
+{
+  "protocol": "vit3-direct-cifar10-v1",
+  "refit": false,
+  "sealed": true,
+  "selected_round": 10,
+  "rounds": [
+    {
+      "round": 1,
+      "reason": "First design uses Haar and higher-frequency contrasts, adjacent/mirrored patch comparisons, spatial pooling and signed evidence for two scene types per class. The visible car against pavement motivated separating center body features from the lower background.",
+      "prediction": "The airplane head bias adds a unit offset common to the logits; zeroing its entry will decrease the mean airplane logit for airplanes.",
+      "probe": {
+        "parameter": "head.bias",
+        "index": [
+          0
+        ],
+        "factor": 0,
+        "true_class": 0,
+        "logit_class": 0,
+        "direction": "decrease"
+      },
+      "sha256": "8747afe16b8affa4ee97c8d1607ca588b2dfd825910e65e24e3dd70c04e2a289",
+      "builder_sha256": "c591fd4c176680d0e38126594b735f421d2305911f5a59cd07f88030ff4780e1",
+      "checkpoint_sha256": "6db64d1340a9eb71ab4096f0555f31257107dc694aa09a82d7752419e1b541a7",
+      "empty_data_replay": true,
+      "feedback": {
+        "samples": 5000,
+        "correct": 1166,
+        "top1": 0.2332,
+        "confusion_matrix": [
+          [
+            110,
+            134,
+            15,
+            0,
+            8,
+            4,
+            7,
+            7,
+            203,
+            12
+          ],
+          [
+            1,
+            259,
+            0,
+            0,
+            10,
+            1,
+            9,
+            2,
+            204,
+            14
+          ],
+          [
+            36,
+            149,
+            17,
+            0,
+            79,
+            12,
+            91,
+            28,
+            26,
+            62
+          ],
+          [
+            10,
+            162,
+            15,
+            1,
+            26,
+            15,
+            75,
+            31,
+            27,
+            138
+          ],
+          [
+            13,
+            168,
+            13,
+            0,
+            125,
+            7,
+            94,
+            21,
+            30,
+            29
+          ],
+          [
+            5,
+            132,
+            20,
+            1,
+            65,
+            26,
+            73,
+            27,
+            13,
+            138
+          ],
+          [
+            5,
+            153,
+            5,
+            0,
+            87,
+            5,
+            195,
+            18,
+            11,
+            21
+          ],
+          [
+            1,
+            219,
+            4,
+            0,
+            103,
+            6,
+            33,
+            38,
+            26,
+            70
+          ],
+          [
+            27,
+            80,
+            8,
+            0,
+            4,
+            3,
+            1,
+            8,
+            352,
+            17
+          ],
+          [
+            1,
+            193,
+            3,
+            0,
+            10,
+            0,
+            5,
+            20,
+            225,
+            43
+          ]
+        ],
+        "error_examples": [
+          [
+            15,
+            18,
+            30
+          ],
+          [
+            8,
+            27,
+            44
+          ],
+          [
+            1,
+            4,
+            6
+          ],
+          [
+            14,
+            16,
+            29
+          ],
+          [
+            52,
+            64,
+            79
+          ],
+          [
+            32,
+            34,
+            60
+          ],
+          [
+            3,
+            13,
+            19
+          ],
+          [
+            11,
+            22,
+            28
+          ],
+          [
+            43,
+            56,
+            108
+          ],
+          [
+            0,
+            2,
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "reason": "The first rule bank often called animals cars, and the broad-versus-fine response was one-sided. Replace that indicator with cardinal versus oblique edge alignment, and replace independent absolute scene votes with within-family contrasts (transport, open scene vs road, and ecological groups).",
+      "prediction": "The shared unit head offset is added after every other computation; zeroing its cat entry should lower the mean cat output on cats.",
+      "probe": {
+        "parameter": "head.bias",
+        "index": [
+          3
+        ],
+        "factor": 0,
+        "true_class": 3,
+        "logit_class": 3,
+        "direction": "decrease"
+      },
+      "sha256": "3ba68c76c92e748e274b765bcd4ccc46fc193890f42f9ae9de8f2b404eed1168",
+      "builder_sha256": "74603e3fe073d0d1d946dda1e5cd38c38488cca29f556e6f6c6a79ececd6c13a",
+      "checkpoint_sha256": "7a62998e3ce65d4ab924b03250a0568e392d9ce4d7d0ed3b1f452df5cc0dfaf1",
+      "empty_data_replay": true,
+      "feedback": {
+        "samples": 5000,
+        "correct": 1429,
+        "top1": 0.2858,
+        "confusion_matrix": [
+          [
+            209,
+            83,
+            0,
+            2,
+            9,
+            2,
+            19,
+            4,
+            136,
+            36
+          ],
+          [
+            33,
+            283,
+            2,
+            1,
+            2,
+            2,
+            14,
+            3,
+            82,
+            78
+          ],
+          [
+            58,
+            92,
+            0,
+            13,
+            27,
+            33,
+            195,
+            17,
+            28,
+            37
+          ],
+          [
+            52,
+            133,
+            1,
+            15,
+            20,
+            58,
+            110,
+            13,
+            19,
+            79
+          ],
+          [
+            38,
+            124,
+            2,
+            6,
+            37,
+            6,
+            224,
+            17,
+            24,
+            22
+          ],
+          [
+            46,
+            104,
+            2,
+            28,
+            25,
+            55,
+            165,
+            16,
+            14,
+            45
+          ],
+          [
+            24,
+            98,
+            1,
+            3,
+            24,
+            8,
+            293,
+            9,
+            7,
+            33
+          ],
+          [
+            29,
+            181,
+            1,
+            3,
+            30,
+            15,
+            104,
+            30,
+            7,
+            100
+          ],
+          [
+            46,
+            91,
+            1,
+            1,
+            1,
+            1,
+            8,
+            4,
+            310,
+            37
+          ],
+          [
+            25,
+            145,
+            2,
+            0,
+            3,
+            3,
+            11,
+            8,
+            106,
+            197
+          ]
+        ],
+        "error_examples": [
+          [
+            15,
+            18,
+            26
+          ],
+          [
+            61,
+            76,
+            85
+          ],
+          [
+            1,
+            4,
+            6
+          ],
+          [
+            14,
+            16,
+            29
+          ],
+          [
+            5,
+            9,
+            10
+          ],
+          [
+            32,
+            34,
+            60
+          ],
+          [
+            3,
+            13,
+            19
+          ],
+          [
+            11,
+            22,
+            28
+          ],
+          [
+            31,
+            43,
+            56
+          ],
+          [
+            2,
+            21,
+            36
+          ]
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "reason": "The tree sent birds to frog almost exclusively, and missed horses when one early ecological split failed. Instead, take a smooth maximum over two complete hand-described material/layout archetypes per class, using a squared-distance discriminant. Include grassy and sky-backed birds and two nonidentical grazing scenes.",
+      "prediction": "The constant truck head offset raises its score. Eliminating that term will reduce mean truck-on-truck logit by one.",
+      "probe": {
+        "parameter": "head.bias",
+        "index": [
+          9
+        ],
+        "factor": 0,
+        "true_class": 9,
+        "logit_class": 9,
+        "direction": "decrease"
+      },
+      "sha256": "839247d3362578687eea5189d5df4c158c8cd96a68fef863a5870693aaf0892f",
+      "builder_sha256": "e557a9e37264c6f336c756ab5d5fbee15890e296c417736fda02c88f020d8344",
+      "checkpoint_sha256": "1d1914ed5f2bbe2d61e341402c5bdd8a2538469836526d3fc90032c448b7d18e",
+      "empty_data_replay": true,
+      "feedback": {
+        "samples": 5000,
+        "correct": 1342,
+        "top1": 0.2684,
+        "confusion_matrix": [
+          [
+            82,
+            62,
+            74,
+            112,
+            19,
+            5,
+            9,
+            8,
+            114,
+            15
+          ],
+          [
+            3,
+            146,
+            6,
+            155,
+            33,
+            14,
+            45,
+            5,
+            76,
+            17
+          ],
+          [
+            2,
+            12,
+            31,
+            138,
+            120,
+            72,
+            81,
+            27,
+            12,
+            5
+          ],
+          [
+            5,
+            11,
+            18,
+            181,
+            33,
+            131,
+            89,
+            20,
+            9,
+            3
+          ],
+          [
+            4,
+            28,
+            15,
+            90,
+            189,
+            55,
+            79,
+            28,
+            8,
+            4
+          ],
+          [
+            0,
+            4,
+            11,
+            148,
+            48,
+            199,
+            69,
+            19,
+            0,
+            2
+          ],
+          [
+            0,
+            5,
+            8,
+            110,
+            114,
+            59,
+            183,
+            20,
+            1,
+            0
+          ],
+          [
+            3,
+            23,
+            3,
+            145,
+            88,
+            96,
+            69,
+            55,
+            6,
+            12
+          ],
+          [
+            19,
+            79,
+            41,
+            73,
+            25,
+            4,
+            7,
+            6,
+            226,
+            20
+          ],
+          [
+            2,
+            74,
+            10,
+            169,
+            18,
+            33,
+            23,
+            26,
+            95,
+            50
+          ]
+        ],
+        "error_examples": [
+          [
+            15,
+            18,
+            26
+          ],
+          [
+            8,
+            12,
+            27
+          ],
+          [
+            1,
+            4,
+            6
+          ],
+          [
+            14,
+            16,
+            37
+          ],
+          [
+            53,
+            79,
+            94
+          ],
+          [
+            60,
+            62,
+            72
+          ],
+          [
+            3,
+            13,
+            19
+          ],
+          [
+            11,
+            22,
+            28
+          ],
+          [
+            43,
+            56,
+            107
+          ],
+          [
+            0,
+            2,
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "reason": "Regional archetypes recognized far more cats and dogs than the animal tree did, but the absolute road and sky archetypes rejected many vehicles. Combine class-family evidence with relative vehicle contrasts, and measure each animal archetype relative to the shared animal-model average.",
+      "prediction": "The truck head bias is a positive offset on the post-pooling score. Doubling it should increase the mean truck logit for truck images.",
+      "probe": {
+        "parameter": "head.bias",
+        "index": [
+          9
+        ],
+        "factor": 2,
+        "true_class": 9,
+        "logit_class": 9,
+        "direction": "increase"
+      },
+      "sha256": "20ee54a8c99c00cf7b1f9b860d5fc74ca35d998c1a6fe33f54811782beefe39f",
+      "builder_sha256": "1986c64affb20f87df46778b6dc19d388d8f0ced6953ccefe0d878d8a9309c2b",
+      "checkpoint_sha256": "36560f89026b05a408ace15eedaf0aa444f4fc25fbf9a4839d8e4ba83d0bb0e3",
+      "empty_data_replay": true,
+      "feedback": {
+        "samples": 5000,
+        "correct": 1344,
+        "top1": 0.2688,
+        "confusion_matrix": [
+          [
+            69,
+            48,
+            65,
+            113,
+            19,
+            5,
+            7,
+            5,
+            65,
+            104
+          ],
+          [
+            3,
+            135,
+            4,
+            129,
+            26,
+            14,
+            31,
+            1,
+            7,
+            150
+          ],
+          [
+            3,
+            17,
+            30,
+            134,
+            112,
+            72,
+            78,
+            27,
+            5,
+            22
+          ],
+          [
+            5,
+            25,
+            18,
+            172,
+            21,
+            135,
+            86,
+            20,
+            3,
+            15
+          ],
+          [
+            9,
+            41,
+            10,
+            81,
+            175,
+            58,
+            75,
+            28,
+            4,
+            19
+          ],
+          [
+            2,
+            12,
+            11,
+            137,
+            46,
+            201,
+            62,
+            19,
+            1,
+            9
+          ],
+          [
+            0,
+            13,
+            7,
+            110,
+            107,
+            60,
+            180,
+            19,
+            0,
+            4
+          ],
+          [
+            3,
+            40,
+            3,
+            136,
+            73,
+            94,
+            58,
+            50,
+            2,
+            41
+          ],
+          [
+            21,
+            72,
+            24,
+            67,
+            14,
+            4,
+            6,
+            6,
+            136,
+            150
+          ],
+          [
+            3,
+            65,
+            6,
+            146,
+            10,
+            31,
+            17,
+            13,
+            13,
+            196
+          ]
+        ],
+        "error_examples": [
+          [
+            15,
+            18,
+            26
+          ],
+          [
+            8,
+            27,
+            42
+          ],
+          [
+            1,
+            4,
+            6
+          ],
+          [
+            14,
+            16,
+            37
+          ],
+          [
+            9,
+            53,
+            64
+          ],
+          [
+            60,
+            62,
+            72
+          ],
+          [
+            3,
+            13,
+            19
+          ],
+          [
+            11,
+            22,
+            28
+          ],
+          [
+            43,
+            56,
+            103
+          ],
+          [
+            0,
+            2,
+            21
+          ]
+        ]
+      }
+    },
+    {
+      "round": 5,
+      "reason": "The pooled prototypes were weak on small perched birds, portrait pets and foreground pose, exemplified by errors 1 and 60. Keep token signals through the second block: compare them with row ends, column ends, a local surround and a reflection, measure local color and texture nonlinearly, then pool. The readout uses separate bounded contrasts for each pair of similar classes.",
+      "prediction": "Removing the bird head's constant intercept reduces its mean logit on birds; it is added after the token-dependent pairwise evidence.",
+      "probe": {
+        "parameter": "head.bias",
+        "index": [
+          2
+        ],
+        "factor": 0,
+        "true_class": 2,
+        "logit_class": 2,
+        "direction": "decrease"
+      },
+      "sha256": "588c247f39a120147daf8c2896657cd1e7ef80896961dfc7e190b98633111c37",
+      "builder_sha256": "2d586f24415cc62a5327f4af81aeb5767d87cb2bdc141124db6d4d131627483f",
+      "checkpoint_sha256": "d574138ffd1bfdc501eddc535fd1233ae26ec05a2d34420adc68363bee8fab63",
+      "empty_data_replay": true,
+      "feedback": {
+        "samples": 5000,
+        "correct": 1436,
+        "top1": 0.2872,
+        "confusion_matrix": [
+          [
+            226,
+            39,
+            12,
+            1,
+            4,
+            1,
+            8,
+            9,
+            144,
+            56
+          ],
+          [
+            55,
+            199,
+            4,
+            0,
+            7,
+            2,
+            7,
+            19,
+            116,
+            91
+          ],
+          [
+            56,
+            65,
+            45,
+            0,
+            67,
+            21,
+            109,
+            71,
+            18,
+            48
+          ],
+          [
+            44,
+            98,
+            27,
+            4,
+            26,
+            88,
+            80,
+            59,
+            27,
+            47
+          ],
+          [
+            29,
+            122,
+            7,
+            0,
+            100,
+            18,
+            94,
+            52,
+            25,
+            53
+          ],
+          [
+            31,
+            93,
+            25,
+            5,
+            57,
+            104,
+            85,
+            55,
+            9,
+            36
+          ],
+          [
+            14,
+            86,
+            19,
+            1,
+            80,
+            17,
+            192,
+            58,
+            5,
+            28
+          ],
+          [
+            28,
+            139,
+            8,
+            0,
+            49,
+            20,
+            43,
+            83,
+            16,
+            114
+          ],
+          [
+            67,
+            60,
+            12,
+            0,
+            2,
+            1,
+            2,
+            7,
+            307,
+            42
+          ],
+          [
+            26,
+            82,
+            6,
+            0,
+            9,
+            3,
+            6,
+            28,
+            164,
+            176
+          ]
+        ],
+        "error_examples": [
+          [
+            15,
+            18,
+            26
+          ],
+          [
+            8,
+            27,
+            61
+          ],
+          [
+            1,
+            4,
+            6
+          ],
+          [
+            14,
+            16,
+            29
+          ],
+          [
+            5,
+            9,
+            53
+          ],
+          [
+            32,
+            60,
+            62
+          ],
+          [
+            3,
+            13,
+            19
+          ],
+          [
+            11,
+            17,
+            22
+          ],
+          [
+            31,
+            43,
+            56
+          ],
+          [
+            0,
+            2,
+            21
+          ]
+        ]
+      }
+    },
+    {
+      "round": 6,
+      "reason": "The pairwise tests left virtually no domain for cats, and could treat the same hue as several distinct cues. Switch to explicit regional histograms: allocate mass to blue/neutral/yellow, red/neutral/green, brightness and texture bins. The third attention sums hand-specified log likelihoods for mixtures of plausible materials, separately from shape evidence.",
+      "prediction": "The semantic score for frog receives a +1 head bias after the material competition. Reversing that bias should decrease the mean frog logit on frogs.",
+      "probe": {
+        "parameter": "head.bias",
+        "index": [
+          6
+        ],
+        "factor": -1,
+        "true_class": 6,
+        "logit_class": 6,
+        "direction": "decrease"
+      },
+      "sha256": "9e7eaca428c40d238e783d44b890d14ee63ffd162d5723b2f8f8293ab04c60b9",
+      "builder_sha256": "cc9421a7caf7d801f1ff23a5e7e87d6633a0ce03ce7dfb815c60b344a2c87147",
+      "checkpoint_sha256": "79b3535c1a92011301db58e3f402c7d10909e511fe45812a6b916f897c383d0a",
+      "empty_data_replay": true,
+      "feedback": {
+        "samples": 5000,
+        "correct": 1373,
+        "top1": 0.2746,
+        "confusion_matrix": [
+          [
+            106,
+            58,
+            2,
+            0,
+            6,
+            3,
+            5,
+            6,
+            146,
+            168
+          ],
+          [
+            4,
+            190,
+            0,
+            1,
+            4,
+            1,
+            5,
+            11,
+            64,
+            220
+          ],
+          [
+            27,
+            94,
+            10,
+            17,
+            46,
+            41,
+            66,
+            52,
+            27,
+            120
+          ],
+          [
+            6,
+            131,
+            1,
+            27,
+            35,
+            39,
+            57,
+            37,
+            17,
+            150
+          ],
+          [
+            6,
+            116,
+            6,
+            10,
+            131,
+            20,
+            59,
+            55,
+            20,
+            77
+          ],
+          [
+            9,
+            156,
+            1,
+            29,
+            51,
+            46,
+            51,
+            58,
+            15,
+            84
+          ],
+          [
+            4,
+            89,
+            1,
+            34,
+            94,
+            25,
+            136,
+            57,
+            8,
+            52
+          ],
+          [
+            2,
+            154,
+            0,
+            4,
+            54,
+            3,
+            18,
+            108,
+            4,
+            153
+          ],
+          [
+            6,
+            78,
+            0,
+            1,
+            2,
+            1,
+            0,
+            2,
+            253,
+            157
+          ],
+          [
+            0,
+            76,
+            0,
+            0,
+            2,
+            0,
+            1,
+            12,
+            43,
+            366
+          ]
+        ],
+        "error_examples": [
+          [
+            15,
+            18,
+            26
+          ],
+          [
+            8,
+            27,
+            44
+          ],
+          [
+            1,
+            4,
+            6
+          ],
+          [
+            14,
+            16,
+            29
+          ],
+          [
+            5,
+            9,
+            53
+          ],
+          [
+            32,
+            34,
+            60
+          ],
+          [
+            3,
+            13,
+            19
+          ],
+          [
+            11,
+            17,
+            22
+          ],
+          [
+            43,
+            56,
+            103
+          ],
+          [
+            2,
+            47,
+            100
+          ]
+        ]
+      }
+    },
+    {
+      "round": 7,
+      "reason": "Material-only archetype competition frequently preferred truck both to actual ships and to portraits. Marginalize each hand-described class's settings, use the resulting likelihoods in family and pair contrasts, and add relative dark wheel, eye and snout templates plus central-versus-outer focus.",
+      "prediction": "The ship bias is a positive constant added to every ship score. Zeroing it should reduce the mean ship logit for ships.",
+      "probe": {
+        "parameter": "head.bias",
+        "index": [
+          8
+        ],
+        "factor": 0,
+        "true_class": 8,
+        "logit_class": 8,
+        "direction": "decrease"
+      },
+      "sha256": "5dbf278a40f59a9283350e31835939c50a1299fdb8df26986c45c4255871a4cc",
+      "builder_sha256": "4c18b44931c914b1100b191f35415ca9ce5f473804c882a6fe0eb27b7a8f7b4c",
+      "checkpoint_sha256": "225f20dc733b5a15189a4a596a0f679684e0e70b4b834e94fc84b64a35f941b0",
+      "empty_data_replay": true,
+      "feedback": {
+        "samples": 5000,
+        "correct": 1468,
+        "top1": 0.2936,
+        "confusion_matrix": [
+          [
+            225,
+            43,
+            9,
+            3,
+            3,
+            0,
+            5,
+            2,
+            129,
+            81
+          ],
+          [
+            45,
+            214,
+            3,
+            1,
+            3,
+            2,
+            9,
+            14,
+            50,
+            159
+          ],
+          [
+            75,
+            92,
+            93,
+            7,
+            26,
+            40,
+            56,
+            23,
+            22,
+            66
+          ],
+          [
+            32,
+            109,
+            34,
+            35,
+            19,
+            55,
+            78,
+            34,
+            17,
+            87
+          ],
+          [
+            27,
+            152,
+            51,
+            1,
+            60,
+            19,
+            61,
+            39,
+            25,
+            65
+          ],
+          [
+            28,
+            125,
+            41,
+            45,
+            28,
+            56,
+            68,
+            42,
+            9,
+            58
+          ],
+          [
+            17,
+            112,
+            41,
+            7,
+            50,
+            25,
+            148,
+            51,
+            5,
+            44
+          ],
+          [
+            16,
+            156,
+            10,
+            7,
+            35,
+            24,
+            34,
+            86,
+            12,
+            120
+          ],
+          [
+            79,
+            83,
+            4,
+            1,
+            0,
+            0,
+            1,
+            0,
+            257,
+            75
+          ],
+          [
+            17,
+            96,
+            0,
+            1,
+            1,
+            8,
+            4,
+            14,
+            65,
+            294
+          ]
+        ],
+        "error_examples": [
+          [
+            15,
+            18,
+            26
+          ],
+          [
+            27,
+            61,
+            76
+          ],
+          [
+            1,
+            4,
+            6
+          ],
+          [
+            14,
+            16,
+            29
+          ],
+          [
+            5,
+            9,
+            52
+          ],
+          [
+            32,
+            34,
+            60
+          ],
+          [
+            3,
+            13,
+            19
+          ],
+          [
+            11,
+            17,
+            22
+          ],
+          [
+            31,
+            43,
+            56
+          ],
+          [
+            0,
+            2,
+            35
+          ]
+        ]
+      }
+    },
+    {
+      "round": 8,
+      "reason": "Many animals still went to road vehicles from aggregate edge energy. Measure coherence of the signed derivative across a row against an incoherent-sign null, and the dark underbody band relative to the bright strip beneath it. Compare against a partially aligned geometry instead of awarding vehicle evidence for every positive anisotropy. Within animals combine bounded material and shape comparisons.",
+      "prediction": "The car logit includes a positive intercept. Reversing this intercept should decrease mean car-on-car logit.",
+      "probe": {
+        "parameter": "head.bias",
+        "index": [
+          1
+        ],
+        "factor": -1,
+        "true_class": 1,
+        "logit_class": 1,
+        "direction": "decrease"
+      },
+      "sha256": "dd857c7dce7226de963cd68b3428556e01dbe8c18f07787b90723031aab8a77f",
+      "builder_sha256": "f7fddf0a9c8d9c194df249bab0050797656984250cc3b7c8da55c505a3fd7006",
+      "checkpoint_sha256": "3d46dcc06d4a8a1302be35795d18efc77a178e04fb19251caf1a2ce91eebd68b",
+      "empty_data_replay": true,
+      "feedback": {
+        "samples": 5000,
+        "correct": 1509,
+        "top1": 0.3018,
+        "confusion_matrix": [
+          [
+            165,
+            30,
+            57,
+            12,
+            8,
+            1,
+            10,
+            3,
+            143,
+            71
+          ],
+          [
+            32,
+            171,
+            4,
+            30,
+            17,
+            0,
+            27,
+            8,
+            77,
+            134
+          ],
+          [
+            39,
+            37,
+            67,
+            95,
+            67,
+            22,
+            99,
+            13,
+            21,
+            40
+          ],
+          [
+            21,
+            67,
+            19,
+            129,
+            28,
+            33,
+            115,
+            13,
+            19,
+            56
+          ],
+          [
+            20,
+            69,
+            31,
+            63,
+            135,
+            6,
+            99,
+            16,
+            22,
+            39
+          ],
+          [
+            12,
+            67,
+            25,
+            138,
+            50,
+            40,
+            109,
+            19,
+            7,
+            33
+          ],
+          [
+            7,
+            32,
+            19,
+            91,
+            102,
+            10,
+            191,
+            13,
+            3,
+            32
+          ],
+          [
+            12,
+            97,
+            4,
+            67,
+            61,
+            8,
+            100,
+            40,
+            18,
+            93
+          ],
+          [
+            52,
+            50,
+            17,
+            9,
+            6,
+            1,
+            5,
+            4,
+            304,
+            52
+          ],
+          [
+            9,
+            66,
+            0,
+            30,
+            6,
+            2,
+            24,
+            15,
+            81,
+            267
+          ]
+        ],
+        "error_examples": [
+          [
+            15,
+            18,
+            26
+          ],
+          [
+            27,
+            61,
+            76
+          ],
+          [
+            1,
+            4,
+            6
+          ],
+          [
+            14,
+            16,
+            51
+          ],
+          [
+            9,
+            53,
+            64
+          ],
+          [
+            32,
+            34,
+            60
+          ],
+          [
+            3,
+            13,
+            19
+          ],
+          [
+            11,
+            17,
+            22
+          ],
+          [
+            31,
+            43,
+            56
+          ],
+          [
+            0,
+            2,
+            35
+          ]
+        ]
+      }
+    },
+    {
+      "round": 9,
+      "reason": "The fixed center mixed foreground and background on small horses and birds, while blue cars could look like water. Make the last attention content-dependent: use border-relative color and texture to emphasize salient center patches, favor context at the top and bottom, and read saliency-weighted shape moments and height.",
+      "prediction": "Doubling the positive airplane intercept increases its mean logit on airplanes, independently of saliency attention.",
+      "probe": {
+        "parameter": "head.bias",
+        "index": [
+          0
+        ],
+        "factor": 2,
+        "true_class": 0,
+        "logit_class": 0,
+        "direction": "increase"
+      },
+      "sha256": "1e9f1649393008309d17f0d2d182daab0b0be5626aac73153c3f7825b1850d60",
+      "builder_sha256": "ca1fe0826795fc17036b3924c83c475e871d74655a3784c1c172346afa72c36b",
+      "checkpoint_sha256": "cdf973cab7883f52167ed754f2c6d5e19f8f65e299035f8756f50c143354da55",
+      "empty_data_replay": true,
+      "feedback": {
+        "samples": 5000,
+        "correct": 1478,
+        "top1": 0.2956,
+        "confusion_matrix": [
+          [
+            174,
+            23,
+            44,
+            11,
+            7,
+            1,
+            8,
+            4,
+            100,
+            128
+          ],
+          [
+            30,
+            156,
+            4,
+            36,
+            20,
+            0,
+            27,
+            8,
+            53,
+            166
+          ],
+          [
+            38,
+            27,
+            69,
+            91,
+            70,
+            33,
+            75,
+            18,
+            15,
+            64
+          ],
+          [
+            19,
+            52,
+            13,
+            127,
+            26,
+            40,
+            109,
+            19,
+            16,
+            79
+          ],
+          [
+            17,
+            53,
+            28,
+            64,
+            152,
+            9,
+            81,
+            27,
+            10,
+            59
+          ],
+          [
+            13,
+            42,
+            26,
+            150,
+            44,
+            43,
+            90,
+            34,
+            9,
+            49
+          ],
+          [
+            11,
+            25,
+            18,
+            97,
+            107,
+            13,
+            175,
+            18,
+            4,
+            32
+          ],
+          [
+            15,
+            83,
+            3,
+            71,
+            64,
+            7,
+            87,
+            58,
+            10,
+            102
+          ],
+          [
+            53,
+            42,
+            22,
+            13,
+            7,
+            3,
+            3,
+            3,
+            236,
+            118
+          ],
+          [
+            13,
+            60,
+            2,
+            38,
+            11,
+            1,
+            12,
+            27,
+            48,
+            288
+          ]
+        ],
+        "error_examples": [
+          [
+            15,
+            18,
+            26
+          ],
+          [
+            8,
+            27,
+            61
+          ],
+          [
+            1,
+            4,
+            6
+          ],
+          [
+            14,
+            16,
+            51
+          ],
+          [
+            5,
+            9,
+            53
+          ],
+          [
+            32,
+            34,
+            60
+          ],
+          [
+            13,
+            19,
+            23
+          ],
+          [
+            11,
+            17,
+            22
+          ],
+          [
+            31,
+            43,
+            56
+          ],
+          [
+            0,
+            2,
+            35
+          ]
+        ]
+      }
+    },
+    {
+      "round": 10,
+      "reason": "The strong foreground pooling helped some grazers but hurt ships; the diagnosed dark horse against a horizon still went to truck. Use milder foreground weighting, a lower-flank horizontal ripple indicator at two wavelengths, and class-specific material evidence across the family split. Include alternate open-sky, pasture, pavement, and warm-pet modes.",
+      "prediction": "The dog head intercept is positive and separate from the warm-portrait pathway. Removing it will decrease the mean dog logit on dogs.",
+      "probe": {
+        "parameter": "head.bias",
+        "index": [
+          5
+        ],
+        "factor": 0,
+        "true_class": 5,
+        "logit_class": 5,
+        "direction": "decrease"
+      },
+      "sha256": "a55de1bab31287c866ff6849fb73466a1c57e467140f638b113f637ec4598eb1",
+      "builder_sha256": "759fea0c9df171bd683d309375f43493f0a02021848e8c024b8945de0978982a",
+      "checkpoint_sha256": "dde5c6bda345c801adb30a07c89670f7f3b3489bb2ad42be5acd0fa6c57a4d42",
+      "empty_data_replay": true,
+      "feedback": {
+        "samples": 5000,
+        "correct": 1521,
+        "top1": 0.3042,
+        "confusion_matrix": [
+          [
+            196,
+            23,
+            34,
+            14,
+            9,
+            5,
+            11,
+            10,
+            145,
+            53
+          ],
+          [
+            33,
+            190,
+            4,
+            25,
+            15,
+            3,
+            23,
+            7,
+            107,
+            93
+          ],
+          [
+            38,
+            38,
+            47,
+            90,
+            56,
+            45,
+            86,
+            55,
+            20,
+            25
+          ],
+          [
+            20,
+            57,
+            13,
+            123,
+            22,
+            66,
+            105,
+            35,
+            17,
+            42
+          ],
+          [
+            19,
+            61,
+            28,
+            62,
+            120,
+            16,
+            92,
+            56,
+            18,
+            28
+          ],
+          [
+            12,
+            50,
+            17,
+            128,
+            38,
+            90,
+            92,
+            43,
+            3,
+            27
+          ],
+          [
+            10,
+            28,
+            10,
+            83,
+            80,
+            40,
+            191,
+            37,
+            2,
+            19
+          ],
+          [
+            13,
+            98,
+            1,
+            66,
+            51,
+            12,
+            85,
+            104,
+            10,
+            60
+          ],
+          [
+            80,
+            45,
+            22,
+            10,
+            5,
+            6,
+            4,
+            4,
+            284,
+            40
+          ],
+          [
+            15,
+            84,
+            3,
+            37,
+            10,
+            5,
+            20,
+            24,
+            126,
+            176
+          ]
+        ],
+        "error_examples": [
+          [
+            15,
+            18,
+            26
+          ],
+          [
+            27,
+            61,
+            76
+          ],
+          [
+            1,
+            4,
+            6
+          ],
+          [
+            14,
+            16,
+            51
+          ],
+          [
+            5,
+            9,
+            53
+          ],
+          [
+            32,
+            34,
+            60
+          ],
+          [
+            13,
+            19,
+            23
+          ],
+          [
+            11,
+            22,
+            28
+          ],
+          [
+            31,
+            43,
+            56
+          ],
+          [
+            0,
+            2,
+            35
+          ]
+        ]
+      }
+    }
+  ]
+}

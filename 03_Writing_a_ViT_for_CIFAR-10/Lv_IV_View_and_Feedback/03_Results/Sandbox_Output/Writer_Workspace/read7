@@ -1,0 +1,56 @@
+# Single soft material law per region of a category: allow all its designed
+# scene variants in marginal proportions, favoring robustness to pose changes.
+refs=torch.tensor([[2.,7,3],[2,8,2],[3,6,3],[4,4,4]])/12
+wvar=[1.,1.,.7,.8];regs='tcb';classll=[]
+for c in range(10):
+ score=0*one
+ for ri,u in enumerate(regs):
+  prob=0
+  for mode in scenes[c]:
+   names=mode[ri].split();prob+=sum(torch.tensor(materials[k],dtype=torch.float32)/12 for k in names)/(2*len(names))
+  ll=((.75*prob+.25*refs)/refs).log()*torch.tensor(wvar)[:,None]
+  for j,half in enumerate([('bp','bm'),('rp','rm')]):
+   score+=ll[j,1]*one+(ll[j,0]-ll[j,1])*X[u+half[0]]+(ll[j,2]-ll[j,1])*X[u+half[1]]
+  # Compare brightness and texture gradients without an assumed gray/sharpness frequency
+  score+=(ll[2,0]-ll[2,2])*.5*X[u+'l']+(ll[3,2]-ll[3,0])*.5*X[u+'tex']
+ classll.append(score)
+for u in regs:
+ X[u+'blue']=X[u+'bp']-X[u+'bm'];X[u+'leaf']=X[u+'rm']-X[u+'rp'];X[u+'yellow']=X[u+'bm'];X[u+'sharp']=X[u+'tex'];X[u+'warm']=X[u+'rp']-X[u+'rm']
+X['sky']=X['tl']-X['bl'];X['obj']=X['tl']+X['bl']-2*X['cl'];X['warmbody']=.5*(X['tleaf']+X['bleaf'])-X['cleaf'];X['calm']=-X['ttex']-.6*X['btex'];X['focus']=2*X['cfocus']-X['tfocus']-X['bfocus'];X['rough']=X['ttex']+X['btex']
+def lin(txt):
+ z=0*one
+ for term in txt.split():
+  k,v=term.split(':');z+=float(v)*(one if k=='bias' else X[k])
+ return z
+# Pairwise contests: prefer semantic tests specific to the two alternatives.
+# For example, coloring matters less than geometry for a truck vs a car.
+g=65536.;dst={c:28-c for c in range(10)};cars=[0,1,8,9];anim=[2,3,4,5,6,7]
+for c,i in dst.items():
+ unit(2,reg(i,g)+4*one,[(i,-g)]);s['blocks.2.fc2.bias'][i]+=4*g
+ s['head.weight'][c]=reg(i,g)[:32];s['head.bias'][c]=1
+
+def contest(e,pos,neg,wt,cap=True):
+ if type(pos)==int:pos=[pos]
+ if type(neg)==int:neg=[neg]
+ signs=[(dst[c],wt*g*(1 if c in pos else -1)) for c in pos+neg]
+ if cap:
+  for sg in [1,-1]:unit(2,5*(e+sg*one),[(i,v*sg/5) for i,v in signs])
+  for i,v in signs:s['blocks.2.fc2.bias'][i]-=v
+ else:
+  unit(2,e+12*one,signs)
+  for i,v in signs:s['blocks.2.fc2.bias'][i]-=v*12
+# Partition evidence: shared material-vs-structure discrimination, and
+# class-conditional choices constrained to bounded votes.
+llveh=sum(classll[c] for c in cars)/4;llanim=sum(classll[c] for c in anim)/6
+contest((llveh-llanim)*.5+lin('h:1.1 axis:.55 layer:.8 wheel:.7'),cars,anim,1,False)
+ctests={
+ (0,1):'calm:1 bl:.8 wheel:-1 layer:-.5', (0,8):'calm:.55 layer:-1 h:-.75 bl:1 sky:-.55 obj:.6', (0,9):'calm:1.15 bl:.85 wheel:-1 axis:-.35',
+ (1,8):'tl:-.65 sky:-.7 wheel:1.5 rough:.45', (1,9):'tl:-1 sky:-.6 obj:-.65 cl:-.4', (8,9):'bblue:.65 btex:-.55 layer:.7 h:.6 wheel:-1.35'}
+atests={
+(2,3):'focus:.65 calm:1 eye:-.85 nose:-.7', (2,4):'focus:.65 calm:.85 h:-.5', (2,5):'calm:1.1 focus:.6 nose:-1.4', (2,6):'calm:1 focus:.85 cblue:.4', (2,7):'calm:.7 focus:.55 obj:-.7 warmbody:-.75 leg:-1',
+(3,4):'eye:1.4 h:-.7 warmbody:-.65', (3,5):'eye:1.4 nose:-1.9 fur:.85 cl:.45 h:.6', (3,6):'eye:1.3 cl:.4 cblue:.4 h:-.65', (3,7):'eye:1.3 h:-.4 warmbody:-1 sky:-.6 leg:-1',
+(4,5):'h:1.05 nose:-1.4 tl:-.65', (4,6):'warmbody:.6 obj:.55 h:.7 leg:.5', (4,7):'sky:-.85 obj:-.7 warmbody:-.75 tleaf:.65',
+(5,6):'cwarm:.6 h:-.9 nose:1.5', (5,7):'h:-1.2 sky:-.75 nose:1.4 warmbody:-.45', (6,7):'warmbody:-.85 obj:-.65 sky:-.6 leg:-.85'}
+for bank,wt in [(ctests,1/3),(atests,1/5)]:
+ for (i,j),expr in bank.items():contest(.85*(classll[i]-classll[j])+lin(expr),i,j,wt)
+print(used);torch.save(s,'programmed.pt')

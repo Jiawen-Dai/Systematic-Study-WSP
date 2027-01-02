@@ -1,0 +1,29 @@
+{
+  "selected_epoch": 76,
+  "checkpoint": "best.pt",
+  "checkpoint_sha256": "0fe1a1f9d81ba9b1ce6cfdcac42ec5a17264c742344b73c8a0cfc9cfba4c8c65",
+  "train": {
+    "samples": 50000,
+    "correct": 39311,
+    "top1": 0.78622,
+    "mean_cross_entropy": 0.6048859851215117
+  },
+  "validation": {
+    "samples": 10000,
+    "correct": 6668,
+    "top1": 0.6668,
+    "mean_cross_entropy": 1.0076198750143828
+  },
+  "validation_source": "official CIFAR-10 test_batch",
+  "final": {
+    "epoch": 200,
+    "checkpoint": "programmed.pt",
+    "checkpoint_sha256": "ac11d01a99da790c8adbed11284847e6f67ef1ef8037798ca20e728c4773b649",
+    "validation": {
+      "samples": 10000,
+      "correct": 6464,
+      "top1": 0.6464,
+      "mean_cross_entropy": 1.2953632716237575
+    }
+  }
+}

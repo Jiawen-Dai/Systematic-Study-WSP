@@ -1,0 +1,81 @@
+{
+  "started_utc": "2026-12-01T19:23:14.990499+00:00",
+  "limit": 6,
+  "pytorch_memory_cap_gib": 4,
+  "scorer_sha256": "9a0e336eba698199134e4673005488abe3c4e776539d0a09ef9a1cefb2695222",
+  "protocol_sha256": "7f056dbecd42216a1c89ecf037a59c66b7ad4f3145f9b4246c74a1f8beb04d94",
+  "assignments": [
+    [
+      {
+        "index": 2,
+        "uuid": "gpu-slot-18",
+        "name": "NVIDIA H100 80GB HBM3",
+        "free_mib": 45502,
+        "utilization": 100
+      },
+      [
+        "R20"
+      ]
+    ],
+    [
+      {
+        "index": 5,
+        "uuid": "gpu-slot-19",
+        "name": "NVIDIA H100 80GB HBM3",
+        "free_mib": 36382,
+        "utilization": 100
+      },
+      [
+        "BP100"
+      ]
+    ],
+    [
+      {
+        "index": 6,
+        "uuid": "gpu-slot-20",
+        "name": "NVIDIA H100 80GB HBM3",
+        "free_mib": 34946,
+        "utilization": 100
+      },
+      [
+        "BP101"
+      ]
+    ],
+    [
+      {
+        "index": 1,
+        "uuid": "gpu-slot-21",
+        "name": "NVIDIA H100 80GB HBM3",
+        "free_mib": 34520,
+        "utilization": 100
+      },
+      [
+        "R8"
+      ]
+    ],
+    [
+      {
+        "index": 7,
+        "uuid": "gpu-slot-23",
+        "name": "NVIDIA H100 80GB HBM3",
+        "free_mib": 24004,
+        "utilization": 100
+      },
+      [
+        "BP298"
+      ]
+    ],
+    [
+      {
+        "index": 4,
+        "uuid": "gpu-slot-22",
+        "name": "NVIDIA H100 80GB HBM3",
+        "free_mib": 22584,
+        "utilization": 100
+      },
+      [
+        "BP299"
+      ]
+    ]
+  ]
+}

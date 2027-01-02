@@ -1,0 +1,12 @@
+{
+  "sha256": {
+    "assets-manifest.json": "552c2920307b2d578bb1719d3418785958d26a45049975552e417987a3c0da3b",
+    "diagnostics.py": "068199199680bd5d64b6367c574991de3fcfea638150a15bb1f761bb3cdf5d2f",
+    "gateway.py": "2ac9496db4166125fa01103dc6c7f73e1543452dbb7b222f6ffcad2d37c4b01c",
+    "inference.py": "52359533aa5931041c356ca5958abd2089a31b7f5ccb3a672f8a0f9f667b428c",
+    "prepare_data.py": "d7300f9990c51db09833bdd8ffd37363fd706f03cdefd7b24fc067d4058b6fbc",
+    "prompt_en.md": "41b2236b3ba1485e878b3054cb4f9bbb33735a29cee3e9ea010fa6cea1956c8f",
+    "sandbox.py": "da637ae5e2414a51d5277a5e5cd2af6da9fc81b1f2d403da865e3c0876eac7c6",
+    "score.py": "4237bf6b3ddb022edc6410857e579012c8dab8f63671fad607a0ad1c7cae3f29"
+  }
+}

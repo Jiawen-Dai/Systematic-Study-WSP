@@ -1,0 +1,28 @@
+# Hand-specified scene archetypes in physical attributes. Signed color codes
+# describe materials (sky, sea, grass, earth, asphalt, fur), not sample centroids.
+# Unspecified attribute axes have the origin as the broad reference state.
+proto=[
+ ['tb:1 bb:.8 cb:.35 tl:.45 bl:.45 tg:-.2 bg:-.2 h:.45 bt:-1 tt:-1 object:.7 darkbody:.8 a:.1', 'tb:.15 bb:.1 tl:.65 bl:.45 h:.3 tt:-1 bt:-.7 ct:.1 object:.8 darkbody:.8 a:.3'],
+ ['bl:-.65 tl:-.15 cl:-.3 h:1 a:.8 bh:.65 ct:.8 object:.3 bt:.2 skyline:.4', 'h:.8 a:.8 bh:.7 ct:.8 object:.6 paint:.8 ruddy:.5 bl:-.5 darkbody:-.2'],
+ ['tg:.85 bg:.7 tb:-.35 bb:-.4 h:-.4 a:-.6 tt:-.8 bt:-.6 object:.8 dry:.6', 'tb:.65 bb:.35 h:-.5 a:-.55 tt:-.6 bt:-.65 object:.6 darkbody:.7 ruddy:.5'],
+ ['tb:-.25 bb:-.25 cb:-.25 h:-.45 a:-.5 ct:.65 object:.45 symmetric:.5 tg:-.35 bg:-.35', 'tb:-.1 bb:-.2 tl:.35 bl:.3 h:-.5 a:-.4 ct:.3 object:.45 symmetric:.6 darkbody:.6'],
+ ['tg:.8 bg:.85 cg:.2 tb:-.65 bb:-.7 cb:-.65 tl:-.45 h:.15 a:-.55 tt:.5 bt:.5 ruddy:.65', 'tb:-.55 bb:-.6 cb:-.5 tg:.45 bg:.35 cg:-.05 tl:-.5 h:.1 a:-.3 tt:-.2 ruddy:.5 object:.3'],
+ ['tb:-.35 bb:-.4 cb:-.5 cg:-.65 h:-.8 a:-.55 cl:.25 ct:.55 symmetric:.3 object:.55', 'bg:.6 tg:.25 tb:-.45 bb:-.5 cb:-.5 cg:-.55 h:-.7 a:-.4 ct:.65 darkbody:.4 ruddy:.8'],
+ ['tb:-.85 bb:-.9 cb:-1 tl:-.4 bl:-.2 tt:.3 bt:.55 h:-.15 a:-.35 cg:.35', 'tb:-.75 bb:-.75 cb:-1 tg:-.25 bg:-.35 cg:-.6 tl:-.5 bt:.3 h:-.15 a:-.4 dry:.5'],
+ ['tl:.65 tb:.35 bb:-.7 bg:.85 cg:-.45 cb:-.6 h:.1 a:-.45 skyline:.65 ruddy:.8 darkbody:.6 bh:-.65', 'bg:.6 bb:-.55 tb:-.45 cb:-.55 cl:-.45 tg:.35 ruddy:.8 darkbody:.55 h:-.2 bh:-.75 a:-.45'],
+ ['tb:.35 bb:.85 cb:.2 tl:.7 bl:-.35 h:1 a:.55 bh:1 tt:-.75 skyline:.9 object:.4', 'tb:.15 bb:.3 tl:.5 bl:-.4 h:1 a:.55 bh:1 skyline:.8 tt:-.3 bt:.55'],
+ ['tb:.5 tl:.7 bl:-.5 h:.65 a:1 skyline:1 ct:.6 tt:-.1 bt:.25', 'tb:.1 tl:.4 bl:-.4 h:.6 a:1 skyline:.6 ct:.55 paint:.6 darkbody:.65 ruddy:.5']]
+W={'h':2,'a':1.5,'tg':1.4,'bg':1.4,'bb':1.4,'tb':1.4}
+def score(spec):
+ e=0*one
+ for word in spec.split():
+  k,v=word.split(':');v=float(v);e+=W.get(k,1)*v*(X[k]-.5*v*one)
+ return e
+for c,(a,b) in enumerate(proto):
+ a,b=score(a),score(b);i=28-c;g=2**15
+ unit(2,b+24*one,[(i,g)]);s['blocks.2.fc2.bias'][i]-=24*g
+ unit(2,6*(a-b),[(i,g/6)])
+ unit(2,reg(i,g)+4*one,[(i,-g)]);s['blocks.2.fc2.bias'][i]+=4*g
+ s['head.weight'][c]=reg(i,g)[:32];s['head.bias'][c]=1
+print(used)
+torch.save(s,'programmed.pt')

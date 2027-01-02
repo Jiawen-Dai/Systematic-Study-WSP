@@ -1,0 +1,19 @@
+{
+  "probe": {
+    "parameter": "blocks.2.fc2.bias",
+    "index": [],
+    "factor": 2,
+    "true_class": 8,
+    "logit_class": 8,
+    "direction": "decrease"
+  },
+  "split": "validation",
+  "samples": 500,
+  "delta_tolerance": 1e-06,
+  "matches_prediction": true,
+  "status": "ok",
+  "baseline_mean_logit": 0.48389549541473387,
+  "intervened_mean_logit": 0.20654915097355842,
+  "mean_delta": -0.27734634444117545,
+  "direction_observed": "decrease"
+}

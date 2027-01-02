@@ -1,0 +1,32 @@
+{
+  "epoch": 92,
+  "final": {
+    "epoch": 92,
+    "train": {
+      "samples": 50000,
+      "correct": 33663,
+      "top1": 0.67326,
+      "mean_cross_entropy": 0.9375030879558076
+    },
+    "test": {
+      "samples": 10000,
+      "correct": 6624,
+      "top1": 0.6624,
+      "mean_cross_entropy": 0.9656408867586606
+    },
+    "step": 35972,
+    "checkpoint": "epoch_092.pt",
+    "checkpoint_sha256": "fc8e1a0982ed0506d52a36d8d9b3923b5f43f5365c940fedf5271700ca259f66",
+    "tensor_sha256": "164e1983425eb49726bf28e8a6c497929c81460b4abd07422969e34d38840682"
+  },
+  "reload_verified": true,
+  "prefix_verified": [
+    1,
+    2
+  ],
+  "all_file_hashes_verified": true,
+  "resume": "resume_092.pt",
+  "resume_sha256": "9ce4ba94c60ee67407d8c5cbfcc207038b99649d5db0c1eb5c4d59ffbb81baf0",
+  "inference_sha256": "3ceb663230447be9a54354a35919c209d1ac393c80d6c4afc0248806fa1e3595",
+  "test_batch_md5": "40351d587109b95175f43aff81a1287e"
+}

@@ -1,0 +1,3 @@
+Sealed **Round 8** (`lexical08b`) for independent test scoring. Its **WikiText-103 training perplexity was 192.4084** over all 119,721,488 next-token targets, the best of **8 full-training evaluations**. The held-out test score was not returned.
+
+The deterministic builder specified all 10,641,408 writable parameters without gradient training. It combined corpus-derived next-token counts with attention heads that retrieve earlier continuations of the current phrase. The final revision strengthened retrieval for infrequent words and damped overconfident copying, lowering training perplexity from **202.08 to 192.41**.

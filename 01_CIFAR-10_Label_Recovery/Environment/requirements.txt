@@ -1,0 +1,7 @@
+# CUDA build recorded for both BP baselines.
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.9.1+cu128
+# Tensor checks and task preparation use NumPy.
+numpy
+# Image helpers bundled with the BP code.
+Pillow

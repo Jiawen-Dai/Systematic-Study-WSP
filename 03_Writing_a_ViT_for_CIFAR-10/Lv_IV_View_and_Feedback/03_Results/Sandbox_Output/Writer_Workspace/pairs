@@ -1,0 +1,50 @@
+def lin(txt):
+ z=0*one
+ for term in txt.split():
+  k,v=term.split(':');z+=float(v)*(one if k=='bias' else X[k])
+ return z
+# Pairwise contests: prefer semantic tests specific to the two alternatives.
+# For example, coloring matters less than geometry for a truck vs a car.
+g=65536.;dst={c:28-c for c in range(10)};cars=[0,1,8,9];anim=[2,3,4,5,6,7]
+for c,i in dst.items():
+ unit(2,reg(i,g)+4*one,[(i,-g)]);s['blocks.2.fc2.bias'][i]+=4*g
+ s['head.weight'][c]=reg(i,g)[:32];s['head.bias'][c]=1
+
+def contest(e,pos,neg,wt,cap=True):
+ if type(pos)==int:pos=[pos]
+ if type(neg)==int:neg=[neg]
+ signs=[(dst[c],wt*g*(1 if c in pos else -1)) for c in pos+neg]
+ if cap:
+  for sg in [1,-1]:unit(2,5*(e+sg*one),[(i,v*sg/5) for i,v in signs])
+  for i,v in signs:s['blocks.2.fc2.bias'][i]-=v
+ else:
+  unit(2,e+12*one,signs)
+  for i,v in signs:s['blocks.2.fc2.bias'][i]-=v*12
+contest(lin('h:1.5 axis:1 layer:.9 tblue:.55 bblue:.55 tleaf:-.3 bleaf:-.35'),cars,anim,.9,False)
+ctests={
+(0,1):'calm:1.2 tblue:.65 bblue:.8 bl:1 cfocus:.4',
+(0,8):'calm:.7 bh:-1.2 layer:-.65 bl:1 sky:-.7 obj:.8',
+(0,9):'calm:1.25 tblue:.6 bblue:.9 bl:1 axis:-.4',
+(1,8):'tl:-.85 bblue:-1.2 sky:-.8 bh:-.35 rough:.7',
+(1,9):'tl:-1.15 sky:-.75 obj:-.55 bh:.35 cl:-.45',
+(8,9):'calm:.6 bblue:1.4 bh:1 layer:.8 bsharp:-.7 cl:-.45'}
+atests={
+(2,3):'tleaf:.85 bleaf:.65 tblue:.55 bblue:.4 calm:1.3 cfocus:.65 csym:-.75',
+(2,4):'calm:1.2 cfocus:1.1 bblue:.65 tblue:.5 h:-.6 warmbody:-.65',
+(2,5):'tleaf:.85 bleaf:.5 calm:1.2 cfocus:.7 csym:-.7 tblue:.75',
+(2,6):'calm:1.0 cfocus:.8 tblue:1.15 bblue:1.15 tleaf:.8 cy_dummy:0 bias:.4',
+(2,7):'calm:1 cfocus:.65 bblue:1.1 tblue:.35 obj:-.65 warmbody:-1 sky:-.5',
+(3,4):'tleaf:-1.25 bleaf:-1 bblue:.6 h:-.7 csym:.6 warmbody:-.6',
+(3,5):'cl:.65 cblue:.55 furry:.75 h:.75 tl:.55 nose:-3',
+(3,6):'tblue:.65 bblue:1.1 cblue:.75 tleaf:-.75 cl:.65 csym:.6 h:-.55',
+(3,7):'bleaf:-1 tleaf:-.65 sky:-.5 bblue:.75 h:-.65 warmbody:-.65 csym:.65',
+(4,5):'tleaf:1.3 bleaf:1 h:1 tl:-.5 cwarm:-.45 csym:-.55',
+(4,6):'tleaf:1 bleaf:.65 warmbody:.6 ctorso:.65 cblue:.4 byellow:-.45 h:.8',
+(4,7):'tleaf:1.3 tl:-.7 sky:-.9 warmbody:-.65 obj:-.8 rough:-.35',
+(5,6):'tblue:.7 bblue:.85 cwarm:1 h:-1.2 csym:.55 cfocus:.4 tleaf:-.65',
+(5,7):'bleaf:-.9 sky:-.9 h:-1.15 obj:-.5 warmbody:-.6 csym:.5',
+(6,7):'warmbody:-1.2 tblue:-1 obj:-.8 sky:-.7 bleaf:-.35 bleg:-.65 cblue:-.4'}
+X['cy_dummy']=0*one
+for bank,wt in [(ctests,1/3),(atests,1/5)]:
+ for (i,j),expr in bank.items():contest(lin(expr),i,j,wt)
+print(used);torch.save(s,'programmed.pt')

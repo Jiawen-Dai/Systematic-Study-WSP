@@ -1,0 +1,3214 @@
+{
+  "dataset": "CIFAR-10 official training batches in order, indices zero-based",
+  "seed": 20261118,
+  "selection": "32 per class, uniform without replacement after excluding the 1500 images per class used for the existing readout diagnostic (fit + holdout)",
+  "verified_training_md5": [
+    "c99cafc152244af753f735de768cd75f",
+    "d4bba439e000b95fd0a9bffe97cbabec",
+    "54ebc095f3ab1f0389bbae665268c751",
+    "634d18415352ddfa80567beed471001a",
+    "482c414d41f54cd18b22e5b47cb7c3cb"
+  ],
+  "samples": [
+    {
+      "sheet": "examples-1.png",
+      "class_id": 0,
+      "class_name": "airplane",
+      "row": 1,
+      "column": 1,
+      "training_index": 25261,
+      "batch": 3,
+      "index_in_batch": 5261
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 0,
+      "class_name": "airplane",
+      "row": 1,
+      "column": 2,
+      "training_index": 26778,
+      "batch": 3,
+      "index_in_batch": 6778
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 0,
+      "class_name": "airplane",
+      "row": 1,
+      "column": 3,
+      "training_index": 31023,
+      "batch": 4,
+      "index_in_batch": 1023
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 0,
+      "class_name": "airplane",
+      "row": 1,
+      "column": 4,
+      "training_index": 6165,
+      "batch": 1,
+      "index_in_batch": 6165
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 0,
+      "class_name": "airplane",
+      "row": 1,
+      "column": 5,
+      "training_index": 26144,
+      "batch": 3,
+      "index_in_batch": 6144
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 0,
+      "class_name": "airplane",
+      "row": 1,
+      "column": 6,
+      "training_index": 48926,
+      "batch": 5,
+      "index_in_batch": 8926
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 0,
+      "class_name": "airplane",
+      "row": 1,
+      "column": 7,
+      "training_index": 26724,
+      "batch": 3,
+      "index_in_batch": 6724
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 0,
+      "class_name": "airplane",
+      "row": 1,
+      "column": 8,
+      "training_index": 4929,
+      "batch": 1,
+      "index_in_batch": 4929
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 0,
+      "class_name": "airplane",
+      "row": 2,
+      "column": 1,
+      "training_index": 34417,
+      "batch": 4,
+      "index_in_batch": 4417
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 0,
+      "class_name": "airplane",
+      "row": 2,
+      "column": 2,
+      "training_index": 49219,
+      "batch": 5,
+      "index_in_batch": 9219
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 0,
+      "class_name": "airplane",
+      "row": 2,
+      "column": 3,
+      "training_index": 37432,
+      "batch": 4,
+      "index_in_batch": 7432
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 0,
+      "class_name": "airplane",
+      "row": 2,
+      "column": 4,
+      "training_index": 38970,
+      "batch": 4,
+      "index_in_batch": 8970
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 0,
+      "class_name": "airplane",
+      "row": 2,
+      "column": 5,
+      "training_index": 34761,
+      "batch": 4,
+      "index_in_batch": 4761
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 0,
+      "class_name": "airplane",
+      "row": 2,
+      "column": 6,
+      "training_index": 27954,
+      "batch": 3,
+      "index_in_batch": 7954
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 0,
+      "class_name": "airplane",
+      "row": 2,
+      "column": 7,
+      "training_index": 19065,
+      "batch": 2,
+      "index_in_batch": 9065
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 0,
+      "class_name": "airplane",
+      "row": 2,
+      "column": 8,
+      "training_index": 46343,
+      "batch": 5,
+      "index_in_batch": 6343
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 0,
+      "class_name": "airplane",
+      "row": 3,
+      "column": 1,
+      "training_index": 37181,
+      "batch": 4,
+      "index_in_batch": 7181
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 0,
+      "class_name": "airplane",
+      "row": 3,
+      "column": 2,
+      "training_index": 35132,
+      "batch": 4,
+      "index_in_batch": 5132
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 0,
+      "class_name": "airplane",
+      "row": 3,
+      "column": 3,
+      "training_index": 4967,
+      "batch": 1,
+      "index_in_batch": 4967
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 0,
+      "class_name": "airplane",
+      "row": 3,
+      "column": 4,
+      "training_index": 19286,
+      "batch": 2,
+      "index_in_batch": 9286
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 0,
+      "class_name": "airplane",
+      "row": 3,
+      "column": 5,
+      "training_index": 33000,
+      "batch": 4,
+      "index_in_batch": 3000
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 0,
+      "class_name": "airplane",
+      "row": 3,
+      "column": 6,
+      "training_index": 31970,
+      "batch": 4,
+      "index_in_batch": 1970
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 0,
+      "class_name": "airplane",
+      "row": 3,
+      "column": 7,
+      "training_index": 38639,
+      "batch": 4,
+      "index_in_batch": 8639
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 0,
+      "class_name": "airplane",
+      "row": 3,
+      "column": 8,
+      "training_index": 18768,
+      "batch": 2,
+      "index_in_batch": 8768
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 0,
+      "class_name": "airplane",
+      "row": 4,
+      "column": 1,
+      "training_index": 17763,
+      "batch": 2,
+      "index_in_batch": 7763
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 0,
+      "class_name": "airplane",
+      "row": 4,
+      "column": 2,
+      "training_index": 6563,
+      "batch": 1,
+      "index_in_batch": 6563
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 0,
+      "class_name": "airplane",
+      "row": 4,
+      "column": 3,
+      "training_index": 2460,
+      "batch": 1,
+      "index_in_batch": 2460
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 0,
+      "class_name": "airplane",
+      "row": 4,
+      "column": 4,
+      "training_index": 4096,
+      "batch": 1,
+      "index_in_batch": 4096
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 0,
+      "class_name": "airplane",
+      "row": 4,
+      "column": 5,
+      "training_index": 20759,
+      "batch": 3,
+      "index_in_batch": 759
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 0,
+      "class_name": "airplane",
+      "row": 4,
+      "column": 6,
+      "training_index": 2365,
+      "batch": 1,
+      "index_in_batch": 2365
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 0,
+      "class_name": "airplane",
+      "row": 4,
+      "column": 7,
+      "training_index": 31726,
+      "batch": 4,
+      "index_in_batch": 1726
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 0,
+      "class_name": "airplane",
+      "row": 4,
+      "column": 8,
+      "training_index": 13174,
+      "batch": 2,
+      "index_in_batch": 3174
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 1,
+      "class_name": "automobile",
+      "row": 1,
+      "column": 1,
+      "training_index": 49326,
+      "batch": 5,
+      "index_in_batch": 9326
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 1,
+      "class_name": "automobile",
+      "row": 1,
+      "column": 2,
+      "training_index": 47701,
+      "batch": 5,
+      "index_in_batch": 7701
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 1,
+      "class_name": "automobile",
+      "row": 1,
+      "column": 3,
+      "training_index": 42735,
+      "batch": 5,
+      "index_in_batch": 2735
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 1,
+      "class_name": "automobile",
+      "row": 1,
+      "column": 4,
+      "training_index": 19667,
+      "batch": 2,
+      "index_in_batch": 9667
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 1,
+      "class_name": "automobile",
+      "row": 1,
+      "column": 5,
+      "training_index": 36039,
+      "batch": 4,
+      "index_in_batch": 6039
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 1,
+      "class_name": "automobile",
+      "row": 1,
+      "column": 6,
+      "training_index": 21293,
+      "batch": 3,
+      "index_in_batch": 1293
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 1,
+      "class_name": "automobile",
+      "row": 1,
+      "column": 7,
+      "training_index": 29829,
+      "batch": 3,
+      "index_in_batch": 9829
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 1,
+      "class_name": "automobile",
+      "row": 1,
+      "column": 8,
+      "training_index": 45003,
+      "batch": 5,
+      "index_in_batch": 5003
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 1,
+      "class_name": "automobile",
+      "row": 2,
+      "column": 1,
+      "training_index": 19769,
+      "batch": 2,
+      "index_in_batch": 9769
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 1,
+      "class_name": "automobile",
+      "row": 2,
+      "column": 2,
+      "training_index": 11515,
+      "batch": 2,
+      "index_in_batch": 1515
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 1,
+      "class_name": "automobile",
+      "row": 2,
+      "column": 3,
+      "training_index": 7379,
+      "batch": 1,
+      "index_in_batch": 7379
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 1,
+      "class_name": "automobile",
+      "row": 2,
+      "column": 4,
+      "training_index": 38642,
+      "batch": 4,
+      "index_in_batch": 8642
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 1,
+      "class_name": "automobile",
+      "row": 2,
+      "column": 5,
+      "training_index": 29555,
+      "batch": 3,
+      "index_in_batch": 9555
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 1,
+      "class_name": "automobile",
+      "row": 2,
+      "column": 6,
+      "training_index": 29494,
+      "batch": 3,
+      "index_in_batch": 9494
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 1,
+      "class_name": "automobile",
+      "row": 2,
+      "column": 7,
+      "training_index": 7841,
+      "batch": 1,
+      "index_in_batch": 7841
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 1,
+      "class_name": "automobile",
+      "row": 2,
+      "column": 8,
+      "training_index": 4039,
+      "batch": 1,
+      "index_in_batch": 4039
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 1,
+      "class_name": "automobile",
+      "row": 3,
+      "column": 1,
+      "training_index": 38262,
+      "batch": 4,
+      "index_in_batch": 8262
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 1,
+      "class_name": "automobile",
+      "row": 3,
+      "column": 2,
+      "training_index": 47151,
+      "batch": 5,
+      "index_in_batch": 7151
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 1,
+      "class_name": "automobile",
+      "row": 3,
+      "column": 3,
+      "training_index": 8124,
+      "batch": 1,
+      "index_in_batch": 8124
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 1,
+      "class_name": "automobile",
+      "row": 3,
+      "column": 4,
+      "training_index": 1605,
+      "batch": 1,
+      "index_in_batch": 1605
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 1,
+      "class_name": "automobile",
+      "row": 3,
+      "column": 5,
+      "training_index": 28192,
+      "batch": 3,
+      "index_in_batch": 8192
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 1,
+      "class_name": "automobile",
+      "row": 3,
+      "column": 6,
+      "training_index": 24398,
+      "batch": 3,
+      "index_in_batch": 4398
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 1,
+      "class_name": "automobile",
+      "row": 3,
+      "column": 7,
+      "training_index": 46866,
+      "batch": 5,
+      "index_in_batch": 6866
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 1,
+      "class_name": "automobile",
+      "row": 3,
+      "column": 8,
+      "training_index": 8095,
+      "batch": 1,
+      "index_in_batch": 8095
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 1,
+      "class_name": "automobile",
+      "row": 4,
+      "column": 1,
+      "training_index": 26935,
+      "batch": 3,
+      "index_in_batch": 6935
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 1,
+      "class_name": "automobile",
+      "row": 4,
+      "column": 2,
+      "training_index": 2587,
+      "batch": 1,
+      "index_in_batch": 2587
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 1,
+      "class_name": "automobile",
+      "row": 4,
+      "column": 3,
+      "training_index": 49060,
+      "batch": 5,
+      "index_in_batch": 9060
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 1,
+      "class_name": "automobile",
+      "row": 4,
+      "column": 4,
+      "training_index": 3781,
+      "batch": 1,
+      "index_in_batch": 3781
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 1,
+      "class_name": "automobile",
+      "row": 4,
+      "column": 5,
+      "training_index": 37043,
+      "batch": 4,
+      "index_in_batch": 7043
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 1,
+      "class_name": "automobile",
+      "row": 4,
+      "column": 6,
+      "training_index": 6434,
+      "batch": 1,
+      "index_in_batch": 6434
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 1,
+      "class_name": "automobile",
+      "row": 4,
+      "column": 7,
+      "training_index": 15692,
+      "batch": 2,
+      "index_in_batch": 5692
+    },
+    {
+      "sheet": "examples-1.png",
+      "class_id": 1,
+      "class_name": "automobile",
+      "row": 4,
+      "column": 8,
+      "training_index": 3899,
+      "batch": 1,
+      "index_in_batch": 3899
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 2,
+      "class_name": "bird",
+      "row": 1,
+      "column": 1,
+      "training_index": 17883,
+      "batch": 2,
+      "index_in_batch": 7883
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 2,
+      "class_name": "bird",
+      "row": 1,
+      "column": 2,
+      "training_index": 12338,
+      "batch": 2,
+      "index_in_batch": 2338
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 2,
+      "class_name": "bird",
+      "row": 1,
+      "column": 3,
+      "training_index": 48414,
+      "batch": 5,
+      "index_in_batch": 8414
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 2,
+      "class_name": "bird",
+      "row": 1,
+      "column": 4,
+      "training_index": 701,
+      "batch": 1,
+      "index_in_batch": 701
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 2,
+      "class_name": "bird",
+      "row": 1,
+      "column": 5,
+      "training_index": 22726,
+      "batch": 3,
+      "index_in_batch": 2726
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 2,
+      "class_name": "bird",
+      "row": 1,
+      "column": 6,
+      "training_index": 34639,
+      "batch": 4,
+      "index_in_batch": 4639
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 2,
+      "class_name": "bird",
+      "row": 1,
+      "column": 7,
+      "training_index": 15576,
+      "batch": 2,
+      "index_in_batch": 5576
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 2,
+      "class_name": "bird",
+      "row": 1,
+      "column": 8,
+      "training_index": 16290,
+      "batch": 2,
+      "index_in_batch": 6290
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 2,
+      "class_name": "bird",
+      "row": 2,
+      "column": 1,
+      "training_index": 23388,
+      "batch": 3,
+      "index_in_batch": 3388
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 2,
+      "class_name": "bird",
+      "row": 2,
+      "column": 2,
+      "training_index": 44140,
+      "batch": 5,
+      "index_in_batch": 4140
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 2,
+      "class_name": "bird",
+      "row": 2,
+      "column": 3,
+      "training_index": 57,
+      "batch": 1,
+      "index_in_batch": 57
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 2,
+      "class_name": "bird",
+      "row": 2,
+      "column": 4,
+      "training_index": 14120,
+      "batch": 2,
+      "index_in_batch": 4120
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 2,
+      "class_name": "bird",
+      "row": 2,
+      "column": 5,
+      "training_index": 12219,
+      "batch": 2,
+      "index_in_batch": 2219
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 2,
+      "class_name": "bird",
+      "row": 2,
+      "column": 6,
+      "training_index": 15094,
+      "batch": 2,
+      "index_in_batch": 5094
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 2,
+      "class_name": "bird",
+      "row": 2,
+      "column": 7,
+      "training_index": 26976,
+      "batch": 3,
+      "index_in_batch": 6976
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 2,
+      "class_name": "bird",
+      "row": 2,
+      "column": 8,
+      "training_index": 4090,
+      "batch": 1,
+      "index_in_batch": 4090
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 2,
+      "class_name": "bird",
+      "row": 3,
+      "column": 1,
+      "training_index": 14672,
+      "batch": 2,
+      "index_in_batch": 4672
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 2,
+      "class_name": "bird",
+      "row": 3,
+      "column": 2,
+      "training_index": 5618,
+      "batch": 1,
+      "index_in_batch": 5618
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 2,
+      "class_name": "bird",
+      "row": 3,
+      "column": 3,
+      "training_index": 14063,
+      "batch": 2,
+      "index_in_batch": 4063
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 2,
+      "class_name": "bird",
+      "row": 3,
+      "column": 4,
+      "training_index": 42792,
+      "batch": 5,
+      "index_in_batch": 2792
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 2,
+      "class_name": "bird",
+      "row": 3,
+      "column": 5,
+      "training_index": 29470,
+      "batch": 3,
+      "index_in_batch": 9470
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 2,
+      "class_name": "bird",
+      "row": 3,
+      "column": 6,
+      "training_index": 25263,
+      "batch": 3,
+      "index_in_batch": 5263
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 2,
+      "class_name": "bird",
+      "row": 3,
+      "column": 7,
+      "training_index": 12362,
+      "batch": 2,
+      "index_in_batch": 2362
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 2,
+      "class_name": "bird",
+      "row": 3,
+      "column": 8,
+      "training_index": 38883,
+      "batch": 4,
+      "index_in_batch": 8883
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 2,
+      "class_name": "bird",
+      "row": 4,
+      "column": 1,
+      "training_index": 20551,
+      "batch": 3,
+      "index_in_batch": 551
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 2,
+      "class_name": "bird",
+      "row": 4,
+      "column": 2,
+      "training_index": 2737,
+      "batch": 1,
+      "index_in_batch": 2737
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 2,
+      "class_name": "bird",
+      "row": 4,
+      "column": 3,
+      "training_index": 18586,
+      "batch": 2,
+      "index_in_batch": 8586
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 2,
+      "class_name": "bird",
+      "row": 4,
+      "column": 4,
+      "training_index": 46491,
+      "batch": 5,
+      "index_in_batch": 6491
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 2,
+      "class_name": "bird",
+      "row": 4,
+      "column": 5,
+      "training_index": 14752,
+      "batch": 2,
+      "index_in_batch": 4752
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 2,
+      "class_name": "bird",
+      "row": 4,
+      "column": 6,
+      "training_index": 10750,
+      "batch": 2,
+      "index_in_batch": 750
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 2,
+      "class_name": "bird",
+      "row": 4,
+      "column": 7,
+      "training_index": 44253,
+      "batch": 5,
+      "index_in_batch": 4253
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 2,
+      "class_name": "bird",
+      "row": 4,
+      "column": 8,
+      "training_index": 37838,
+      "batch": 4,
+      "index_in_batch": 7838
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 3,
+      "class_name": "cat",
+      "row": 1,
+      "column": 1,
+      "training_index": 34623,
+      "batch": 4,
+      "index_in_batch": 4623
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 3,
+      "class_name": "cat",
+      "row": 1,
+      "column": 2,
+      "training_index": 11858,
+      "batch": 2,
+      "index_in_batch": 1858
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 3,
+      "class_name": "cat",
+      "row": 1,
+      "column": 3,
+      "training_index": 43812,
+      "batch": 5,
+      "index_in_batch": 3812
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 3,
+      "class_name": "cat",
+      "row": 1,
+      "column": 4,
+      "training_index": 18469,
+      "batch": 2,
+      "index_in_batch": 8469
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 3,
+      "class_name": "cat",
+      "row": 1,
+      "column": 5,
+      "training_index": 46812,
+      "batch": 5,
+      "index_in_batch": 6812
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 3,
+      "class_name": "cat",
+      "row": 1,
+      "column": 6,
+      "training_index": 18499,
+      "batch": 2,
+      "index_in_batch": 8499
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 3,
+      "class_name": "cat",
+      "row": 1,
+      "column": 7,
+      "training_index": 6767,
+      "batch": 1,
+      "index_in_batch": 6767
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 3,
+      "class_name": "cat",
+      "row": 1,
+      "column": 8,
+      "training_index": 18412,
+      "batch": 2,
+      "index_in_batch": 8412
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 3,
+      "class_name": "cat",
+      "row": 2,
+      "column": 1,
+      "training_index": 48045,
+      "batch": 5,
+      "index_in_batch": 8045
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 3,
+      "class_name": "cat",
+      "row": 2,
+      "column": 2,
+      "training_index": 13202,
+      "batch": 2,
+      "index_in_batch": 3202
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 3,
+      "class_name": "cat",
+      "row": 2,
+      "column": 3,
+      "training_index": 34334,
+      "batch": 4,
+      "index_in_batch": 4334
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 3,
+      "class_name": "cat",
+      "row": 2,
+      "column": 4,
+      "training_index": 27702,
+      "batch": 3,
+      "index_in_batch": 7702
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 3,
+      "class_name": "cat",
+      "row": 2,
+      "column": 5,
+      "training_index": 32980,
+      "batch": 4,
+      "index_in_batch": 2980
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 3,
+      "class_name": "cat",
+      "row": 2,
+      "column": 6,
+      "training_index": 23136,
+      "batch": 3,
+      "index_in_batch": 3136
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 3,
+      "class_name": "cat",
+      "row": 2,
+      "column": 7,
+      "training_index": 44226,
+      "batch": 5,
+      "index_in_batch": 4226
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 3,
+      "class_name": "cat",
+      "row": 2,
+      "column": 8,
+      "training_index": 14685,
+      "batch": 2,
+      "index_in_batch": 4685
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 3,
+      "class_name": "cat",
+      "row": 3,
+      "column": 1,
+      "training_index": 28880,
+      "batch": 3,
+      "index_in_batch": 8880
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 3,
+      "class_name": "cat",
+      "row": 3,
+      "column": 2,
+      "training_index": 13013,
+      "batch": 2,
+      "index_in_batch": 3013
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 3,
+      "class_name": "cat",
+      "row": 3,
+      "column": 3,
+      "training_index": 12013,
+      "batch": 2,
+      "index_in_batch": 2013
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 3,
+      "class_name": "cat",
+      "row": 3,
+      "column": 4,
+      "training_index": 41734,
+      "batch": 5,
+      "index_in_batch": 1734
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 3,
+      "class_name": "cat",
+      "row": 3,
+      "column": 5,
+      "training_index": 445,
+      "batch": 1,
+      "index_in_batch": 445
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 3,
+      "class_name": "cat",
+      "row": 3,
+      "column": 6,
+      "training_index": 7065,
+      "batch": 1,
+      "index_in_batch": 7065
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 3,
+      "class_name": "cat",
+      "row": 3,
+      "column": 7,
+      "training_index": 32404,
+      "batch": 4,
+      "index_in_batch": 2404
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 3,
+      "class_name": "cat",
+      "row": 3,
+      "column": 8,
+      "training_index": 20631,
+      "batch": 3,
+      "index_in_batch": 631
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 3,
+      "class_name": "cat",
+      "row": 4,
+      "column": 1,
+      "training_index": 26372,
+      "batch": 3,
+      "index_in_batch": 6372
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 3,
+      "class_name": "cat",
+      "row": 4,
+      "column": 2,
+      "training_index": 31400,
+      "batch": 4,
+      "index_in_batch": 1400
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 3,
+      "class_name": "cat",
+      "row": 4,
+      "column": 3,
+      "training_index": 18119,
+      "batch": 2,
+      "index_in_batch": 8119
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 3,
+      "class_name": "cat",
+      "row": 4,
+      "column": 4,
+      "training_index": 37776,
+      "batch": 4,
+      "index_in_batch": 7776
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 3,
+      "class_name": "cat",
+      "row": 4,
+      "column": 5,
+      "training_index": 43018,
+      "batch": 5,
+      "index_in_batch": 3018
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 3,
+      "class_name": "cat",
+      "row": 4,
+      "column": 6,
+      "training_index": 22368,
+      "batch": 3,
+      "index_in_batch": 2368
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 3,
+      "class_name": "cat",
+      "row": 4,
+      "column": 7,
+      "training_index": 23857,
+      "batch": 3,
+      "index_in_batch": 3857
+    },
+    {
+      "sheet": "examples-2.png",
+      "class_id": 3,
+      "class_name": "cat",
+      "row": 4,
+      "column": 8,
+      "training_index": 14089,
+      "batch": 2,
+      "index_in_batch": 4089
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 4,
+      "class_name": "deer",
+      "row": 1,
+      "column": 1,
+      "training_index": 41958,
+      "batch": 5,
+      "index_in_batch": 1958
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 4,
+      "class_name": "deer",
+      "row": 1,
+      "column": 2,
+      "training_index": 346,
+      "batch": 1,
+      "index_in_batch": 346
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 4,
+      "class_name": "deer",
+      "row": 1,
+      "column": 3,
+      "training_index": 49154,
+      "batch": 5,
+      "index_in_batch": 9154
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 4,
+      "class_name": "deer",
+      "row": 1,
+      "column": 4,
+      "training_index": 25024,
+      "batch": 3,
+      "index_in_batch": 5024
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 4,
+      "class_name": "deer",
+      "row": 1,
+      "column": 5,
+      "training_index": 39946,
+      "batch": 4,
+      "index_in_batch": 9946
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 4,
+      "class_name": "deer",
+      "row": 1,
+      "column": 6,
+      "training_index": 42664,
+      "batch": 5,
+      "index_in_batch": 2664
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 4,
+      "class_name": "deer",
+      "row": 1,
+      "column": 7,
+      "training_index": 23078,
+      "batch": 3,
+      "index_in_batch": 3078
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 4,
+      "class_name": "deer",
+      "row": 1,
+      "column": 8,
+      "training_index": 36631,
+      "batch": 4,
+      "index_in_batch": 6631
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 4,
+      "class_name": "deer",
+      "row": 2,
+      "column": 1,
+      "training_index": 44705,
+      "batch": 5,
+      "index_in_batch": 4705
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 4,
+      "class_name": "deer",
+      "row": 2,
+      "column": 2,
+      "training_index": 26212,
+      "batch": 3,
+      "index_in_batch": 6212
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 4,
+      "class_name": "deer",
+      "row": 2,
+      "column": 3,
+      "training_index": 33523,
+      "batch": 4,
+      "index_in_batch": 3523
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 4,
+      "class_name": "deer",
+      "row": 2,
+      "column": 4,
+      "training_index": 27214,
+      "batch": 3,
+      "index_in_batch": 7214
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 4,
+      "class_name": "deer",
+      "row": 2,
+      "column": 5,
+      "training_index": 17507,
+      "batch": 2,
+      "index_in_batch": 7507
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 4,
+      "class_name": "deer",
+      "row": 2,
+      "column": 6,
+      "training_index": 44370,
+      "batch": 5,
+      "index_in_batch": 4370
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 4,
+      "class_name": "deer",
+      "row": 2,
+      "column": 7,
+      "training_index": 32803,
+      "batch": 4,
+      "index_in_batch": 2803
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 4,
+      "class_name": "deer",
+      "row": 2,
+      "column": 8,
+      "training_index": 21307,
+      "batch": 3,
+      "index_in_batch": 1307
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 4,
+      "class_name": "deer",
+      "row": 3,
+      "column": 1,
+      "training_index": 33816,
+      "batch": 4,
+      "index_in_batch": 3816
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 4,
+      "class_name": "deer",
+      "row": 3,
+      "column": 2,
+      "training_index": 24997,
+      "batch": 3,
+      "index_in_batch": 4997
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 4,
+      "class_name": "deer",
+      "row": 3,
+      "column": 3,
+      "training_index": 3433,
+      "batch": 1,
+      "index_in_batch": 3433
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 4,
+      "class_name": "deer",
+      "row": 3,
+      "column": 4,
+      "training_index": 11045,
+      "batch": 2,
+      "index_in_batch": 1045
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 4,
+      "class_name": "deer",
+      "row": 3,
+      "column": 5,
+      "training_index": 17725,
+      "batch": 2,
+      "index_in_batch": 7725
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 4,
+      "class_name": "deer",
+      "row": 3,
+      "column": 6,
+      "training_index": 22820,
+      "batch": 3,
+      "index_in_batch": 2820
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 4,
+      "class_name": "deer",
+      "row": 3,
+      "column": 7,
+      "training_index": 40794,
+      "batch": 5,
+      "index_in_batch": 794
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 4,
+      "class_name": "deer",
+      "row": 3,
+      "column": 8,
+      "training_index": 43928,
+      "batch": 5,
+      "index_in_batch": 3928
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 4,
+      "class_name": "deer",
+      "row": 4,
+      "column": 1,
+      "training_index": 12489,
+      "batch": 2,
+      "index_in_batch": 2489
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 4,
+      "class_name": "deer",
+      "row": 4,
+      "column": 2,
+      "training_index": 14645,
+      "batch": 2,
+      "index_in_batch": 4645
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 4,
+      "class_name": "deer",
+      "row": 4,
+      "column": 3,
+      "training_index": 35634,
+      "batch": 4,
+      "index_in_batch": 5634
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 4,
+      "class_name": "deer",
+      "row": 4,
+      "column": 4,
+      "training_index": 49981,
+      "batch": 5,
+      "index_in_batch": 9981
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 4,
+      "class_name": "deer",
+      "row": 4,
+      "column": 5,
+      "training_index": 8379,
+      "batch": 1,
+      "index_in_batch": 8379
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 4,
+      "class_name": "deer",
+      "row": 4,
+      "column": 6,
+      "training_index": 42036,
+      "batch": 5,
+      "index_in_batch": 2036
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 4,
+      "class_name": "deer",
+      "row": 4,
+      "column": 7,
+      "training_index": 6022,
+      "batch": 1,
+      "index_in_batch": 6022
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 4,
+      "class_name": "deer",
+      "row": 4,
+      "column": 8,
+      "training_index": 5919,
+      "batch": 1,
+      "index_in_batch": 5919
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 5,
+      "class_name": "dog",
+      "row": 1,
+      "column": 1,
+      "training_index": 44260,
+      "batch": 5,
+      "index_in_batch": 4260
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 5,
+      "class_name": "dog",
+      "row": 1,
+      "column": 2,
+      "training_index": 6675,
+      "batch": 1,
+      "index_in_batch": 6675
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 5,
+      "class_name": "dog",
+      "row": 1,
+      "column": 3,
+      "training_index": 37096,
+      "batch": 4,
+      "index_in_batch": 7096
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 5,
+      "class_name": "dog",
+      "row": 1,
+      "column": 4,
+      "training_index": 47333,
+      "batch": 5,
+      "index_in_batch": 7333
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 5,
+      "class_name": "dog",
+      "row": 1,
+      "column": 5,
+      "training_index": 47884,
+      "batch": 5,
+      "index_in_batch": 7884
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 5,
+      "class_name": "dog",
+      "row": 1,
+      "column": 6,
+      "training_index": 28294,
+      "batch": 3,
+      "index_in_batch": 8294
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 5,
+      "class_name": "dog",
+      "row": 1,
+      "column": 7,
+      "training_index": 19476,
+      "batch": 2,
+      "index_in_batch": 9476
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 5,
+      "class_name": "dog",
+      "row": 1,
+      "column": 8,
+      "training_index": 14975,
+      "batch": 2,
+      "index_in_batch": 4975
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 5,
+      "class_name": "dog",
+      "row": 2,
+      "column": 1,
+      "training_index": 16698,
+      "batch": 2,
+      "index_in_batch": 6698
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 5,
+      "class_name": "dog",
+      "row": 2,
+      "column": 2,
+      "training_index": 27925,
+      "batch": 3,
+      "index_in_batch": 7925
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 5,
+      "class_name": "dog",
+      "row": 2,
+      "column": 3,
+      "training_index": 35190,
+      "batch": 4,
+      "index_in_batch": 5190
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 5,
+      "class_name": "dog",
+      "row": 2,
+      "column": 4,
+      "training_index": 5039,
+      "batch": 1,
+      "index_in_batch": 5039
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 5,
+      "class_name": "dog",
+      "row": 2,
+      "column": 5,
+      "training_index": 9586,
+      "batch": 1,
+      "index_in_batch": 9586
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 5,
+      "class_name": "dog",
+      "row": 2,
+      "column": 6,
+      "training_index": 35061,
+      "batch": 4,
+      "index_in_batch": 5061
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 5,
+      "class_name": "dog",
+      "row": 2,
+      "column": 7,
+      "training_index": 40051,
+      "batch": 5,
+      "index_in_batch": 51
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 5,
+      "class_name": "dog",
+      "row": 2,
+      "column": 8,
+      "training_index": 25248,
+      "batch": 3,
+      "index_in_batch": 5248
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 5,
+      "class_name": "dog",
+      "row": 3,
+      "column": 1,
+      "training_index": 10407,
+      "batch": 2,
+      "index_in_batch": 407
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 5,
+      "class_name": "dog",
+      "row": 3,
+      "column": 2,
+      "training_index": 46112,
+      "batch": 5,
+      "index_in_batch": 6112
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 5,
+      "class_name": "dog",
+      "row": 3,
+      "column": 3,
+      "training_index": 3619,
+      "batch": 1,
+      "index_in_batch": 3619
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 5,
+      "class_name": "dog",
+      "row": 3,
+      "column": 4,
+      "training_index": 2335,
+      "batch": 1,
+      "index_in_batch": 2335
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 5,
+      "class_name": "dog",
+      "row": 3,
+      "column": 5,
+      "training_index": 6853,
+      "batch": 1,
+      "index_in_batch": 6853
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 5,
+      "class_name": "dog",
+      "row": 3,
+      "column": 6,
+      "training_index": 18521,
+      "batch": 2,
+      "index_in_batch": 8521
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 5,
+      "class_name": "dog",
+      "row": 3,
+      "column": 7,
+      "training_index": 36840,
+      "batch": 4,
+      "index_in_batch": 6840
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 5,
+      "class_name": "dog",
+      "row": 3,
+      "column": 8,
+      "training_index": 1355,
+      "batch": 1,
+      "index_in_batch": 1355
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 5,
+      "class_name": "dog",
+      "row": 4,
+      "column": 1,
+      "training_index": 13527,
+      "batch": 2,
+      "index_in_batch": 3527
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 5,
+      "class_name": "dog",
+      "row": 4,
+      "column": 2,
+      "training_index": 148,
+      "batch": 1,
+      "index_in_batch": 148
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 5,
+      "class_name": "dog",
+      "row": 4,
+      "column": 3,
+      "training_index": 35906,
+      "batch": 4,
+      "index_in_batch": 5906
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 5,
+      "class_name": "dog",
+      "row": 4,
+      "column": 4,
+      "training_index": 1726,
+      "batch": 1,
+      "index_in_batch": 1726
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 5,
+      "class_name": "dog",
+      "row": 4,
+      "column": 5,
+      "training_index": 44179,
+      "batch": 5,
+      "index_in_batch": 4179
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 5,
+      "class_name": "dog",
+      "row": 4,
+      "column": 6,
+      "training_index": 31568,
+      "batch": 4,
+      "index_in_batch": 1568
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 5,
+      "class_name": "dog",
+      "row": 4,
+      "column": 7,
+      "training_index": 28857,
+      "batch": 3,
+      "index_in_batch": 8857
+    },
+    {
+      "sheet": "examples-3.png",
+      "class_id": 5,
+      "class_name": "dog",
+      "row": 4,
+      "column": 8,
+      "training_index": 6048,
+      "batch": 1,
+      "index_in_batch": 6048
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 6,
+      "class_name": "frog",
+      "row": 1,
+      "column": 1,
+      "training_index": 2618,
+      "batch": 1,
+      "index_in_batch": 2618
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 6,
+      "class_name": "frog",
+      "row": 1,
+      "column": 2,
+      "training_index": 30427,
+      "batch": 4,
+      "index_in_batch": 427
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 6,
+      "class_name": "frog",
+      "row": 1,
+      "column": 3,
+      "training_index": 22058,
+      "batch": 3,
+      "index_in_batch": 2058
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 6,
+      "class_name": "frog",
+      "row": 1,
+      "column": 4,
+      "training_index": 49061,
+      "batch": 5,
+      "index_in_batch": 9061
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 6,
+      "class_name": "frog",
+      "row": 1,
+      "column": 5,
+      "training_index": 23084,
+      "batch": 3,
+      "index_in_batch": 3084
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 6,
+      "class_name": "frog",
+      "row": 1,
+      "column": 6,
+      "training_index": 44486,
+      "batch": 5,
+      "index_in_batch": 4486
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 6,
+      "class_name": "frog",
+      "row": 1,
+      "column": 7,
+      "training_index": 1047,
+      "batch": 1,
+      "index_in_batch": 1047
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 6,
+      "class_name": "frog",
+      "row": 1,
+      "column": 8,
+      "training_index": 13479,
+      "batch": 2,
+      "index_in_batch": 3479
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 6,
+      "class_name": "frog",
+      "row": 2,
+      "column": 1,
+      "training_index": 4126,
+      "batch": 1,
+      "index_in_batch": 4126
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 6,
+      "class_name": "frog",
+      "row": 2,
+      "column": 2,
+      "training_index": 9736,
+      "batch": 1,
+      "index_in_batch": 9736
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 6,
+      "class_name": "frog",
+      "row": 2,
+      "column": 3,
+      "training_index": 1584,
+      "batch": 1,
+      "index_in_batch": 1584
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 6,
+      "class_name": "frog",
+      "row": 2,
+      "column": 4,
+      "training_index": 23821,
+      "batch": 3,
+      "index_in_batch": 3821
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 6,
+      "class_name": "frog",
+      "row": 2,
+      "column": 5,
+      "training_index": 45543,
+      "batch": 5,
+      "index_in_batch": 5543
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 6,
+      "class_name": "frog",
+      "row": 2,
+      "column": 6,
+      "training_index": 12831,
+      "batch": 2,
+      "index_in_batch": 2831
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 6,
+      "class_name": "frog",
+      "row": 2,
+      "column": 7,
+      "training_index": 15038,
+      "batch": 2,
+      "index_in_batch": 5038
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 6,
+      "class_name": "frog",
+      "row": 2,
+      "column": 8,
+      "training_index": 46995,
+      "batch": 5,
+      "index_in_batch": 6995
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 6,
+      "class_name": "frog",
+      "row": 3,
+      "column": 1,
+      "training_index": 25964,
+      "batch": 3,
+      "index_in_batch": 5964
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 6,
+      "class_name": "frog",
+      "row": 3,
+      "column": 2,
+      "training_index": 27937,
+      "batch": 3,
+      "index_in_batch": 7937
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 6,
+      "class_name": "frog",
+      "row": 3,
+      "column": 3,
+      "training_index": 29958,
+      "batch": 3,
+      "index_in_batch": 9958
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 6,
+      "class_name": "frog",
+      "row": 3,
+      "column": 4,
+      "training_index": 13736,
+      "batch": 2,
+      "index_in_batch": 3736
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 6,
+      "class_name": "frog",
+      "row": 3,
+      "column": 5,
+      "training_index": 8514,
+      "batch": 1,
+      "index_in_batch": 8514
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 6,
+      "class_name": "frog",
+      "row": 3,
+      "column": 6,
+      "training_index": 7272,
+      "batch": 1,
+      "index_in_batch": 7272
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 6,
+      "class_name": "frog",
+      "row": 3,
+      "column": 7,
+      "training_index": 16451,
+      "batch": 2,
+      "index_in_batch": 6451
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 6,
+      "class_name": "frog",
+      "row": 3,
+      "column": 8,
+      "training_index": 41965,
+      "batch": 5,
+      "index_in_batch": 1965
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 6,
+      "class_name": "frog",
+      "row": 4,
+      "column": 1,
+      "training_index": 2424,
+      "batch": 1,
+      "index_in_batch": 2424
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 6,
+      "class_name": "frog",
+      "row": 4,
+      "column": 2,
+      "training_index": 42980,
+      "batch": 5,
+      "index_in_batch": 2980
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 6,
+      "class_name": "frog",
+      "row": 4,
+      "column": 3,
+      "training_index": 28143,
+      "batch": 3,
+      "index_in_batch": 8143
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 6,
+      "class_name": "frog",
+      "row": 4,
+      "column": 4,
+      "training_index": 43117,
+      "batch": 5,
+      "index_in_batch": 3117
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 6,
+      "class_name": "frog",
+      "row": 4,
+      "column": 5,
+      "training_index": 5041,
+      "batch": 1,
+      "index_in_batch": 5041
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 6,
+      "class_name": "frog",
+      "row": 4,
+      "column": 6,
+      "training_index": 25761,
+      "batch": 3,
+      "index_in_batch": 5761
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 6,
+      "class_name": "frog",
+      "row": 4,
+      "column": 7,
+      "training_index": 46404,
+      "batch": 5,
+      "index_in_batch": 6404
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 6,
+      "class_name": "frog",
+      "row": 4,
+      "column": 8,
+      "training_index": 35535,
+      "batch": 4,
+      "index_in_batch": 5535
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 7,
+      "class_name": "horse",
+      "row": 1,
+      "column": 1,
+      "training_index": 25158,
+      "batch": 3,
+      "index_in_batch": 5158
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 7,
+      "class_name": "horse",
+      "row": 1,
+      "column": 2,
+      "training_index": 11323,
+      "batch": 2,
+      "index_in_batch": 1323
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 7,
+      "class_name": "horse",
+      "row": 1,
+      "column": 3,
+      "training_index": 18975,
+      "batch": 2,
+      "index_in_batch": 8975
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 7,
+      "class_name": "horse",
+      "row": 1,
+      "column": 4,
+      "training_index": 12889,
+      "batch": 2,
+      "index_in_batch": 2889
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 7,
+      "class_name": "horse",
+      "row": 1,
+      "column": 5,
+      "training_index": 12327,
+      "batch": 2,
+      "index_in_batch": 2327
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 7,
+      "class_name": "horse",
+      "row": 1,
+      "column": 6,
+      "training_index": 47777,
+      "batch": 5,
+      "index_in_batch": 7777
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 7,
+      "class_name": "horse",
+      "row": 1,
+      "column": 7,
+      "training_index": 28923,
+      "batch": 3,
+      "index_in_batch": 8923
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 7,
+      "class_name": "horse",
+      "row": 1,
+      "column": 8,
+      "training_index": 43491,
+      "batch": 5,
+      "index_in_batch": 3491
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 7,
+      "class_name": "horse",
+      "row": 2,
+      "column": 1,
+      "training_index": 26166,
+      "batch": 3,
+      "index_in_batch": 6166
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 7,
+      "class_name": "horse",
+      "row": 2,
+      "column": 2,
+      "training_index": 48803,
+      "batch": 5,
+      "index_in_batch": 8803
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 7,
+      "class_name": "horse",
+      "row": 2,
+      "column": 3,
+      "training_index": 40916,
+      "batch": 5,
+      "index_in_batch": 916
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 7,
+      "class_name": "horse",
+      "row": 2,
+      "column": 4,
+      "training_index": 41197,
+      "batch": 5,
+      "index_in_batch": 1197
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 7,
+      "class_name": "horse",
+      "row": 2,
+      "column": 5,
+      "training_index": 1592,
+      "batch": 1,
+      "index_in_batch": 1592
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 7,
+      "class_name": "horse",
+      "row": 2,
+      "column": 6,
+      "training_index": 39107,
+      "batch": 4,
+      "index_in_batch": 9107
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 7,
+      "class_name": "horse",
+      "row": 2,
+      "column": 7,
+      "training_index": 23034,
+      "batch": 3,
+      "index_in_batch": 3034
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 7,
+      "class_name": "horse",
+      "row": 2,
+      "column": 8,
+      "training_index": 31123,
+      "batch": 4,
+      "index_in_batch": 1123
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 7,
+      "class_name": "horse",
+      "row": 3,
+      "column": 1,
+      "training_index": 49850,
+      "batch": 5,
+      "index_in_batch": 9850
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 7,
+      "class_name": "horse",
+      "row": 3,
+      "column": 2,
+      "training_index": 4433,
+      "batch": 1,
+      "index_in_batch": 4433
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 7,
+      "class_name": "horse",
+      "row": 3,
+      "column": 3,
+      "training_index": 40266,
+      "batch": 5,
+      "index_in_batch": 266
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 7,
+      "class_name": "horse",
+      "row": 3,
+      "column": 4,
+      "training_index": 39180,
+      "batch": 4,
+      "index_in_batch": 9180
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 7,
+      "class_name": "horse",
+      "row": 3,
+      "column": 5,
+      "training_index": 37405,
+      "batch": 4,
+      "index_in_batch": 7405
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 7,
+      "class_name": "horse",
+      "row": 3,
+      "column": 6,
+      "training_index": 16344,
+      "batch": 2,
+      "index_in_batch": 6344
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 7,
+      "class_name": "horse",
+      "row": 3,
+      "column": 7,
+      "training_index": 36829,
+      "batch": 4,
+      "index_in_batch": 6829
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 7,
+      "class_name": "horse",
+      "row": 3,
+      "column": 8,
+      "training_index": 45833,
+      "batch": 5,
+      "index_in_batch": 5833
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 7,
+      "class_name": "horse",
+      "row": 4,
+      "column": 1,
+      "training_index": 24427,
+      "batch": 3,
+      "index_in_batch": 4427
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 7,
+      "class_name": "horse",
+      "row": 4,
+      "column": 2,
+      "training_index": 20016,
+      "batch": 3,
+      "index_in_batch": 16
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 7,
+      "class_name": "horse",
+      "row": 4,
+      "column": 3,
+      "training_index": 42500,
+      "batch": 5,
+      "index_in_batch": 2500
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 7,
+      "class_name": "horse",
+      "row": 4,
+      "column": 4,
+      "training_index": 24327,
+      "batch": 3,
+      "index_in_batch": 4327
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 7,
+      "class_name": "horse",
+      "row": 4,
+      "column": 5,
+      "training_index": 46857,
+      "batch": 5,
+      "index_in_batch": 6857
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 7,
+      "class_name": "horse",
+      "row": 4,
+      "column": 6,
+      "training_index": 11428,
+      "batch": 2,
+      "index_in_batch": 1428
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 7,
+      "class_name": "horse",
+      "row": 4,
+      "column": 7,
+      "training_index": 22612,
+      "batch": 3,
+      "index_in_batch": 2612
+    },
+    {
+      "sheet": "examples-4.png",
+      "class_id": 7,
+      "class_name": "horse",
+      "row": 4,
+      "column": 8,
+      "training_index": 47169,
+      "batch": 5,
+      "index_in_batch": 7169
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 8,
+      "class_name": "ship",
+      "row": 1,
+      "column": 1,
+      "training_index": 40276,
+      "batch": 5,
+      "index_in_batch": 276
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 8,
+      "class_name": "ship",
+      "row": 1,
+      "column": 2,
+      "training_index": 309,
+      "batch": 1,
+      "index_in_batch": 309
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 8,
+      "class_name": "ship",
+      "row": 1,
+      "column": 3,
+      "training_index": 8961,
+      "batch": 1,
+      "index_in_batch": 8961
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 8,
+      "class_name": "ship",
+      "row": 1,
+      "column": 4,
+      "training_index": 14710,
+      "batch": 2,
+      "index_in_batch": 4710
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 8,
+      "class_name": "ship",
+      "row": 1,
+      "column": 5,
+      "training_index": 27858,
+      "batch": 3,
+      "index_in_batch": 7858
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 8,
+      "class_name": "ship",
+      "row": 1,
+      "column": 6,
+      "training_index": 9226,
+      "batch": 1,
+      "index_in_batch": 9226
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 8,
+      "class_name": "ship",
+      "row": 1,
+      "column": 7,
+      "training_index": 9116,
+      "batch": 1,
+      "index_in_batch": 9116
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 8,
+      "class_name": "ship",
+      "row": 1,
+      "column": 8,
+      "training_index": 4339,
+      "batch": 1,
+      "index_in_batch": 4339
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 8,
+      "class_name": "ship",
+      "row": 2,
+      "column": 1,
+      "training_index": 12207,
+      "batch": 2,
+      "index_in_batch": 2207
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 8,
+      "class_name": "ship",
+      "row": 2,
+      "column": 2,
+      "training_index": 1771,
+      "batch": 1,
+      "index_in_batch": 1771
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 8,
+      "class_name": "ship",
+      "row": 2,
+      "column": 3,
+      "training_index": 37393,
+      "batch": 4,
+      "index_in_batch": 7393
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 8,
+      "class_name": "ship",
+      "row": 2,
+      "column": 4,
+      "training_index": 35173,
+      "batch": 4,
+      "index_in_batch": 5173
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 8,
+      "class_name": "ship",
+      "row": 2,
+      "column": 5,
+      "training_index": 20889,
+      "batch": 3,
+      "index_in_batch": 889
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 8,
+      "class_name": "ship",
+      "row": 2,
+      "column": 6,
+      "training_index": 49778,
+      "batch": 5,
+      "index_in_batch": 9778
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 8,
+      "class_name": "ship",
+      "row": 2,
+      "column": 7,
+      "training_index": 39462,
+      "batch": 4,
+      "index_in_batch": 9462
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 8,
+      "class_name": "ship",
+      "row": 2,
+      "column": 8,
+      "training_index": 32182,
+      "batch": 4,
+      "index_in_batch": 2182
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 8,
+      "class_name": "ship",
+      "row": 3,
+      "column": 1,
+      "training_index": 3056,
+      "batch": 1,
+      "index_in_batch": 3056
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 8,
+      "class_name": "ship",
+      "row": 3,
+      "column": 2,
+      "training_index": 42693,
+      "batch": 5,
+      "index_in_batch": 2693
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 8,
+      "class_name": "ship",
+      "row": 3,
+      "column": 3,
+      "training_index": 4575,
+      "batch": 1,
+      "index_in_batch": 4575
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 8,
+      "class_name": "ship",
+      "row": 3,
+      "column": 4,
+      "training_index": 44569,
+      "batch": 5,
+      "index_in_batch": 4569
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 8,
+      "class_name": "ship",
+      "row": 3,
+      "column": 5,
+      "training_index": 20909,
+      "batch": 3,
+      "index_in_batch": 909
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 8,
+      "class_name": "ship",
+      "row": 3,
+      "column": 6,
+      "training_index": 29949,
+      "batch": 3,
+      "index_in_batch": 9949
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 8,
+      "class_name": "ship",
+      "row": 3,
+      "column": 7,
+      "training_index": 32200,
+      "batch": 4,
+      "index_in_batch": 2200
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 8,
+      "class_name": "ship",
+      "row": 3,
+      "column": 8,
+      "training_index": 47978,
+      "batch": 5,
+      "index_in_batch": 7978
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 8,
+      "class_name": "ship",
+      "row": 4,
+      "column": 1,
+      "training_index": 27896,
+      "batch": 3,
+      "index_in_batch": 7896
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 8,
+      "class_name": "ship",
+      "row": 4,
+      "column": 2,
+      "training_index": 44787,
+      "batch": 5,
+      "index_in_batch": 4787
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 8,
+      "class_name": "ship",
+      "row": 4,
+      "column": 3,
+      "training_index": 7287,
+      "batch": 1,
+      "index_in_batch": 7287
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 8,
+      "class_name": "ship",
+      "row": 4,
+      "column": 4,
+      "training_index": 33549,
+      "batch": 4,
+      "index_in_batch": 3549
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 8,
+      "class_name": "ship",
+      "row": 4,
+      "column": 5,
+      "training_index": 23534,
+      "batch": 3,
+      "index_in_batch": 3534
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 8,
+      "class_name": "ship",
+      "row": 4,
+      "column": 6,
+      "training_index": 47776,
+      "batch": 5,
+      "index_in_batch": 7776
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 8,
+      "class_name": "ship",
+      "row": 4,
+      "column": 7,
+      "training_index": 19342,
+      "batch": 2,
+      "index_in_batch": 9342
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 8,
+      "class_name": "ship",
+      "row": 4,
+      "column": 8,
+      "training_index": 48335,
+      "batch": 5,
+      "index_in_batch": 8335
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 9,
+      "class_name": "truck",
+      "row": 1,
+      "column": 1,
+      "training_index": 40040,
+      "batch": 5,
+      "index_in_batch": 40
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 9,
+      "class_name": "truck",
+      "row": 1,
+      "column": 2,
+      "training_index": 577,
+      "batch": 1,
+      "index_in_batch": 577
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 9,
+      "class_name": "truck",
+      "row": 1,
+      "column": 3,
+      "training_index": 28448,
+      "batch": 3,
+      "index_in_batch": 8448
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 9,
+      "class_name": "truck",
+      "row": 1,
+      "column": 4,
+      "training_index": 26825,
+      "batch": 3,
+      "index_in_batch": 6825
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 9,
+      "class_name": "truck",
+      "row": 1,
+      "column": 5,
+      "training_index": 49208,
+      "batch": 5,
+      "index_in_batch": 9208
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 9,
+      "class_name": "truck",
+      "row": 1,
+      "column": 6,
+      "training_index": 41633,
+      "batch": 5,
+      "index_in_batch": 1633
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 9,
+      "class_name": "truck",
+      "row": 1,
+      "column": 7,
+      "training_index": 20181,
+      "batch": 3,
+      "index_in_batch": 181
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 9,
+      "class_name": "truck",
+      "row": 1,
+      "column": 8,
+      "training_index": 21628,
+      "batch": 3,
+      "index_in_batch": 1628
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 9,
+      "class_name": "truck",
+      "row": 2,
+      "column": 1,
+      "training_index": 36659,
+      "batch": 4,
+      "index_in_batch": 6659
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 9,
+      "class_name": "truck",
+      "row": 2,
+      "column": 2,
+      "training_index": 36529,
+      "batch": 4,
+      "index_in_batch": 6529
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 9,
+      "class_name": "truck",
+      "row": 2,
+      "column": 3,
+      "training_index": 1437,
+      "batch": 1,
+      "index_in_batch": 1437
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 9,
+      "class_name": "truck",
+      "row": 2,
+      "column": 4,
+      "training_index": 32064,
+      "batch": 4,
+      "index_in_batch": 2064
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 9,
+      "class_name": "truck",
+      "row": 2,
+      "column": 5,
+      "training_index": 43282,
+      "batch": 5,
+      "index_in_batch": 3282
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 9,
+      "class_name": "truck",
+      "row": 2,
+      "column": 6,
+      "training_index": 44065,
+      "batch": 5,
+      "index_in_batch": 4065
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 9,
+      "class_name": "truck",
+      "row": 2,
+      "column": 7,
+      "training_index": 29825,
+      "batch": 3,
+      "index_in_batch": 9825
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 9,
+      "class_name": "truck",
+      "row": 2,
+      "column": 8,
+      "training_index": 19469,
+      "batch": 2,
+      "index_in_batch": 9469
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 9,
+      "class_name": "truck",
+      "row": 3,
+      "column": 1,
+      "training_index": 43943,
+      "batch": 5,
+      "index_in_batch": 3943
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 9,
+      "class_name": "truck",
+      "row": 3,
+      "column": 2,
+      "training_index": 14626,
+      "batch": 2,
+      "index_in_batch": 4626
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 9,
+      "class_name": "truck",
+      "row": 3,
+      "column": 3,
+      "training_index": 1062,
+      "batch": 1,
+      "index_in_batch": 1062
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 9,
+      "class_name": "truck",
+      "row": 3,
+      "column": 4,
+      "training_index": 19243,
+      "batch": 2,
+      "index_in_batch": 9243
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 9,
+      "class_name": "truck",
+      "row": 3,
+      "column": 5,
+      "training_index": 19826,
+      "batch": 2,
+      "index_in_batch": 9826
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 9,
+      "class_name": "truck",
+      "row": 3,
+      "column": 6,
+      "training_index": 13138,
+      "batch": 2,
+      "index_in_batch": 3138
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 9,
+      "class_name": "truck",
+      "row": 3,
+      "column": 7,
+      "training_index": 25308,
+      "batch": 3,
+      "index_in_batch": 5308
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 9,
+      "class_name": "truck",
+      "row": 3,
+      "column": 8,
+      "training_index": 47363,
+      "batch": 5,
+      "index_in_batch": 7363
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 9,
+      "class_name": "truck",
+      "row": 4,
+      "column": 1,
+      "training_index": 26972,
+      "batch": 3,
+      "index_in_batch": 6972
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 9,
+      "class_name": "truck",
+      "row": 4,
+      "column": 2,
+      "training_index": 29529,
+      "batch": 3,
+      "index_in_batch": 9529
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 9,
+      "class_name": "truck",
+      "row": 4,
+      "column": 3,
+      "training_index": 12700,
+      "batch": 2,
+      "index_in_batch": 2700
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 9,
+      "class_name": "truck",
+      "row": 4,
+      "column": 4,
+      "training_index": 22160,
+      "batch": 3,
+      "index_in_batch": 2160
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 9,
+      "class_name": "truck",
+      "row": 4,
+      "column": 5,
+      "training_index": 5881,
+      "batch": 1,
+      "index_in_batch": 5881
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 9,
+      "class_name": "truck",
+      "row": 4,
+      "column": 6,
+      "training_index": 14813,
+      "batch": 2,
+      "index_in_batch": 4813
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 9,
+      "class_name": "truck",
+      "row": 4,
+      "column": 7,
+      "training_index": 30223,
+      "batch": 4,
+      "index_in_batch": 223
+    },
+    {
+      "sheet": "examples-5.png",
+      "class_id": 9,
+      "class_name": "truck",
+      "row": 4,
+      "column": 8,
+      "training_index": 8435,
+      "batch": 1,
+      "index_in_batch": 8435
+    }
+  ]
+}

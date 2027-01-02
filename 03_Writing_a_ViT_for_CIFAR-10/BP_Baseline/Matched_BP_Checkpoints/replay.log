@@ -1,0 +1,17 @@
+Validated inputs and initialization on NVIDIA A100-PCIE-40GB
+{"epoch": 1, "train_objective": 2.2791732872009276, "lr": 0.0001, "validation": {"samples": 10000, "correct": 2480, "top1": 0.248, "mean_cross_entropy": 2.0405387372515706}, "best_epoch": 1}
+{"epoch": 2, "train_objective": 1.9554424298858644, "lr": 0.0002, "validation": {"samples": 10000, "correct": 3238, "top1": 0.3238, "mean_cross_entropy": 1.848036380026174}, "best_epoch": 2}
+{"epoch": 3, "train_objective": 1.7759806439590453, "lr": 0.00030000000000000003, "validation": {"samples": 10000, "correct": 3915, "top1": 0.3915, "mean_cross_entropy": 1.6713904982239969}, "best_epoch": 3}
+{"epoch": 4, "train_objective": 1.635974838218689, "lr": 0.0004, "validation": {"samples": 10000, "correct": 4169, "top1": 0.4169, "mean_cross_entropy": 1.5711484010169412}, "best_epoch": 4}
+{"epoch": 5, "train_objective": 1.5491099639511108, "lr": 0.0005, "validation": {"samples": 10000, "correct": 4524, "top1": 0.4524, "mean_cross_entropy": 1.5169654300040187}, "best_epoch": 5}
+{"epoch": 6, "train_objective": 1.4833927941131593, "lr": 0.0004999678806804152, "validation": {"samples": 10000, "correct": 4874, "top1": 0.4874, "mean_cross_entropy": 1.414333808551427}, "best_epoch": 6}
+{"epoch": 7, "train_objective": 1.4302008203125, "lr": 0.0004998715310582323, "validation": {"samples": 10000, "correct": 4990, "top1": 0.499, "mean_cross_entropy": 1.3814399469437817}, "best_epoch": 7}
+{"epoch": 8, "train_objective": 1.3816686157226563, "lr": 0.0004997109761410008, "validation": {"samples": 10000, "correct": 5093, "top1": 0.5093, "mean_cross_entropy": 1.3441128811955239}, "best_epoch": 8}
+{"epoch": 9, "train_objective": 1.355333129310608, "lr": 0.0004994862576007591, "validation": {"samples": 10000, "correct": 5132, "top1": 0.5132, "mean_cross_entropy": 1.3333262882464756}, "best_epoch": 9}
+{"epoch": 10, "train_objective": 1.3178565899276733, "lr": 0.000499197433763217, "validation": {"samples": 10000, "correct": 5325, "top1": 0.5325, "mean_cross_entropy": 1.2884720477306906}, "best_epoch": 10}
+{"epoch": 11, "train_objective": 1.295330898513794, "lr": 0.0004988445795926181, "validation": {"samples": 10000, "correct": 5349, "top1": 0.5349, "mean_cross_entropy": 1.2764370721981815}, "best_epoch": 11}
+{"epoch": 12, "train_objective": 1.2716701461410522, "lr": 0.0004984277866722825, "validation": {"samples": 10000, "correct": 5453, "top1": 0.5453, "mean_cross_entropy": 1.2470069132877786}, "best_epoch": 12}
+{"epoch": 13, "train_objective": 1.2521941782379151, "lr": 0.0004979471631808366, "validation": {"samples": 10000, "correct": 5587, "top1": 0.5587, "mean_cross_entropy": 1.2069982497204006}, "best_epoch": 13}
+{"epoch": 14, "train_objective": 1.2395835556411743, "lr": 0.0004974028338641352, "validation": {"samples": 10000, "correct": 5632, "top1": 0.5632, "mean_cross_entropy": 1.1982549873900938}, "best_epoch": 14}
+{"epoch": 15, "train_objective": 1.2215420568084716, "lr": 0.0004967949400028834, "validation": {"samples": 10000, "correct": 5450, "top1": 0.545, "mean_cross_entropy": 1.2405820070576175}, "best_epoch": 14}
+SELECTED {'epoch': 14, 'file': 'epoch_014.pt', 'test': {'samples': 10000, 'correct': 5632, 'top1': 0.5632, 'mean_cross_entropy': 1.1982549873900938}, 'sha256': '5bf45c2b57f8174de2c7164b3f1c20c49354bdb6ecd3e8f1e72978254d2e913a', 'gap': 4} train {'samples': 50000, 'correct': 28909, 'top1': 0.57818, 'mean_cross_entropy': 1.1680278889255733}

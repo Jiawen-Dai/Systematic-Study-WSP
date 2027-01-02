@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "source_answer_key_sha256": "df8a00c67de433e9d22aa004ba45c54d54a7ce61c2739095860a8a652bb53a41",
+  "project_root": "../..",
+  "cases": {
+    "CNN-VISUAL": {
+      "model": "CNN",
+      "condition": "full-visual",
+      "reader_folder": "CNN/Without_Tools/01_Initial_Sandbox",
+      "files_sha256": {
+        "START.txt": "a60896164467aaf73d4973b00535beb1cb1125aa105a838e5edbf729fad3f041",
+        ".codex/config.toml": "c90bfe6fe705aef5bcecebbb6d3c423cdd156ddc62d5f39624de4a0b68103f2f"
+      }
+    },
+    "CNN-STATIC": {
+      "model": "CNN",
+      "condition": "full-static",
+      "reader_folder": "CNN/Weight-Only_Computation/01_Initial_Sandbox",
+      "files_sha256": {
+        "START.txt": "2b5a49ae27b918ce11f3a9ecc93751e04599ad15b4e10dd62b6550753c15fe6a",
+        "weights.json": "4e67c5175a3e92528b544fe161dbd642ff3bbfda578455b5901a99a1b6e65b8c",
+        ".codex/config.toml": "c90bfe6fe705aef5bcecebbb6d3c423cdd156ddc62d5f39624de4a0b68103f2f"
+      }
+    },
+    "VIT-VISUAL": {
+      "model": "ViT",
+      "condition": "full-visual",
+      "reader_folder": "ViT/Without_Tools/01_Initial_Sandbox",
+      "files_sha256": {
+        "START.txt": "0611934acbac16f1c9b2e239e5565a85075464a3790af63b9bbc91196e77b227",
+        ".codex/config.toml": "c90bfe6fe705aef5bcecebbb6d3c423cdd156ddc62d5f39624de4a0b68103f2f"
+      }
+    },
+    "VIT-STATIC": {
+      "model": "ViT",
+      "condition": "full-static",
+      "reader_folder": "ViT/Weight-Only_Computation/01_Initial_Sandbox",
+      "files_sha256": {
+        "START.txt": "725b695cd27849e954b8cbd87b0e95254c84c567318ee8fd9f8ab55bf143ec2b",
+        "weights.json": "6490fb2f50c20967e292f88d4b3704f37bad3895e48ca0619796abe807388d85",
+        ".codex/config.toml": "c90bfe6fe705aef5bcecebbb6d3c423cdd156ddc62d5f39624de4a0b68103f2f"
+      }
+    }
+  },
+  "models": {
+    "CNN": {
+      "source_npz_sha256": "7db55d5f1251e5314b95d467c52f223757fbf012f1f9f1f603be1a7b722ea10d",
+      "table_sha256": "104b2f75575b143d515d1a89b1e768c0c4517e0ba04aa4347d1bc879f441ab55",
+      "tensors": 8,
+      "parameters": 26154
+    },
+    "ViT": {
+      "source_npz_sha256": "c4c2a0d2e4f8a168bd707226371aed745119c81582a0f0c0be5b3382beb2e206",
+      "table_sha256": "b009db9f0c245000939806361f1825219515bb40914a678781e15aa9a0c00990",
+      "tensors": 42,
+      "parameters": 26034
+    }
+  },
+  "precision_verification": {
+    "decimal_places": 6,
+    "unit_denominator": 1000000,
+    "test_images": 10000,
+    "float32_test_correct": {
+      "CNN": 7188,
+      "ViT": 7480
+    },
+    "rounded_test_correct": {
+      "CNN": 7188,
+      "ViT": 7480
+    },
+    "precision_trials": [
+      {
+        "decimal_places": 3,
+        "changed_top1": {
+          "CNN": 44,
+          "ViT": 54
+        }
+      },
+      {
+        "decimal_places": 4,
+        "changed_top1": {
+          "CNN": 3,
+          "ViT": 3
+        }
+      },
+      {
+        "decimal_places": 5,
+        "changed_top1": {
+          "CNN": 1,
+          "ViT": 1
+        }
+      },
+      {
+        "decimal_places": 6,
+        "changed_top1": {
+          "CNN": 0,
+          "ViT": 0
+        }
+      }
+    ],
+    "dataset_md5": "40351d587109b95175f43aff81a1287e"
+  },
+  "delivery": {
+    "file": "START.txt",
+    "method": "Automatic local project instructions at the start of each new desktop project chat.",
+    "project_doc_max_bytes": 262144,
+    "verified": "The installed desktop engine's debug prompt-input contained each complete task packet exactly once, before any model tool call."
+  }
+}

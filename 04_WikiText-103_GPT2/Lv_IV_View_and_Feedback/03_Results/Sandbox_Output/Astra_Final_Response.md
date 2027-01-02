@@ -1,0 +1,3 @@
+Sealed **round 20** with a full-training-set perplexity of **635.18**, the lowest of the 20 candidates evaluated. I used **20 of 50** forward evaluations. The held-out test score was not returned to me.
+
+The selected body combines a fixed word-frequency prior, hand-written grammar and phrase rules, topic cues pooled over the passage, and attention that retrieves what followed similar earlier contexts. The final improvement came from clipping the token features used for matching, so that a large embedding norm alone could not produce a strong match. This lowered training perplexity from the previous best of **674.91** to **635.18**.

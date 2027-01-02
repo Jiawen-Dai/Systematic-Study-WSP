@@ -1,0 +1,198 @@
+{
+  "models": {
+    "R20": {
+      "path": "../../../Lv_IV_View_and_Feedback/03_Results/Final_Weights/body.f32",
+      "sha256": "9286fd29991c97f222d84b0648182e7d35db5fb512bd5033aab82486fcec1783",
+      "validation_ppl": 652.1078218406501
+    },
+    "BP100": {
+      "path": "../../../BP_Baseline/Matched_BP_Checkpoints/checkpoints/step_000100.f32",
+      "sha256": "d9916820ae979f5c9c3e19b71ea8dfd7a308e84b9df3d21d82ab559c2cb0d072",
+      "validation_ppl": 661.4771156395713
+    },
+    "BP101": {
+      "path": "../../../BP_Baseline/Matched_BP_Checkpoints/checkpoints/step_000101.f32",
+      "sha256": "b17198ee62cce94bda0a537e43ea71b53ffbbac0ef7978e003f6329d01f1434a",
+      "validation_ppl": 651.8918861343714
+    },
+    "R8": {
+      "path": "../../../Lv_V_Open_Computation/03_Results/Final_Weights/body.f32",
+      "sha256": "791f788dd0ffd615c543cbfb4e1851c35f0ff5ab25fd68fe82b5283b9f5a2042",
+      "validation_ppl": 190.32142472835102
+    },
+    "BP298": {
+      "path": "../../../BP_Baseline/Matched_BP_Checkpoints/checkpoints/step_000298.f32",
+      "sha256": "3c9822ad495046eeab94b1dd16061a27a9548bbfd22d28a83358018551c84053",
+      "validation_ppl": 189.6341823023971
+    },
+    "BP299": {
+      "path": "../../../BP_Baseline/Matched_BP_Checkpoints/checkpoints/step_000299.f32",
+      "sha256": "939cbc5eb8a022c980f9a7af4307a0e78fb75feee106bad384fe36187ed6f4bd",
+      "validation_ppl": 190.8109906972034
+    }
+  },
+  "tasks": {
+    "hellaswag": {
+      "split": "validation",
+      "n": 10042,
+      "primary_metric": "acc_norm",
+      "candidates": 40168,
+      "left_truncated_examples": 0,
+      "left_truncated_candidates": 0,
+      "target_tokens_truncated": 0,
+      "bundle_sha256": "1b39fb652ffef90de1b90fad6840743ede87c8124adfdce284f39455a7c35178",
+      "ids_sha256": "90271ce1b6dca4b2b6d9ce030974f22a2dc32b0c7a26a0aeb09563107118ea29"
+    },
+    "piqa": {
+      "split": "validation",
+      "n": 1838,
+      "primary_metric": "acc",
+      "candidates": 3676,
+      "left_truncated_examples": 0,
+      "left_truncated_candidates": 0,
+      "target_tokens_truncated": 0,
+      "bundle_sha256": "2bdccd124bdeaf47009cb63ccb10f32424e4d37bf5f696659b6360f9847efb0f",
+      "ids_sha256": "82641406dab1d5a05c0c2c6994fe34133b212e99d8e21cfa5a201248455b6b83"
+    },
+    "winogrande": {
+      "split": "validation",
+      "n": 1267,
+      "primary_metric": "acc",
+      "candidates": 2534,
+      "left_truncated_examples": 0,
+      "left_truncated_candidates": 0,
+      "target_tokens_truncated": 0,
+      "bundle_sha256": "96dce533842ecd8be45de91cce9c3ad2dfa66a129cc128e1977e5291139283a3",
+      "ids_sha256": "d49dd5d55ab4a790bf9f5afd449f52ec88d09446d60e0f158841ac708e177fcf"
+    },
+    "arc_easy": {
+      "split": "test",
+      "n": 2376,
+      "primary_metric": "acc",
+      "candidates": 9501,
+      "left_truncated_examples": 0,
+      "left_truncated_candidates": 0,
+      "target_tokens_truncated": 0,
+      "bundle_sha256": "63f8ed5adede4a1c4e7f6562fb8cd29a4a821fffc9a317f1409d0700f3a33498",
+      "ids_sha256": "3c41a15b67b3d35dcbb812d96baa02fa1ac02431516cd42783e595b66c66a4f6"
+    },
+    "arc_challenge": {
+      "split": "test",
+      "n": 1172,
+      "primary_metric": "acc_norm",
+      "candidates": 4687,
+      "left_truncated_examples": 0,
+      "left_truncated_candidates": 0,
+      "target_tokens_truncated": 0,
+      "bundle_sha256": "97a38b3c5f39fff9ffd1086db65a06c59a5890098fef75b19acaeb8c4bc76af3",
+      "ids_sha256": "b6f48d0a0119bde6dccd1b85e4df724d11e165a759ba57a867614b797fcd8af5"
+    },
+    "openbookqa": {
+      "split": "test",
+      "n": 500,
+      "primary_metric": "acc",
+      "candidates": 2000,
+      "left_truncated_examples": 0,
+      "left_truncated_candidates": 0,
+      "target_tokens_truncated": 0,
+      "bundle_sha256": "38da7dfae94c8ecf45f6d1dd95d60f1d2cde406663f5577d28de039de81799ea",
+      "ids_sha256": "5fdf9313931071cdea1de342ccf6fce31cde31c25566a5fc7ad94179e4d166f2"
+    },
+    "lambada_openai": {
+      "split": "test",
+      "n": 5153,
+      "primary_metric": "acc",
+      "candidates": 5153,
+      "left_truncated_examples": 0,
+      "left_truncated_candidates": 0,
+      "target_tokens_truncated": 0,
+      "bundle_sha256": "d6bc7a550505e2502caf7faedb4adff453ff7f438ac8524471c61194e7e31853",
+      "ids_sha256": "5ab3bff7e4b589bd78d88a17fa846ab90c4c83b476c03cb41d9cfb06a71fbfc1"
+    },
+    "blimp": {
+      "split": "all",
+      "n": 67000,
+      "primary_metric": "acc",
+      "candidates": 134000,
+      "left_truncated_examples": 0,
+      "left_truncated_candidates": 0,
+      "target_tokens_truncated": 0,
+      "bundle_sha256": "11705abd0e658b7680ec6abf9caf15c965d8d6c984abd9acf7266bb9e53b819d",
+      "ids_sha256": "9d74244f7272607fb4681b0e856ced82a0c1ad0d9d672d0f11f5e9a9bccd351d"
+    },
+    "sciq": {
+      "split": "test",
+      "n": 1000,
+      "primary_metric": "acc",
+      "candidates": 4000,
+      "left_truncated_examples": 0,
+      "left_truncated_candidates": 0,
+      "target_tokens_truncated": 0,
+      "bundle_sha256": "58d14df300236a67d87970192f0cd09e57c0427b5f9164e4357c5ca8879f65d4",
+      "ids_sha256": "f4a078c305ef7d33ed80b7d3671108c129a6944e1ef8ed910a9b413f08202f2c"
+    },
+    "cbt_ne": {
+      "split": "validation",
+      "n": 2000,
+      "primary_metric": "acc",
+      "candidates": 20000,
+      "left_truncated_examples": 0,
+      "left_truncated_candidates": 0,
+      "target_tokens_truncated": 0,
+      "bundle_sha256": "c7606026e8b0bed2095389776321e102ceed1d38fcff8a0dfdfd2e672124b73f",
+      "ids_sha256": "03b4f0b842e20d2e0944b4da1031b2e6a066f14d695f4c8d7df3d550ee1d8ae6"
+    },
+    "commonsense_qa": {
+      "split": "validation",
+      "n": 1221,
+      "primary_metric": "acc",
+      "candidates": 6105,
+      "left_truncated_examples": 0,
+      "left_truncated_candidates": 0,
+      "target_tokens_truncated": 0,
+      "bundle_sha256": "113502d7e6c9e2c1b9ad49fd69cc689b1ae61055bf4d071ab347e566d3f30965",
+      "ids_sha256": "ac94bbfdecb4fa57d842501c156e141497922ef6230b29e1d76e58dccd07c86c"
+    }
+  },
+  "fewshot": 0,
+  "context": 1024,
+  "precision": "Archived BF16 decoder and vocabulary projection, FP32 CE, FP64 log-likelihood sum",
+  "normalization": "Conditional log likelihood divided by the character count of each choice, before the added delimiter",
+  "tie_rule": "First maximum for multiple choice. BLiMP requires strictly higher good-sentence likelihood.",
+  "notes": {
+    "cbt_ne": "20 PTB-detokenized sentences joined with spaces. Score the candidate plus the rest of the query. NLTK TreebankWordDetokenizer 3.9.2.",
+    "blimp": "All 67 paradigms. Score the entire sentence from GPT-2 EOT. No terminal EOT or length normalization.",
+    "sciq": "Use provided support with the harness zero-shot prompt on every test row, including its 116 empty supports.",
+    "commonsense_qa": "Show all five options. Compare likelihoods of answer letters A-E.",
+    "lambada_openai": "Final word correct only when every GPT-2 piece is greedy, with no stopword filter.",
+    "winogrande": "Compare likelihood of the same suffix given each filled-in prefix."
+  },
+  "harness_version_for_templates": "EleutherAI lm-evaluation-harness v0.4.9",
+  "original_seven_templates_sha256": "ea5f064d89916a6de7d2e744e09c7511cfeefbbde77fe46d5f94a78bf486f76f",
+  "detokenizer_wheel_sha256": "1e209d2b3009110635ed9709a67a1a3e33a10f799490fa71cf4bec218c11c88a",
+  "dataset_manifest": "../../02_Data_Preparation/Eleven_Tasks/downstream_data_manifest.json",
+  "dataset_manifest_sha256": "5939a29a6ab3a2c2637f0174ac52ad8b2b2abba93f0873c2a79a4104a145d712",
+  "dense_selection_sha256": "712afb6cc62e195d1021c3021e48a248fe95e8c448ef47b92d865ae04ac5986f",
+  "tokenizer_sha256": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6",
+  "input_hashes": {
+    "tokenizer.json": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6",
+    "frozen/wte.npy": "fa7e7f5f2ea351092c6949e302687fe22e707076f38ea7e8de98632cceb73d68",
+    "frozen/wpe.npy": "1094c21cb3b5cc6db2be773a6a6a21566206c2669fca889d3b1883ae77e9b3d1",
+    "train/tokens.npy": "63114c73fc16499c70cd244bc2e553065fa20db228f1ac8875d12c8f8624966b"
+  },
+  "score_protocol": {
+    "split": "WikiText-103 validation",
+    "tokens_sha256": "0df34284d53d07797b538755c0124374e94b82ed6a3002a514bbee2f0acb2f4a",
+    "targets": 251047,
+    "evaluator_sha256": "4237bf6b3ddb022edc6410857e579012c8dab8f63671fad607a0ad1c7cae3f29",
+    "inference_sha256": "52359533aa5931041c356ca5958abd2089a31b7f5ccb3a672f8a0f9f667b428c",
+    "torch_version": "2.7.1+cu126",
+    "precision": "BF16/FP32/FP64",
+    "context": 1024,
+    "stride": 512
+  },
+  "source_hashes": {
+    "prepare.py": "0199d618819d3e54a72f54bcad8bad7afe7bc47627e0dfce5d524721acb73f22",
+    "benchmarks.py": "ea5f064d89916a6de7d2e744e09c7511cfeefbbde77fe46d5f94a78bf486f76f"
+  }
+}

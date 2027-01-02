@@ -1,0 +1,49 @@
+Writing a CNN for CIFAR-10
+==========================
+
+Weight construction
+-------------------
+Each level contains its selected builder in
+03_Results/Final_Weights/build_weights.py.
+
+Lv. I to III used the ChatGPT web interface. Their builders use NumPy.
+Lv. I can also check the output with PyTorch when available.
+
+Lv. IV and V used gpt-6.2-astra with Codex 0.169.0-alpha.11.1.
+The Lv. IV builder uses PyTorch. The Lv. V session records Python 3.10,
+PyTorch 2.9.1+cu128 and an NVIDIA H100 80GB HBM3. Its CUDA builder sets
+seed 202611, two PyTorch CPU threads and CUBLAS_WORKSPACE_CONFIG=:4096:8.
+It enables deterministic algorithms and disables TF32.
+
+The Lv. IV and V launchers in 01_Initial_Sandbox/release/sandbox.py use
+Linux namespaces, unshare and libseccomp.so.2. They set OPENBLAS_NUM_THREADS,
+OMP_NUM_THREADS and MKL_NUM_THREADS to 4 before running the submitted code.
+
+The Lv. IV and V sandbox clients and launchers read WSP_CODEX_CLI,
+WSP_EVAL_HOST, WSP_REMOTE_ROOT, WSP_REMOTE_PYTHON and WSP_SANDBOX_ENV.
+Data settings include WSP_CIFAR_DATA and, where used, WSP_CIFAR_SPLIT.
+
+BP training and matched checkpoints
+-----------------------------------
+Run the GPU installation command from the experiment directory.
+
+    python -m pip install -r Environment/requirements.txt
+
+The original runs used an NVIDIA H100 80GB HBM3. The matched runs used an
+NVIDIA A100-PCIE-40GB. Both used PyTorch 2.9.1+cu128, CUDA 12.8, seed 3407
+and FP32, with deterministic algorithms enabled and TF32 disabled.
+
+BP_Baseline/Original_Training/*/results/config.json records the original runs.
+BP_Baseline/Matched_BP_Checkpoints/checkpoints/config.json and
+BP_Baseline/Matched_BP_Checkpoints/epoch92/checkpoints/config.json record
+the matched runs. The environment.txt and gpu.csv files under
+BP_Baseline/Matched_BP_Checkpoints record NumPy 2.2.5, nvidia-cudnn-cu12
+9.10.2.21, Triton 3.5.1 and driver 570.133.20 for the A100 replay.
+
+CPU scoring
+-----------
+Shared_Evaluation/cifar10_cnn_readout_official_test.json and
+BP_Baseline/Records/epoch_zero.json record CPU scoring with PyTorch 2.5.1.
+To use that version, run this in a separate CPU environment.
+
+    python -m pip install torch==2.5.1 numpy Pillow

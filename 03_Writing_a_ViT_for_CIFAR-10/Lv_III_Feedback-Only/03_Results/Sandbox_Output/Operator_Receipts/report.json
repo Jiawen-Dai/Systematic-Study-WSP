@@ -1,0 +1,1481 @@
+{
+  "protocol": "vit3-forward-feedback-cifar10-v1",
+  "status": "archived",
+  "selected_round": 10,
+  "refit": false,
+  "winning_prediction": "The automobile row reads road and lower-silhouette evidence from the two branches. Halving this row should lower the mean automobile logit among automobiles.",
+  "final_sha256": "63247e75d28d0af6d40bdd12b604f386e424caba6b0b7e4e91bca6d2801e0e13",
+  "rounds": [
+    {
+      "round": 1,
+      "reason": "Use position-controlled shifted and mirrored luminance comparisons, patch-scale Haar and alternating filters, opponent-color gates and four spatial attention pools. The readout combines bounded scene and object descriptors with hand-specified evidence for each class.",
+      "prediction": "The affine intercept on the first class-evidence lane cancels the large positive offset used for a linear-regime GELU. Removing it will increase the airplane logit on airplanes.",
+      "probe": {
+        "parameter": "blocks.1.fc2.bias",
+        "index": [
+          0
+        ],
+        "factor": 0,
+        "true_class": 0,
+        "logit_class": 0,
+        "direction": "increase"
+      },
+      "sha256": "e0eb055782c3ce4d47c767e341396503c50f37c6badce81f693168c192be4013",
+      "builder_sha256": "210cfee37941bb10c0d73e29322ea96b1b27bc8910826c6d2b8d58fcf983bcc4",
+      "checkpoint_sha256": "c5f8020de64f812919babebb085cceb156a06bb9607559d9aa07f4860e7fe759",
+      "empty_data_replay": true,
+      "feedback": {
+        "samples": 320,
+        "correct": 91,
+        "top1": 0.284375,
+        "mean_cross_entropy": 2.038461223117264,
+        "confusion_matrix": [
+          [
+            18,
+            2,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            8,
+            1
+          ],
+          [
+            4,
+            7,
+            2,
+            8,
+            1,
+            0,
+            0,
+            0,
+            8,
+            2
+          ],
+          [
+            8,
+            0,
+            1,
+            12,
+            1,
+            1,
+            7,
+            2,
+            0,
+            0
+          ],
+          [
+            3,
+            4,
+            1,
+            13,
+            2,
+            2,
+            3,
+            2,
+            1,
+            1
+          ],
+          [
+            7,
+            1,
+            2,
+            5,
+            6,
+            3,
+            4,
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            3,
+            18,
+            3,
+            2,
+            0,
+            2,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            9,
+            6,
+            1,
+            6,
+            4,
+            3,
+            1
+          ],
+          [
+            4,
+            6,
+            0,
+            5,
+            6,
+            2,
+            1,
+            6,
+            1,
+            1
+          ],
+          [
+            3,
+            1,
+            4,
+            0,
+            1,
+            0,
+            0,
+            0,
+            21,
+            2
+          ],
+          [
+            0,
+            5,
+            1,
+            3,
+            0,
+            0,
+            2,
+            2,
+            8,
+            11
+          ]
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "reason": "Replace the reflection statistic with coherent horizontal edges by pooling signed Haar responses before rectification. Contrast bottom high frequencies with coarse edges, and measure lower-band darkness relative to the scene's dark range. Modestly rebalance underused labels.",
+      "prediction": "The truck readout scales its evidence assembled in lane 9. Doubling the positive lane coefficient should raise the mean truck score for truck images.",
+      "probe": {
+        "parameter": "head.weight",
+        "index": [
+          9,
+          9
+        ],
+        "factor": 2,
+        "true_class": 9,
+        "logit_class": 9,
+        "direction": "increase"
+      },
+      "sha256": "059e740aaf30d8bfd88f1df35933f4e03095f0f8c0086acd2506d63ac8e8d101",
+      "builder_sha256": "58e25f6ba828bf3f9fd74fa3ebef4e1362a09cfd74ca6927e36f00d6e1d03fdf",
+      "checkpoint_sha256": "d549c2141183b74594dbbe507408d69993d8767e3a5bc160f9eddb06b939073c",
+      "empty_data_replay": true,
+      "feedback": {
+        "samples": 320,
+        "correct": 84,
+        "top1": 0.2625,
+        "mean_cross_entropy": 2.1302953876600266,
+        "confusion_matrix": [
+          [
+            5,
+            7,
+            5,
+            0,
+            0,
+            1,
+            1,
+            1,
+            9,
+            3
+          ],
+          [
+            0,
+            11,
+            3,
+            0,
+            0,
+            4,
+            0,
+            0,
+            9,
+            5
+          ],
+          [
+            5,
+            4,
+            6,
+            0,
+            1,
+            7,
+            5,
+            3,
+            0,
+            1
+          ],
+          [
+            1,
+            2,
+            1,
+            0,
+            1,
+            13,
+            4,
+            3,
+            3,
+            4
+          ],
+          [
+            0,
+            6,
+            4,
+            0,
+            1,
+            5,
+            10,
+            3,
+            1,
+            2
+          ],
+          [
+            1,
+            4,
+            8,
+            0,
+            0,
+            11,
+            1,
+            3,
+            1,
+            3
+          ],
+          [
+            0,
+            2,
+            5,
+            0,
+            2,
+            7,
+            9,
+            4,
+            0,
+            3
+          ],
+          [
+            0,
+            4,
+            1,
+            0,
+            4,
+            9,
+            4,
+            6,
+            1,
+            3
+          ],
+          [
+            2,
+            4,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            18,
+            3
+          ],
+          [
+            0,
+            5,
+            2,
+            0,
+            0,
+            1,
+            2,
+            2,
+            3,
+            17
+          ]
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "reason": "Use both later blocks as evidence branches. The second gathers scene, texture, and object-color measurements; the third retains access to the original local channels for distinct side, midbody, lower-body and ground contrasts. Add a same-row border reference and an explicit lower dark band vs center/ground feature.",
+      "prediction": "The subtraction of the clipped-basis offsets in the automobile class lane helps center the automobile evidence. Zeroing the negative reset-block intercept should raise its mean logit for automobiles.",
+      "probe": {
+        "parameter": "blocks.1.fc2.bias",
+        "index": [
+          1
+        ],
+        "factor": 0,
+        "true_class": 1,
+        "logit_class": 1,
+        "direction": "increase"
+      },
+      "sha256": "458c8ecfefa455cccf8055b53c8ea3aca505c687a226c99ec4563ff4c90dff1a",
+      "builder_sha256": "db12f087037a9dde941a90c85215baf5af1ca429e5851dbdde321ca1c5ba0f3e",
+      "checkpoint_sha256": "49823dd32af2dec0aa572313da404db9ef9e67c4a2173e8bee6ff30bd4bed40a",
+      "empty_data_replay": true,
+      "feedback": {
+        "samples": 320,
+        "correct": 89,
+        "top1": 0.278125,
+        "mean_cross_entropy": 1.978055826846742,
+        "confusion_matrix": [
+          [
+            14,
+            3,
+            5,
+            1,
+            0,
+            0,
+            1,
+            1,
+            6,
+            1
+          ],
+          [
+            6,
+            9,
+            3,
+            5,
+            0,
+            2,
+            0,
+            0,
+            5,
+            2
+          ],
+          [
+            4,
+            2,
+            1,
+            7,
+            1,
+            3,
+            9,
+            4,
+            0,
+            1
+          ],
+          [
+            2,
+            1,
+            1,
+            7,
+            1,
+            9,
+            5,
+            2,
+            2,
+            2
+          ],
+          [
+            4,
+            2,
+            3,
+            5,
+            1,
+            0,
+            11,
+            3,
+            1,
+            2
+          ],
+          [
+            1,
+            3,
+            5,
+            8,
+            1,
+            9,
+            1,
+            3,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            4,
+            4,
+            2,
+            5,
+            11,
+            2,
+            0,
+            3
+          ],
+          [
+            3,
+            3,
+            3,
+            2,
+            5,
+            4,
+            3,
+            5,
+            0,
+            4
+          ],
+          [
+            2,
+            4,
+            4,
+            1,
+            1,
+            0,
+            0,
+            0,
+            17,
+            3
+          ],
+          [
+            1,
+            8,
+            2,
+            1,
+            0,
+            0,
+            2,
+            2,
+            1,
+            15
+          ]
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "reason": "Use color as well as luminance differences to the sides of each row to estimate foreground salience. Pool from salient central tokens and smoother outer background separately, measuring the aspect, vertical centroid and color of the high-contrast object. Increase the distinction between richly chromatic, darker frogs and green-surrounded deer.",
+      "prediction": "The final classifier reads first- plus second-branch ship evidence from the ship lane. Scaling that entire classifier row up should raise the average ship logit on true ships.",
+      "probe": {
+        "parameter": "head.weight",
+        "index": [
+          8
+        ],
+        "factor": 1.5,
+        "true_class": 8,
+        "logit_class": 8,
+        "direction": "increase"
+      },
+      "sha256": "5412bef520d52edeeb2bf1417ee9e68e26f57d8e96f83decad641a89c246b0ee",
+      "builder_sha256": "09232100a36e519acb609600cc54d035d879d0e856b6890b48161e873d6f2755",
+      "checkpoint_sha256": "66339785e344379a17300dcb3645e3858fa0734a2d80fe367f524c4abbd13e96",
+      "empty_data_replay": true,
+      "feedback": {
+        "samples": 320,
+        "correct": 94,
+        "top1": 0.29375,
+        "mean_cross_entropy": 1.9688927773917548,
+        "confusion_matrix": [
+          [
+            14,
+            3,
+            6,
+            1,
+            1,
+            0,
+            0,
+            1,
+            6,
+            0
+          ],
+          [
+            5,
+            11,
+            3,
+            5,
+            0,
+            1,
+            0,
+            0,
+            6,
+            1
+          ],
+          [
+            5,
+            3,
+            5,
+            5,
+            3,
+            1,
+            7,
+            3,
+            0,
+            0
+          ],
+          [
+            3,
+            1,
+            2,
+            7,
+            2,
+            7,
+            5,
+            3,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            2,
+            1,
+            6,
+            2,
+            7,
+            5,
+            1,
+            0
+          ],
+          [
+            3,
+            3,
+            6,
+            5,
+            3,
+            7,
+            2,
+            3,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            3,
+            3,
+            6,
+            5,
+            8,
+            4,
+            1,
+            0
+          ],
+          [
+            2,
+            4,
+            1,
+            2,
+            7,
+            6,
+            2,
+            6,
+            0,
+            2
+          ],
+          [
+            4,
+            3,
+            4,
+            0,
+            1,
+            0,
+            0,
+            0,
+            17,
+            3
+          ],
+          [
+            1,
+            8,
+            2,
+            2,
+            0,
+            0,
+            2,
+            2,
+            2,
+            13
+          ]
+        ]
+      }
+    },
+    {
+      "round": 5,
+      "reason": "Integrate luminance in horizontal and vertical strips before taking spatial differences; combine this coarse contour coherence with sign coherence and an axis-alignment Haar statistic. The intent is to distinguish rectilinear vehicles and waterlines from natural texture at similar contrast.",
+      "prediction": "The negative reset offset on airplane evidence removes a large common-mode GELU offset. Halving it should increase the airplane score on airplanes.",
+      "probe": {
+        "parameter": "blocks.1.fc2.bias",
+        "index": [
+          0
+        ],
+        "factor": 0.5,
+        "true_class": 0,
+        "logit_class": 0,
+        "direction": "increase"
+      },
+      "sha256": "a6ee19fe95c02fd9b53ff91c6998a60fe50c5cb83645296cd4990dd689f20696",
+      "builder_sha256": "40022efbf544583002460cd8ccb6b5f33be64b266fe12db922540f57145c9f61",
+      "checkpoint_sha256": "fb6e0baea6671f8b76bcf411ed1825a11b3269c0191365adf6eecfd8292bd0f4",
+      "empty_data_replay": true,
+      "feedback": {
+        "samples": 320,
+        "correct": 97,
+        "top1": 0.303125,
+        "mean_cross_entropy": 2.0587117467036,
+        "confusion_matrix": [
+          [
+            9,
+            4,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            13,
+            2
+          ],
+          [
+            2,
+            10,
+            0,
+            2,
+            0,
+            1,
+            0,
+            0,
+            11,
+            6
+          ],
+          [
+            2,
+            3,
+            3,
+            4,
+            1,
+            1,
+            7,
+            5,
+            3,
+            3
+          ],
+          [
+            2,
+            0,
+            1,
+            3,
+            2,
+            2,
+            5,
+            2,
+            3,
+            12
+          ],
+          [
+            3,
+            4,
+            1,
+            2,
+            6,
+            2,
+            6,
+            4,
+            2,
+            2
+          ],
+          [
+            6,
+            3,
+            2,
+            2,
+            3,
+            6,
+            2,
+            3,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            1,
+            2,
+            5,
+            4,
+            10,
+            4,
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            0,
+            1,
+            6,
+            3,
+            1,
+            5,
+            1,
+            6
+          ],
+          [
+            0,
+            3,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            23,
+            4
+          ],
+          [
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            2,
+            1,
+            2,
+            22
+          ]
+        ]
+      }
+    },
+    {
+      "round": 6,
+      "reason": "Add softly bounded local earth-tone, likely sky, and neutral-versus-pigmented color counts. Use clipped joint cues for alternate appearances such as sky with low texture, close dark warm subjects, and gray ground beneath a vehicle. Temper the prior for ships and trucks after strip coherence favored those classes.",
+      "prediction": "The truck classifier row reads evidence for a coherent rectangular foreground and road-like ground. Removing the row should reduce the mean truck logit on true trucks.",
+      "probe": {
+        "parameter": "head.weight",
+        "index": [
+          9
+        ],
+        "factor": 0,
+        "true_class": 9,
+        "logit_class": 9,
+        "direction": "decrease"
+      },
+      "sha256": "1ca6fc00ca5c225f4299a2eaac756c9695242d23d5c61cfcb92ffe14e0e71472",
+      "builder_sha256": "5521a96187439ccf7634406a6c1dfe9f1aba8fb895ae448279c3ee10e4fdc823",
+      "checkpoint_sha256": "b7b016cafbadd78d6dab79817e8348594ba948bae6afe6f9aaede235b486acbb",
+      "empty_data_replay": true,
+      "feedback": {
+        "samples": 320,
+        "correct": 87,
+        "top1": 0.271875,
+        "mean_cross_entropy": 2.074158539351081,
+        "confusion_matrix": [
+          [
+            18,
+            3,
+            2,
+            1,
+            1,
+            0,
+            0,
+            1,
+            5,
+            1
+          ],
+          [
+            5,
+            11,
+            1,
+            2,
+            0,
+            1,
+            1,
+            0,
+            7,
+            4
+          ],
+          [
+            4,
+            2,
+            1,
+            5,
+            2,
+            2,
+            9,
+            5,
+            0,
+            2
+          ],
+          [
+            5,
+            2,
+            1,
+            4,
+            2,
+            3,
+            7,
+            4,
+            1,
+            3
+          ],
+          [
+            5,
+            4,
+            1,
+            2,
+            5,
+            0,
+            8,
+            5,
+            1,
+            1
+          ],
+          [
+            6,
+            3,
+            3,
+            5,
+            3,
+            4,
+            2,
+            3,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            2,
+            5,
+            4,
+            11,
+            3,
+            1,
+            3
+          ],
+          [
+            4,
+            9,
+            1,
+            1,
+            6,
+            2,
+            1,
+            7,
+            1,
+            0
+          ],
+          [
+            9,
+            5,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            13,
+            3
+          ],
+          [
+            0,
+            11,
+            1,
+            1,
+            0,
+            0,
+            2,
+            2,
+            2,
+            13
+          ]
+        ]
+      }
+    },
+    {
+      "round": 7,
+      "reason": "Keep row-scale edge coherence but use an approximately reflected attention head to compare subject symmetry with general contrast. Add a localized signed lower-silhouette detector, and compare high-frequency content of the subject to its broader context.",
+      "prediction": "The first-stage reset in class lane 0 cancels a positive linear-regime offset in the airplane score. Removing its negative bias should increase the average airplane logit for airplanes.",
+      "probe": {
+        "parameter": "blocks.1.fc2.bias",
+        "index": [
+          0
+        ],
+        "factor": 0,
+        "true_class": 0,
+        "logit_class": 0,
+        "direction": "increase"
+      },
+      "sha256": "abe41f2eb14cbc90d03b25e9a35a23d78c5dfd33970cb42de5fc710d37580c7c",
+      "builder_sha256": "ff9de530fe097ef881b2dfc223355fc92ae0d1f43ae2f903f06ade040c33aab8",
+      "checkpoint_sha256": "578b05e1c43171de424c3b79e51a26e132ed9a6ed40d28f2a86bd354d800b7c4",
+      "empty_data_replay": true,
+      "feedback": {
+        "samples": 320,
+        "correct": 99,
+        "top1": 0.309375,
+        "mean_cross_entropy": 2.0559055060478206,
+        "confusion_matrix": [
+          [
+            10,
+            3,
+            3,
+            1,
+            1,
+            0,
+            0,
+            1,
+            10,
+            3
+          ],
+          [
+            0,
+            10,
+            4,
+            1,
+            0,
+            0,
+            1,
+            0,
+            9,
+            7
+          ],
+          [
+            4,
+            2,
+            7,
+            2,
+            1,
+            0,
+            9,
+            4,
+            0,
+            3
+          ],
+          [
+            3,
+            0,
+            4,
+            2,
+            2,
+            1,
+            6,
+            3,
+            2,
+            9
+          ],
+          [
+            2,
+            6,
+            1,
+            2,
+            7,
+            0,
+            9,
+            2,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            9,
+            2,
+            2,
+            2,
+            2,
+            3,
+            2,
+            5
+          ],
+          [
+            1,
+            2,
+            2,
+            3,
+            5,
+            0,
+            13,
+            3,
+            0,
+            3
+          ],
+          [
+            1,
+            4,
+            3,
+            0,
+            7,
+            0,
+            2,
+            6,
+            1,
+            8
+          ],
+          [
+            0,
+            2,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            22,
+            6
+          ],
+          [
+            0,
+            4,
+            1,
+            1,
+            0,
+            0,
+            3,
+            1,
+            2,
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "round": 8,
+      "reason": "Explicitly clear unused first-branch descriptor coordinates before the second branch reuses them. Soften the pet-symmetry prior, recalibrate the face/subject texture contrast, and score the color cast of the unobtrusive background separately from that of the salient subject.",
+      "prediction": "Lane zero receives airplane evidence in the first branch. Halving the negative bias that resets its old contents should increase the mean airplane score on true airplanes.",
+      "probe": {
+        "parameter": "blocks.1.fc2.bias",
+        "index": [
+          0
+        ],
+        "factor": 0.5,
+        "true_class": 0,
+        "logit_class": 0,
+        "direction": "increase"
+      },
+      "sha256": "08009ebfc043c1039b349fc9610b9b7b3b1d98d7837c5bc5dfc85054a7441828",
+      "builder_sha256": "6a99bf557e7fa3e46f3012ab7f1c89289c13fbb420511b53b502eb3beb5abf0c",
+      "checkpoint_sha256": "98463081c5bfb6d5682be544e5aaaccf5a353bfd91109961198fd238e54160b2",
+      "empty_data_replay": true,
+      "feedback": {
+        "samples": 320,
+        "correct": 102,
+        "top1": 0.31875,
+        "mean_cross_entropy": 2.069151986073517,
+        "confusion_matrix": [
+          [
+            17,
+            2,
+            2,
+            1,
+            1,
+            0,
+            0,
+            1,
+            7,
+            1
+          ],
+          [
+            3,
+            12,
+            2,
+            5,
+            0,
+            2,
+            0,
+            0,
+            7,
+            1
+          ],
+          [
+            5,
+            2,
+            3,
+            6,
+            3,
+            2,
+            6,
+            5,
+            0,
+            0
+          ],
+          [
+            3,
+            3,
+            1,
+            7,
+            2,
+            6,
+            2,
+            3,
+            2,
+            3
+          ],
+          [
+            3,
+            5,
+            2,
+            4,
+            7,
+            3,
+            6,
+            1,
+            1,
+            0
+          ],
+          [
+            4,
+            3,
+            3,
+            11,
+            3,
+            5,
+            0,
+            2,
+            1,
+            0
+          ],
+          [
+            1,
+            2,
+            1,
+            5,
+            7,
+            4,
+            7,
+            3,
+            1,
+            1
+          ],
+          [
+            3,
+            7,
+            0,
+            3,
+            6,
+            3,
+            1,
+            7,
+            1,
+            1
+          ],
+          [
+            1,
+            4,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            22,
+            3
+          ],
+          [
+            0,
+            7,
+            1,
+            1,
+            0,
+            0,
+            2,
+            2,
+            4,
+            15
+          ]
+        ]
+      }
+    },
+    {
+      "round": 9,
+      "reason": "Refine the paint cue to favor red or blue that departs from an ordinary brown or sky gradient. Add a softly bounded pigment fraction to the ground measurement, and use lower-body orientation and color contrast for the legged-animal classes. Lower the overall logit scale to moderate confidence.",
+      "prediction": "The ship readout combines horizontal scene structure and cool ground color with its evidence from the first branch. Scaling this readout down should reduce the mean ship logit among true ships.",
+      "probe": {
+        "parameter": "head.weight",
+        "index": [
+          8
+        ],
+        "factor": 0.5,
+        "true_class": 8,
+        "logit_class": 8,
+        "direction": "decrease"
+      },
+      "sha256": "dbe47a0078f485bb26bc77d404c806f1bcc1f1eba33e1908a1d7e25d402800a0",
+      "builder_sha256": "f7729ffd52f4e8c04f3d58f6b77c4ad323106efcaed734e6d76dd06d5e804f1b",
+      "checkpoint_sha256": "83296ee14ad7b9659e6967392411d2d8e18e57dcf1c448eedcf5eca809ff9344",
+      "empty_data_replay": true,
+      "feedback": {
+        "samples": 320,
+        "correct": 104,
+        "top1": 0.325,
+        "mean_cross_entropy": 1.952074853915256,
+        "confusion_matrix": [
+          [
+            15,
+            2,
+            3,
+            1,
+            1,
+            0,
+            0,
+            1,
+            8,
+            1
+          ],
+          [
+            3,
+            10,
+            3,
+            1,
+            0,
+            2,
+            0,
+            0,
+            8,
+            5
+          ],
+          [
+            4,
+            2,
+            5,
+            4,
+            2,
+            2,
+            7,
+            4,
+            0,
+            2
+          ],
+          [
+            3,
+            0,
+            1,
+            5,
+            2,
+            4,
+            3,
+            4,
+            2,
+            8
+          ],
+          [
+            5,
+            5,
+            3,
+            2,
+            5,
+            1,
+            7,
+            3,
+            1,
+            0
+          ],
+          [
+            5,
+            3,
+            3,
+            5,
+            3,
+            8,
+            0,
+            2,
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            2,
+            3,
+            6,
+            5,
+            8,
+            3,
+            1,
+            1
+          ],
+          [
+            3,
+            6,
+            0,
+            1,
+            6,
+            2,
+            1,
+            8,
+            1,
+            4
+          ],
+          [
+            0,
+            2,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            22,
+            6
+          ],
+          [
+            0,
+            6,
+            2,
+            0,
+            0,
+            0,
+            2,
+            1,
+            3,
+            18
+          ]
+        ]
+      }
+    },
+    {
+      "round": 10,
+      "reason": "Use both ends of the luminance range instead of brightness alone, and discount vivid paint-like color shared with the upper background. Strengthen the contrast between upper and lower texture in water-versus-road scenes; add conditional evidence for an isolated sky silhouette, a muted subject in woodland, and textured pet portraits.",
+      "prediction": "The automobile row reads road and lower-silhouette evidence from the two branches. Halving this row should lower the mean automobile logit among automobiles.",
+      "probe": {
+        "parameter": "head.weight",
+        "index": [
+          1
+        ],
+        "factor": 0.5,
+        "true_class": 1,
+        "logit_class": 1,
+        "direction": "decrease"
+      },
+      "sha256": "63247e75d28d0af6d40bdd12b604f386e424caba6b0b7e4e91bca6d2801e0e13",
+      "builder_sha256": "1351609a5ee2927e9525d53b0244a24c6cabbd5298b9ebe98cd5270c11f12f0e",
+      "checkpoint_sha256": "a7adde725c87dff57f2a85042fc8876f5ac27075723dd3a370f89ded1fd5278f",
+      "empty_data_replay": true,
+      "feedback": {
+        "samples": 320,
+        "correct": 110,
+        "top1": 0.34375,
+        "mean_cross_entropy": 1.9340605336718568,
+        "confusion_matrix": [
+          [
+            19,
+            2,
+            2,
+            1,
+            1,
+            0,
+            0,
+            1,
+            5,
+            1
+          ],
+          [
+            4,
+            10,
+            3,
+            2,
+            0,
+            2,
+            0,
+            0,
+            7,
+            4
+          ],
+          [
+            5,
+            1,
+            7,
+            4,
+            2,
+            1,
+            7,
+            5,
+            0,
+            0
+          ],
+          [
+            5,
+            1,
+            1,
+            6,
+            2,
+            4,
+            3,
+            3,
+            1,
+            6
+          ],
+          [
+            4,
+            5,
+            1,
+            1,
+            8,
+            2,
+            6,
+            3,
+            1,
+            1
+          ],
+          [
+            2,
+            4,
+            3,
+            5,
+            3,
+            9,
+            0,
+            2,
+            2,
+            2
+          ],
+          [
+            1,
+            2,
+            4,
+            3,
+            6,
+            5,
+            7,
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            6,
+            2,
+            1,
+            8,
+            3,
+            1,
+            6,
+            1,
+            2
+          ],
+          [
+            2,
+            2,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            21,
+            5
+          ],
+          [
+            1,
+            7,
+            2,
+            1,
+            0,
+            0,
+            2,
+            1,
+            1,
+            17
+          ]
+        ]
+      }
+    }
+  ]
+}

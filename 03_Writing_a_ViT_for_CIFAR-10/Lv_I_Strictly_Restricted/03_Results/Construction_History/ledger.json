@@ -1,0 +1,27 @@
+{
+  "protocol": "vit3-strict-blind-cifar10-v1",
+  "refit": false,
+  "sealed": true,
+  "selected_round": 1,
+  "rounds": [
+    {
+      "reason": "I programmed a multiscale contrast-and-context classifier. The patch filters measure luminance, opponent colors and spatial differences. The first attention block samples displaced neighborhoods; paired GELUs turn their signed responses into edge magnitudes, cardinal-versus-diagonal preference and contour coherence. Later heads summarize the top, base and body, compare tokens to same-height side margins, and pool upper/lower silhouette and foreground palette measurements. The readout combines hand-specified class cues and alternate scene contexts. Two opposite constant channels keep the LayerNorm scales approximately stable.",
+      "prediction": "Row 11 writes the pooled cardinal-edge preference into the final classifier. Rectangular truck bodies should, on average, give this feature a positive value; zeroing the row should reduce the mean truck logit on trucks.",
+      "probe": {
+        "parameter": "blocks.2.proj.weight",
+        "index": [
+          11
+        ],
+        "factor": 0,
+        "true_class": 9,
+        "logit_class": 9,
+        "direction": "decrease"
+      },
+      "builder_sha256": "ab59353d1234f11d284b976799024145c26c5e6918f78b03d05aa570c63e8ae7",
+      "checkpoint_sha256": "7c4f6e1fe5234b05ed662b10a67619d49c98a1b4a88ff364958f85b0a8d6dff4",
+      "round": 1,
+      "sha256": "c4e774e91f5802db4b5d87717eea691b63e7fb2758fd199ef5ec5036100789c3",
+      "empty_data_replay": true
+    }
+  ]
+}

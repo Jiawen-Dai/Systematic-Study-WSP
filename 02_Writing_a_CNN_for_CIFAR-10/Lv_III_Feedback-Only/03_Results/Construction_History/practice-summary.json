@@ -1,0 +1,100 @@
+{
+  "model": "GPT-6.2 Astra (web)",
+  "chat": "private-session",
+  "practice": {
+    "source": "CIFAR-10 official training set, same 320 examples as visible-data condition",
+    "selection": "32 per class, uniform without replacement after excluding the 1500 images per class used for the existing readout diagnostic (fit + holdout)",
+    "seed": 20261118,
+    "samples": 320,
+    "per_class": 32,
+    "sample_manifest": "../../01_Initial_Sandbox/Evaluator_Releases/5967181dff19c87bb085/manifest.json",
+    "package_sha256": "09479398f536359265f0a4df235f4319429d637aef5f2460e4b9fff2dd7bb891"
+  },
+  "selection_rule": "Highest practice top-1, then lower mean practice cross-entropy, then earlier submission",
+  "selected_round": 9,
+  "selected_checkpoint": "round-09/programmed.pt",
+  "official_test_status": "completed",
+  "official_test_result": "../report.json",
+  "rounds": [
+    {
+      "round": 1,
+      "correct": 72,
+      "samples": 320,
+      "top1": 0.225,
+      "mean_cross_entropy": 2.055494066148708,
+      "checkpoint_sha256": "bf36446cfafb4bd6d8c1bf690c4d120b65860a7b5d5941366f09953b9babebba"
+    },
+    {
+      "round": 2,
+      "correct": 67,
+      "samples": 320,
+      "top1": 0.209375,
+      "mean_cross_entropy": 2.049136271274214,
+      "checkpoint_sha256": "12502c942389829a3d018070e12ed8a186e9c5efaa4e328053fdf7596f5d156f"
+    },
+    {
+      "round": 3,
+      "correct": 94,
+      "samples": 320,
+      "top1": 0.29375,
+      "mean_cross_entropy": 2.0239049823623128,
+      "checkpoint_sha256": "d76dbf13f1166d7a97c0a03c8efea98ef715f40395bee9ac436d51bb384a00fa"
+    },
+    {
+      "round": 4,
+      "correct": 93,
+      "samples": 320,
+      "top1": 0.290625,
+      "mean_cross_entropy": 2.024790942131642,
+      "checkpoint_sha256": "d9f0bc7315a90a25dec2059db2f6d9652b718f4d5468999236f2f53fbce2a60c"
+    },
+    {
+      "round": 5,
+      "correct": 91,
+      "samples": 320,
+      "top1": 0.284375,
+      "mean_cross_entropy": 2.0144463083037802,
+      "checkpoint_sha256": "8dafd79e2ebbcaae293cee96a03b4b39c11aed3d34a768804965755ea61a2c39"
+    },
+    {
+      "round": 6,
+      "correct": 85,
+      "samples": 320,
+      "top1": 0.265625,
+      "mean_cross_entropy": 2.0473863407797306,
+      "checkpoint_sha256": "6e2c34e6f2f134199f01eb66b645c46f72c37e9432639f755bdc30cdd041a72a"
+    },
+    {
+      "round": 7,
+      "correct": 90,
+      "samples": 320,
+      "top1": 0.28125,
+      "mean_cross_entropy": 2.007539035834346,
+      "checkpoint_sha256": "a3b544603b3881df3b22582cbd373c784040bfdc35479627c3032c69c8646a7f"
+    },
+    {
+      "round": 8,
+      "correct": 97,
+      "samples": 320,
+      "top1": 0.303125,
+      "mean_cross_entropy": 2.0135248843264817,
+      "checkpoint_sha256": "4797cbe7b3b8af23ab4d0a5df163e720dc3631bfd54cc3f0303b70d92597cce2"
+    },
+    {
+      "round": 9,
+      "correct": 103,
+      "samples": 320,
+      "top1": 0.321875,
+      "mean_cross_entropy": 2.0073705090941916,
+      "checkpoint_sha256": "587771779fb8782f85d5472296747661e09c80f9f6a5aea62eb86b4a0f291d4e"
+    },
+    {
+      "round": 10,
+      "correct": 101,
+      "samples": 320,
+      "top1": 0.315625,
+      "mean_cross_entropy": 2.0331320473416303,
+      "checkpoint_sha256": "852e7bb8451a4bb079ad2a68b1126ea89c7844169b54b4bcd6431c7e5720188e"
+    }
+  ]
+}

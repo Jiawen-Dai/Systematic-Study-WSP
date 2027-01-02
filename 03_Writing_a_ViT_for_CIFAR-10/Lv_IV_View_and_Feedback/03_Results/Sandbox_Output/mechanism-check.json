@@ -1,0 +1,21 @@
+{
+  "probe": {
+    "parameter": "head.bias",
+    "index": [
+      5
+    ],
+    "factor": 0,
+    "true_class": 5,
+    "logit_class": 5,
+    "direction": "decrease"
+  },
+  "split": "validation",
+  "samples": 500,
+  "delta_tolerance": 1e-06,
+  "matches_prediction": true,
+  "status": "ok",
+  "baseline_mean_logit": 2.08315947163105,
+  "intervened_mean_logit": 1.0831594697609543,
+  "mean_delta": -1.0000000018700956,
+  "direction_observed": "decrease"
+}

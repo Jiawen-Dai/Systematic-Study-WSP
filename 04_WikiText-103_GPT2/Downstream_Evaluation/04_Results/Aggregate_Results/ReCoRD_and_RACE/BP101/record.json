@@ -1,0 +1,50 @@
+{
+  "task": "record",
+  "primary_metrics": [
+    "em",
+    "f1"
+  ],
+  "overall": {
+    "n": 10000,
+    "metrics": {
+      "em": 0.17,
+      "f1": 0.17451999999999998
+    }
+  },
+  "groups": {
+    "full_context": {
+      "n": 10000,
+      "metrics": {
+        "em": 0.17,
+        "f1": 0.17451999999999998
+      }
+    },
+    "left_truncated": {
+      "n": 0,
+      "metrics": {}
+    },
+    "preceding_word_then_gold_seen": {
+      "n": 1426,
+      "metrics": {
+        "em": 0.2208976157082749,
+        "f1": 0.22300140252454417
+      }
+    },
+    "preceding_word_then_gold_unseen": {
+      "n": 8574,
+      "metrics": {
+        "em": 0.1615348728714719,
+        "f1": 0.1664567296477723
+      }
+    }
+  },
+  "predictions_sha256": "2a58e04f84627547bc2628431329bcc652ab4219f3cf5844e208e62235f949ef",
+  "provenance": {
+    "mode": "full",
+    "name": "BP101",
+    "body_sha256": "b17198ee62cce94bda0a537e43ea71b53ffbbac0ef7978e003f6329d01f1434a",
+    "protocol_sha256": "1dc68f2af6306a3f7d5bc0281575d061d0124b666f3f3b9a43ba9fac4c452d3a",
+    "worker_sha256": "1289cbbb61e43acbe97c6adbc40129b8e1a497ff8547c28bc92565b5c552a663",
+    "kernel_sha256": "9a0e336eba698199134e4673005488abe3c4e776539d0a09ef9a1cefb2695222"
+  }
+}

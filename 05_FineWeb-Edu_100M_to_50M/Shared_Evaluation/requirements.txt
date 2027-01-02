@@ -1,0 +1,4 @@
+# Python 3.10+. Replay of recorded scores only needs NumPy.
+numpy==2.2.6
+# Install the CUDA build of PyTorch for full validation.
+torch>=2.1

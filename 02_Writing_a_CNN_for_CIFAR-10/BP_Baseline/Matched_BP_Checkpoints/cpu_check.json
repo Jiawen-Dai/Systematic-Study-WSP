@@ -1,0 +1,38 @@
+{
+  "device": "cpu",
+  "torch_version": "2.5.1",
+  "epochs": [
+    {
+      "epoch": 1,
+      "checkpoint": "epoch_001.pt",
+      "test": {
+        "samples": 10000,
+        "correct": 3226,
+        "top1": 0.3226,
+        "mean_cross_entropy": 1.867389850342215
+      },
+      "train": {
+        "samples": 50000,
+        "correct": 15589,
+        "top1": 0.31178,
+        "mean_cross_entropy": 1.8804173296411257
+      }
+    },
+    {
+      "epoch": 2,
+      "checkpoint": "epoch_002.pt",
+      "test": {
+        "samples": 10000,
+        "correct": 3716,
+        "top1": 0.3716,
+        "mean_cross_entropy": 1.7617354262923026
+      },
+      "train": {
+        "samples": 50000,
+        "correct": 18159,
+        "top1": 0.36318,
+        "mean_cross_entropy": 1.7733883427598918
+      }
+    }
+  ]
+}

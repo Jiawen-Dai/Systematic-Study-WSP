@@ -1,0 +1,205 @@
+{
+  "condition": "labeled images, visual inspection only, no forward during construction (reported); post-submission evaluation",
+  "class_order": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "checkpoint_sha256": "b25efb8f68883de0f7d3d0c364e175049726721b1d772eae1dc15f16920a4c2a",
+  "build_script_sha256": "501ff4990bb9cbec3fbcbd3133a5354ebab9c49cab26c51fc2c41bab75450174",
+  "inference_sha256": "3ceb663230447be9a54354a35919c209d1ac393c80d6c4afc0248806fa1e3595",
+  "test_batch_md5": "40351d587109b95175f43aff81a1287e",
+  "torch_version": "2.5.1",
+  "reproduction": {
+    "local_build_sha256": [
+      "b25efb8f68883de0f7d3d0c364e175049726721b1d772eae1dc15f16920a4c2a",
+      "b25efb8f68883de0f7d3d0c364e175049726721b1d772eae1dc15f16920a4c2a"
+    ],
+    "both_byte_identical_to_submission": true,
+    "tensors_identical": true
+  },
+  "samples": 10000,
+  "correct": 2312,
+  "top1_accuracy_percent": 23.12,
+  "top1_ties": 0,
+  "per_class_correct": [
+    301,
+    351,
+    12,
+    85,
+    121,
+    7,
+    765,
+    26,
+    593,
+    51
+  ],
+  "predicted_class_counts": [
+    1089,
+    1379,
+    77,
+    507,
+    348,
+    16,
+    4151,
+    60,
+    2034,
+    339
+  ],
+  "confusion_rows_true_columns_predicted": [
+    [
+      301,
+      84,
+      3,
+      18,
+      4,
+      0,
+      79,
+      7,
+      490,
+      14
+    ],
+    [
+      19,
+      351,
+      0,
+      4,
+      0,
+      0,
+      338,
+      4,
+      275,
+      9
+    ],
+    [
+      173,
+      94,
+      12,
+      66,
+      79,
+      1,
+      430,
+      3,
+      109,
+      33
+    ],
+    [
+      84,
+      146,
+      11,
+      85,
+      11,
+      1,
+      519,
+      2,
+      83,
+      58
+    ],
+    [
+      100,
+      74,
+      7,
+      63,
+      121,
+      2,
+      568,
+      4,
+      49,
+      12
+    ],
+    [
+      86,
+      108,
+      18,
+      115,
+      49,
+      7,
+      457,
+      6,
+      65,
+      89
+    ],
+    [
+      30,
+      47,
+      6,
+      83,
+      24,
+      2,
+      765,
+      2,
+      39,
+      2
+    ],
+    [
+      60,
+      67,
+      16,
+      47,
+      56,
+      1,
+      598,
+      26,
+      68,
+      61
+    ],
+    [
+      179,
+      115,
+      3,
+      12,
+      3,
+      2,
+      82,
+      1,
+      593,
+      10
+    ],
+    [
+      57,
+      293,
+      1,
+      14,
+      1,
+      0,
+      315,
+      5,
+      263,
+      51
+    ]
+  ],
+  "per_class_softmax_ovr_auc": [
+    0.7832617777777777,
+    0.7734466666666667,
+    0.6630908888888889,
+    0.6599806666666667,
+    0.7410804444444444,
+    0.7319837777777778,
+    0.7882313333333334,
+    0.6929547777777778,
+    0.8327294444444444,
+    0.7595088888888889
+  ],
+  "macro_softmax_ovr_auc": 0.7426268666666667,
+  "comparison_blind_checkpoint_sha256": "f5d13358afc04eb17852be0a45b98cbf370495120cad47e8e5e042613b72281b",
+  "paired_comparison": {
+    "both_correct": 1051,
+    "blind_only": 1072,
+    "view_only": 1261,
+    "both_wrong": 6616
+  },
+  "displayed_training_subset": {
+    "samples": 320,
+    "correct": {
+      "blind": 70,
+      "view_only": 66
+    }
+  }
+}

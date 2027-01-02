@@ -1,0 +1,21 @@
+# Dense fitting targets from a multiscale convolutional patch dictionary.
+def kernel_targets(raw):
+ rng=torch.Generator(device=dev).manual_seed(83619)
+ def whitp(t,k,reg):
+  t=t.reshape(-1,t.shape[-1]).double();mu=t.mean(0);e,v=torch.linalg.eigh(cov(t-mu));return mu.float(),(v[:,-k:]*(e[-k:]+e.mean()*reg).rsqrt()).float()
+ def rgbp(t):
+  t=t.float()/127.5-1;t=F.pad(t,(2,2,2,2),mode='reflect');return F.unfold(t,6,stride=2).transpose(1,2)
+ t=rgbp(raw[:450]);mu,W=whitp(t,70,.035);u=(t-mu)@W;u=F.normalize(u.reshape(-1,70),dim=1);K=u[torch.randperm(len(u),generator=rng,device=dev)[:960]].T.contiguous();r,c=torch.meshgrid(torch.arange(8,device=dev),torch.arange(8,device=dev),indexing='ij');ms=torch.stack([torch.ones_like(r),r<3,r>=5,((r-3.5)**2+(c-3.5)**2)<9,(c<2)|(c>=6)]).float().reshape(-1,64);ms=ms/ms.sum(1,keepdim=True)
+ def fe0(t):
+  v=(rgbp(t)-mu)@W;dots=(v/(v.square().sum(2,keepdim=True)+9).sqrt())@K;f=(dots-.16).clamp_min(0);return F.avg_pool2d(f.transpose(1,2).reshape(-1,K.shape[1],16,16),2).flatten(2).transpose(1,2)
+ f0=batches(lambda t:fe0(t).half(),raw,96);mu2,W2=whitp(f0[:800].float(),72,.2); base=batches(lambda f:(f.float()-mu2)@W2,f0)
+ def wp(t):return F.unfold(F.pad(t.transpose(1,2).reshape(-1,72,8,8),(1,1,1,1),mode='replicate'),3).transpose(1,2)
+ t=wp(base[:800]);mu3,W3=whitp(t,136,.65);vv=F.normalize(((t-mu3)@W3).reshape(-1,136),dim=1);K2=vv[torch.randperm(len(vv),device=dev,generator=rng)[:1920]].T.contiguous();
+ def fe1(t):
+  v=(wp(t)-mu3)@W3;dots=v/(v.square().sum(2,keepdim=True)+25).sqrt()@K2;return (dots-.095).clamp_min(0)
+ f1=batches(lambda t:fe1(t).half(),base,128);del base
+ ts=[];yp=[]
+ for f in [f0,f1]:
+  rf=batches(lambda t:(ms@t.float()).flatten(1),f,192); sd=rf.std(0).clamp_min(.003);co,bi=ridge(rf/sd,Y,.55);co/=sd[:,None];yp.append(rf@co+bi);co=co.reshape(len(ms),f.shape[-1],10).transpose(0,1).reshape(f.shape[-1],-1);mu4=f[:1000].float().mean((0,1));td=batches(lambda t:(t.float()-mu4)@co,f,256); tm,tw=whiten(td,.075);ts.append((td-tm)@tw)
+ return ts, .25*yp[0]+.75*yp[1]
+ts,soft=kernel_targets(raw)

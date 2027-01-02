@@ -1,0 +1,88 @@
+{
+  "dataset": "CIFAR-10 official training set",
+  "data_batch_md5": [
+    "c99cafc152244af753f735de768cd75f",
+    "d4bba439e000b95fd0a9bffe97cbabec",
+    "54ebc095f3ab1f0389bbae665268c751",
+    "634d18415352ddfa80567beed471001a",
+    "482c414d41f54cd18b22e5b47cb7c3cb"
+  ],
+  "samples": 50000,
+  "inference_sha256": "3ceb663230447be9a54354a35919c209d1ac393c80d6c4afc0248806fa1e3595",
+  "metric": "Unweighted mean hard-label cross-entropy in nats per image. Eval mode, native images, standard input normalization, no augmentation, label smoothing or regularization. Float32 logits, float64 loss.",
+  "models": {
+    "strict_blind": {
+      "checkpoint": "../Lv_I_Strictly_Restricted/03_Results/Final_Weights/programmed.pt",
+      "checkpoint_sha256": "f5d13358afc04eb17852be0a45b98cbf370495120cad47e8e5e042613b72281b",
+      "tensor_sha256": "5d68668c6204a24e451a5b10df5ad61f4b1f3481ecf04b0f6a6e0a5432e91e3d",
+      "samples": 50000,
+      "mean_cross_entropy": 2.1816844597920726,
+      "correct": 10919,
+      "top1": 0.21838,
+      "device": "cpu",
+      "torch_version": "2.5.1"
+    },
+    "data_only": {
+      "checkpoint": "../Lv_II_View-Only/03_Results/Final_Weights/programmed.pt",
+      "checkpoint_sha256": "b25efb8f68883de0f7d3d0c364e175049726721b1d772eae1dc15f16920a4c2a",
+      "tensor_sha256": "da7269abaee9e4fa0654a6e4a0033e1628765a8913e2e323390258ff8594f3e9",
+      "samples": 50000,
+      "mean_cross_entropy": 2.056686443409361,
+      "correct": 11549,
+      "top1": 0.23098,
+      "device": "cpu",
+      "torch_version": "2.5.1"
+    },
+    "forward_only_round09": {
+      "checkpoint": "../Lv_III_Feedback-Only/03_Results/Final_Weights/programmed.pt",
+      "checkpoint_sha256": "587771779fb8782f85d5472296747661e09c80f9f6a5aea62eb86b4a0f291d4e",
+      "tensor_sha256": "2f9dd954088a55848e9b3cfb375423a56d5cbf152bf070e1cdf2cbe755330b1f",
+      "samples": 50000,
+      "mean_cross_entropy": 1.98696879615453,
+      "correct": 14355,
+      "top1": 0.2871,
+      "device": "cpu",
+      "torch_version": "2.5.1"
+    },
+    "OPEN01_round06_fit45k": {
+      "fit_samples": 45000,
+      "archived_checkpoint": "../Lv_V_Open_Computation/03_Results/Final_Weights/programmed.pt",
+      "tensor_sha256": "bacdf7fc9d7c2ffc68b52e419c41485a2821ace901517c0acd9e2e334209779b",
+      "checkpoint": "../Lv_V_Open_Computation/03_Results/Final_Weights/programmed.pt",
+      "checkpoint_sha256": "00261fb7cd64d1f11db39e2d6af13bf8dffcfc081b8321ef2dc5d860080c9e58",
+      "device": "NVIDIA H100 80GB HBM3",
+      "torch_version": "2.9.1+cu128",
+      "samples": 50000,
+      "mean_cross_entropy": 1.750138888931175,
+      "correct": 33762,
+      "top1": 0.67524,
+      "by_split": {
+        "fit": {
+          "samples": 45000,
+          "loss_sum": 78695.01439244674,
+          "correct": 30477,
+          "mean_cross_entropy": 1.7487780976099276,
+          "top1": 0.6772666666666667
+        },
+        "validation": {
+          "samples": 5000,
+          "loss_sum": 8811.930054112016,
+          "correct": 3285,
+          "mean_cross_entropy": 1.7623860108224032,
+          "top1": 0.657
+        }
+      }
+    },
+    "DIRECT01_round10": {
+      "checkpoint": "../Lv_IV_View_and_Feedback/03_Results/Final_Weights/programmed.pt",
+      "checkpoint_sha256": "30c34290b454a6070b4f1573ea6501d11efc2c45192555ded61a7127c9011a06",
+      "tensor_sha256": "f86ee46752068df60a9b37caf6bc8e030050d67078b918bdcb165d4916ea6e63",
+      "samples": 50000,
+      "mean_cross_entropy": 1.9669144706489838,
+      "correct": 15324,
+      "top1": 0.30648,
+      "device": "cpu",
+      "torch_version": "2.5.1"
+    }
+  }
+}

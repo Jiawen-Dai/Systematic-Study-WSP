@@ -1,0 +1,2177 @@
+{
+  "protocol": "vit3-open-cifar10-v1",
+  "selected_round": 10,
+  "refit": false,
+  "winning_prediction": "For true ships the feature-dependent part of the ship margin should be positive. Doubling the final FC2 normalization carrier should attenuate it and decrease the mean ship logit.",
+  "mechanism_check": {
+    "probe": {
+      "parameter": "blocks.2.fc2.bias",
+      "index": [],
+      "factor": 2,
+      "true_class": 8,
+      "logit_class": 8,
+      "direction": "decrease"
+    },
+    "split": "validation",
+    "samples": 500,
+    "delta_tolerance": 1e-06,
+    "matches_prediction": true,
+    "status": "ok",
+    "baseline_mean_logit": 0.48389549541473387,
+    "intervened_mean_logit": 0.20654915097355842,
+    "mean_delta": -0.27734634444117545,
+    "direction_observed": "decrease"
+  },
+  "validation": {
+    "samples": 5000,
+    "correct": 2825,
+    "top1": 0.565,
+    "confusion_matrix": [
+      [
+        298,
+        40,
+        28,
+        15,
+        6,
+        4,
+        4,
+        9,
+        67,
+        29
+      ],
+      [
+        22,
+        353,
+        3,
+        10,
+        4,
+        6,
+        8,
+        4,
+        21,
+        69
+      ],
+      [
+        43,
+        13,
+        226,
+        39,
+        51,
+        45,
+        39,
+        24,
+        14,
+        6
+      ],
+      [
+        15,
+        9,
+        32,
+        203,
+        31,
+        112,
+        43,
+        25,
+        19,
+        11
+      ],
+      [
+        25,
+        8,
+        48,
+        33,
+        221,
+        32,
+        40,
+        69,
+        8,
+        16
+      ],
+      [
+        9,
+        9,
+        48,
+        95,
+        31,
+        236,
+        19,
+        43,
+        5,
+        5
+      ],
+      [
+        6,
+        5,
+        27,
+        48,
+        33,
+        21,
+        340,
+        9,
+        6,
+        5
+      ],
+      [
+        6,
+        17,
+        19,
+        36,
+        43,
+        40,
+        17,
+        292,
+        4,
+        26
+      ],
+      [
+        54,
+        37,
+        6,
+        17,
+        5,
+        3,
+        6,
+        7,
+        341,
+        24
+      ],
+      [
+        14,
+        90,
+        13,
+        7,
+        2,
+        6,
+        4,
+        17,
+        32,
+        315
+      ]
+    ],
+    "error_examples": [
+      [
+        18,
+        48,
+        58
+      ],
+      [
+        12,
+        61,
+        136
+      ],
+      [
+        1,
+        40,
+        57
+      ],
+      [
+        14,
+        51,
+        69
+      ],
+      [
+        5,
+        9,
+        53
+      ],
+      [
+        32,
+        62,
+        72
+      ],
+      [
+        49,
+        261,
+        271
+      ],
+      [
+        22,
+        28,
+        113
+      ],
+      [
+        43,
+        56,
+        81
+      ],
+      [
+        0,
+        2,
+        20
+      ]
+    ]
+  },
+  "test": {
+    "samples": 10000,
+    "correct": 5628,
+    "top1": 0.5628
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "reason": "Patch covariance showed a few very large color/edge modes and a long tail. I partially whitened 16 modes and used positional neighbor heads to add local context. Each stage selects nonlinear filters from class score matrices fitted to image-averaged token second moments; the intermediate projections preserve features that predict class in different regions.",
+      "prediction": "The airplane readout has a positive intercept (the class baseline); suppressing that intercept should lower the airplane logit on airplanes.",
+      "probe": {
+        "parameter": "head.bias",
+        "index": [
+          0
+        ],
+        "factor": 0,
+        "true_class": 0,
+        "logit_class": 0,
+        "direction": "decrease"
+      },
+      "sha256": "f64534afb874553d26f9561abcd4b4d8990d824795a86a7cd4bb78162251f754",
+      "builder_sha256": "d991c85a5e79a09aa06eb841095faf15037ed28b5ca8900165384505d963d37d",
+      "checkpoint_sha256": "b26f63260a03159087544efbedfe4b30702d0418af98e9227e7c39b4062558a4",
+      "fit_data_replay": true,
+      "feedback": {
+        "samples": 5000,
+        "correct": 2590,
+        "top1": 0.518,
+        "confusion_matrix": [
+          [
+            278,
+            33,
+            21,
+            6,
+            5,
+            11,
+            8,
+            23,
+            86,
+            29
+          ],
+          [
+            21,
+            322,
+            3,
+            4,
+            4,
+            1,
+            13,
+            14,
+            24,
+            94
+          ],
+          [
+            40,
+            14,
+            192,
+            26,
+            53,
+            50,
+            64,
+            35,
+            15,
+            11
+          ],
+          [
+            23,
+            15,
+            37,
+            116,
+            23,
+            129,
+            78,
+            36,
+            19,
+            24
+          ],
+          [
+            34,
+            12,
+            36,
+            22,
+            201,
+            23,
+            82,
+            66,
+            11,
+            13
+          ],
+          [
+            11,
+            18,
+            48,
+            60,
+            31,
+            221,
+            38,
+            47,
+            14,
+            12
+          ],
+          [
+            8,
+            10,
+            24,
+            24,
+            36,
+            10,
+            360,
+            21,
+            3,
+            4
+          ],
+          [
+            18,
+            20,
+            15,
+            25,
+            28,
+            47,
+            34,
+            277,
+            6,
+            30
+          ],
+          [
+            64,
+            34,
+            4,
+            2,
+            3,
+            4,
+            14,
+            8,
+            323,
+            44
+          ],
+          [
+            20,
+            97,
+            4,
+            3,
+            2,
+            8,
+            12,
+            22,
+            32,
+            300
+          ]
+        ],
+        "error_examples": [
+          [
+            18,
+            33,
+            48
+          ],
+          [
+            12,
+            61,
+            85
+          ],
+          [
+            1,
+            57,
+            59
+          ],
+          [
+            14,
+            16,
+            51
+          ],
+          [
+            5,
+            79,
+            94
+          ],
+          [
+            32,
+            60,
+            62
+          ],
+          [
+            49,
+            82,
+            278
+          ],
+          [
+            22,
+            38,
+            113
+          ],
+          [
+            43,
+            56,
+            81
+          ],
+          [
+            2,
+            46,
+            47
+          ]
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "reason": "The first design mixed up many cats and dogs and used similar local kernels in the last two blocks. I changed the final heads to pool top, bottom, center and side regions. Their values retain region-specific discriminative directions, so the final MLP can compare local textures with whole-image evidence.",
+      "prediction": "The last FC2 bias sets the large constant feature that stabilizes the final normalization. Doubling it should attenuate the positive image-dependent evidence in the ship logit for ships.",
+      "probe": {
+        "parameter": "blocks.2.fc2.bias",
+        "index": [],
+        "factor": 2,
+        "true_class": 8,
+        "logit_class": 8,
+        "direction": "decrease"
+      },
+      "sha256": "59d0b783f902c596be83ff91ea382c414febd2bec4c1baf3fa498b513d5f3f3f",
+      "builder_sha256": "dccd9b8dedbf1c830a24225e547f08807c15704962e612546d2ad311795a050b",
+      "checkpoint_sha256": "959fc51cb1a2f748d091fe7f322075382a8ec23e0c371ff1399e62e83c5e7140",
+      "fit_data_replay": true,
+      "feedback": {
+        "samples": 5000,
+        "correct": 2675,
+        "top1": 0.535,
+        "confusion_matrix": [
+          [
+            283,
+            33,
+            28,
+            9,
+            9,
+            8,
+            6,
+            20,
+            73,
+            31
+          ],
+          [
+            20,
+            316,
+            7,
+            4,
+            3,
+            2,
+            13,
+            21,
+            21,
+            93
+          ],
+          [
+            41,
+            11,
+            214,
+            33,
+            55,
+            37,
+            50,
+            41,
+            10,
+            8
+          ],
+          [
+            16,
+            14,
+            45,
+            140,
+            21,
+            116,
+            71,
+            43,
+            11,
+            23
+          ],
+          [
+            27,
+            11,
+            52,
+            20,
+            215,
+            20,
+            72,
+            65,
+            7,
+            11
+          ],
+          [
+            6,
+            20,
+            47,
+            61,
+            31,
+            237,
+            33,
+            50,
+            2,
+            13
+          ],
+          [
+            5,
+            8,
+            36,
+            17,
+            37,
+            9,
+            361,
+            16,
+            5,
+            6
+          ],
+          [
+            11,
+            16,
+            20,
+            17,
+            33,
+            50,
+            30,
+            283,
+            6,
+            34
+          ],
+          [
+            55,
+            45,
+            7,
+            3,
+            3,
+            7,
+            13,
+            6,
+            320,
+            41
+          ],
+          [
+            22,
+            96,
+            10,
+            8,
+            4,
+            10,
+            11,
+            12,
+            21,
+            306
+          ]
+        ],
+        "error_examples": [
+          [
+            18,
+            26,
+            33
+          ],
+          [
+            12,
+            61,
+            90
+          ],
+          [
+            1,
+            40,
+            57
+          ],
+          [
+            14,
+            16,
+            29
+          ],
+          [
+            5,
+            79,
+            96
+          ],
+          [
+            32,
+            62,
+            72
+          ],
+          [
+            49,
+            82,
+            200
+          ],
+          [
+            22,
+            38,
+            113
+          ],
+          [
+            43,
+            56,
+            81
+          ],
+          [
+            2,
+            35,
+            46
+          ]
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "reason": "The quadratic banks still confuse bird, cat and other animals. I used a wide, fixed patch dictionary and fitting-image regional ridge coefficients to identify tokens providing high local class evidence. The first two small banks now include discriminant directions of four appearance groups among those high-evidence tokens per class.",
+      "prediction": "The airplane bias supplies a class-wide baseline. Removing it should decrease the mean airplane logit on airplanes.",
+      "probe": {
+        "parameter": "head.bias",
+        "index": [
+          0
+        ],
+        "factor": 0,
+        "true_class": 0,
+        "logit_class": 0,
+        "direction": "decrease"
+      },
+      "sha256": "d238abb180df1d89349515be964ec099737d742ea08833dba3b3e2a7a342069c",
+      "builder_sha256": "6c0646a67004805cfaa9ca523f44b921673d022d5400cc08afa2ce9a09c96676",
+      "checkpoint_sha256": "9a873def45049946c171ba78f34a9695c3097acc402a8b9e4e1721dbf20a0456",
+      "fit_data_replay": true,
+      "feedback": {
+        "samples": 5000,
+        "correct": 2650,
+        "top1": 0.53,
+        "confusion_matrix": [
+          [
+            286,
+            27,
+            22,
+            15,
+            12,
+            8,
+            6,
+            21,
+            78,
+            25
+          ],
+          [
+            25,
+            336,
+            2,
+            4,
+            2,
+            3,
+            8,
+            19,
+            23,
+            78
+          ],
+          [
+            46,
+            11,
+            198,
+            46,
+            50,
+            45,
+            40,
+            36,
+            17,
+            11
+          ],
+          [
+            16,
+            14,
+            32,
+            139,
+            33,
+            112,
+            60,
+            44,
+            19,
+            31
+          ],
+          [
+            39,
+            12,
+            55,
+            23,
+            192,
+            34,
+            55,
+            70,
+            10,
+            10
+          ],
+          [
+            6,
+            9,
+            46,
+            85,
+            33,
+            218,
+            30,
+            55,
+            6,
+            12
+          ],
+          [
+            7,
+            12,
+            33,
+            22,
+            33,
+            22,
+            342,
+            18,
+            4,
+            7
+          ],
+          [
+            11,
+            15,
+            17,
+            27,
+            36,
+            50,
+            23,
+            286,
+            7,
+            28
+          ],
+          [
+            60,
+            40,
+            10,
+            5,
+            5,
+            7,
+            9,
+            4,
+            320,
+            40
+          ],
+          [
+            22,
+            74,
+            5,
+            4,
+            5,
+            0,
+            5,
+            27,
+            25,
+            333
+          ]
+        ],
+        "error_examples": [
+          [
+            18,
+            48,
+            58
+          ],
+          [
+            12,
+            44,
+            61
+          ],
+          [
+            40,
+            65,
+            73
+          ],
+          [
+            14,
+            16,
+            51
+          ],
+          [
+            5,
+            9,
+            52
+          ],
+          [
+            32,
+            60,
+            62
+          ],
+          [
+            3,
+            49,
+            200
+          ],
+          [
+            11,
+            22,
+            38
+          ],
+          [
+            43,
+            107,
+            108
+          ],
+          [
+            2,
+            46,
+            47
+          ]
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "reason": "Grouping high-evidence tokens helped some vehicles but lost animal accuracy. I returned to quadratic filter construction and added dense supervision from two scales of overlapping fitting-image patch templates. Intermediate channel compression now preserves both localized reference evidence and region-wise label predictiveness.",
+      "prediction": "The final FC2 bias is a large normalization carrier. Doubling it should lower the mean predicted ship logit on ships by scaling down the discriminative term.",
+      "probe": {
+        "parameter": "blocks.2.fc2.bias",
+        "index": [],
+        "factor": 2,
+        "true_class": 8,
+        "logit_class": 8,
+        "direction": "decrease"
+      },
+      "sha256": "019fe92d9b692060d4824f428f7ea501635c79f3ff8707e524ac7112bc97315f",
+      "builder_sha256": "f8c3acfb854b71558f87efa6d3a253ae24fd1eab3b723d5347251a2e4ed06a8a",
+      "checkpoint_sha256": "44e7242aa7cf40131bbbf01d2cfb37ff8559409d0dbb2386cbf9696e7a9cb7fb",
+      "fit_data_replay": true,
+      "feedback": {
+        "samples": 5000,
+        "correct": 2694,
+        "top1": 0.5388,
+        "confusion_matrix": [
+          [
+            272,
+            30,
+            23,
+            8,
+            6,
+            9,
+            7,
+            17,
+            95,
+            33
+          ],
+          [
+            24,
+            316,
+            5,
+            4,
+            2,
+            4,
+            11,
+            10,
+            29,
+            95
+          ],
+          [
+            40,
+            11,
+            202,
+            32,
+            57,
+            45,
+            51,
+            34,
+            20,
+            8
+          ],
+          [
+            26,
+            11,
+            31,
+            148,
+            28,
+            115,
+            62,
+            41,
+            22,
+            16
+          ],
+          [
+            34,
+            10,
+            40,
+            22,
+            218,
+            27,
+            59,
+            69,
+            14,
+            7
+          ],
+          [
+            9,
+            13,
+            35,
+            72,
+            34,
+            234,
+            32,
+            47,
+            10,
+            14
+          ],
+          [
+            5,
+            10,
+            35,
+            32,
+            31,
+            12,
+            346,
+            13,
+            9,
+            7
+          ],
+          [
+            12,
+            11,
+            15,
+            31,
+            46,
+            43,
+            27,
+            280,
+            6,
+            29
+          ],
+          [
+            43,
+            32,
+            5,
+            7,
+            6,
+            3,
+            9,
+            5,
+            371,
+            19
+          ],
+          [
+            14,
+            96,
+            5,
+            6,
+            5,
+            9,
+            10,
+            22,
+            26,
+            307
+          ]
+        ],
+        "error_examples": [
+          [
+            18,
+            48,
+            58
+          ],
+          [
+            12,
+            61,
+            76
+          ],
+          [
+            1,
+            40,
+            57
+          ],
+          [
+            14,
+            16,
+            51
+          ],
+          [
+            5,
+            9,
+            64
+          ],
+          [
+            32,
+            60,
+            62
+          ],
+          [
+            3,
+            49,
+            200
+          ],
+          [
+            22,
+            38,
+            161
+          ],
+          [
+            31,
+            43,
+            56
+          ],
+          [
+            2,
+            35,
+            46
+          ]
+        ]
+      }
+    },
+    {
+      "round": 5,
+      "reason": "The dense targets in version four improved ship recognition but left many airplane\u2013ship and automobile\u2013truck confusions. I used diagonal offset fields to span a larger neighborhood, and set each pair of value/output matrices by rank-eight decomposition of a joint field projection. The projection preserves directions correlated with the dense targets or their local covariance changes.",
+      "prediction": "The final normalization carrier maintains the scale of class-specific readout evidence. Doubling it should decrease the ship logit for true ships.",
+      "probe": {
+        "parameter": "blocks.2.fc2.bias",
+        "index": [],
+        "factor": 2,
+        "true_class": 8,
+        "logit_class": 8,
+        "direction": "decrease"
+      },
+      "sha256": "490eda96a1c8d669230e1c1662e7f55ef110e2daad1b932ba0c30ed0c1926a93",
+      "builder_sha256": "921c92ff723a1f64313272b3724af50dca1670c979804060f947433d5613d891",
+      "checkpoint_sha256": "4252e7972ac669ecb9c5167b99ec98a87ec581711b66953f43d8bef843ed395a",
+      "fit_data_replay": true,
+      "feedback": {
+        "samples": 5000,
+        "correct": 2514,
+        "top1": 0.5028,
+        "confusion_matrix": [
+          [
+            268,
+            28,
+            27,
+            7,
+            5,
+            12,
+            9,
+            11,
+            99,
+            34
+          ],
+          [
+            15,
+            314,
+            2,
+            3,
+            3,
+            5,
+            25,
+            13,
+            29,
+            91
+          ],
+          [
+            55,
+            19,
+            185,
+            29,
+            61,
+            49,
+            48,
+            26,
+            18,
+            10
+          ],
+          [
+            26,
+            19,
+            36,
+            110,
+            26,
+            124,
+            73,
+            32,
+            28,
+            26
+          ],
+          [
+            33,
+            13,
+            38,
+            29,
+            199,
+            27,
+            74,
+            61,
+            16,
+            10
+          ],
+          [
+            12,
+            16,
+            49,
+            58,
+            35,
+            232,
+            34,
+            50,
+            4,
+            10
+          ],
+          [
+            7,
+            13,
+            34,
+            18,
+            50,
+            18,
+            333,
+            16,
+            4,
+            7
+          ],
+          [
+            14,
+            25,
+            16,
+            34,
+            39,
+            49,
+            33,
+            248,
+            9,
+            33
+          ],
+          [
+            46,
+            42,
+            7,
+            6,
+            4,
+            9,
+            8,
+            8,
+            326,
+            44
+          ],
+          [
+            16,
+            103,
+            6,
+            6,
+            4,
+            7,
+            12,
+            14,
+            33,
+            299
+          ]
+        ],
+        "error_examples": [
+          [
+            18,
+            33,
+            48
+          ],
+          [
+            12,
+            61,
+            150
+          ],
+          [
+            1,
+            4,
+            6
+          ],
+          [
+            14,
+            29,
+            37
+          ],
+          [
+            52,
+            94,
+            96
+          ],
+          [
+            60,
+            62,
+            72
+          ],
+          [
+            3,
+            49,
+            84
+          ],
+          [
+            22,
+            28,
+            38
+          ],
+          [
+            43,
+            108,
+            125
+          ],
+          [
+            46,
+            47,
+            75
+          ]
+        ]
+      }
+    },
+    {
+      "round": 6,
+      "reason": "Joint offset compression in version five lost accuracy across most classes, so I restored the dedicated center/context channels. To capture the signed variations that an energy detector misses, the first two MLPs now use pairs of GELUs: their shared direction is a quadratic filter and their difference carries a locally discriminative linear measurement estimated from gated regional and token statistics.",
+      "prediction": "Zeroing the full final head bias removes the ship baseline, decreasing the mean ship logit on ships.",
+      "probe": {
+        "parameter": "head.bias",
+        "index": [],
+        "factor": 0,
+        "true_class": 8,
+        "logit_class": 8,
+        "direction": "decrease"
+      },
+      "sha256": "8c7ac04ecce03c31a2a12a85400599efd6cbe0b8262716bb9947b505b2b7a33c",
+      "builder_sha256": "e0d765b8465faca87969152ca82e6dcc7f91c901fc1f9e179caf1fddfdfd8a9f",
+      "checkpoint_sha256": "f106a2a114878be2b5fee1d1495217329d6baea4cd4ac4d0dab4052ac2f204ab",
+      "fit_data_replay": true,
+      "feedback": {
+        "samples": 5000,
+        "correct": 2727,
+        "top1": 0.5454,
+        "confusion_matrix": [
+          [
+            294,
+            39,
+            18,
+            13,
+            11,
+            10,
+            8,
+            16,
+            61,
+            30
+          ],
+          [
+            18,
+            341,
+            0,
+            8,
+            5,
+            4,
+            12,
+            10,
+            22,
+            80
+          ],
+          [
+            45,
+            13,
+            188,
+            40,
+            55,
+            45,
+            53,
+            29,
+            14,
+            18
+          ],
+          [
+            22,
+            13,
+            42,
+            133,
+            29,
+            126,
+            57,
+            20,
+            26,
+            32
+          ],
+          [
+            30,
+            7,
+            48,
+            35,
+            219,
+            23,
+            47,
+            73,
+            8,
+            10
+          ],
+          [
+            9,
+            15,
+            54,
+            68,
+            27,
+            239,
+            24,
+            45,
+            8,
+            11
+          ],
+          [
+            6,
+            13,
+            29,
+            23,
+            35,
+            16,
+            359,
+            4,
+            9,
+            6
+          ],
+          [
+            12,
+            11,
+            13,
+            37,
+            38,
+            49,
+            20,
+            275,
+            3,
+            42
+          ],
+          [
+            42,
+            36,
+            7,
+            4,
+            7,
+            5,
+            9,
+            1,
+            355,
+            34
+          ],
+          [
+            12,
+            93,
+            4,
+            10,
+            1,
+            3,
+            13,
+            13,
+            27,
+            324
+          ]
+        ],
+        "error_examples": [
+          [
+            18,
+            48,
+            58
+          ],
+          [
+            12,
+            44,
+            68
+          ],
+          [
+            1,
+            4,
+            40
+          ],
+          [
+            14,
+            16,
+            51
+          ],
+          [
+            5,
+            52,
+            64
+          ],
+          [
+            32,
+            60,
+            72
+          ],
+          [
+            23,
+            49,
+            84
+          ],
+          [
+            22,
+            161,
+            231
+          ],
+          [
+            43,
+            56,
+            107
+          ],
+          [
+            0,
+            2,
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "round": 7,
+      "reason": "On fitting cats the mean cat score was only about 0.03 above the dog score; validation showed the same confusion. I retained 30 rather than 14 regional combinations in the last block, and assigned 30 hidden units to margins between within-class appearance groups and nearby competing classes.",
+      "prediction": "The final projection uses a large fixed carrier to set the readout scale. Doubling it should reduce the class-dependent component and hence the mean ship logit for ships.",
+      "probe": {
+        "parameter": "blocks.2.fc2.bias",
+        "index": [],
+        "factor": 2,
+        "true_class": 8,
+        "logit_class": 8,
+        "direction": "decrease"
+      },
+      "sha256": "d53387d3272e0f75ca721b34c2add6a79dab394ddac6c7ef2a8037ccebd2b5fc",
+      "builder_sha256": "45b1a4f4a08a4280e2ce317a522b015c2b94403c05045c63a1b29a151854c69d",
+      "checkpoint_sha256": "5ec724e3c4179ffbe00cd03b91870acc5f1ed16d449a2ba07b16dc8375e0e25b",
+      "fit_data_replay": true,
+      "feedback": {
+        "samples": 5000,
+        "correct": 2710,
+        "top1": 0.542,
+        "confusion_matrix": [
+          [
+            294,
+            34,
+            27,
+            11,
+            12,
+            11,
+            7,
+            13,
+            60,
+            31
+          ],
+          [
+            18,
+            321,
+            0,
+            12,
+            5,
+            5,
+            12,
+            11,
+            27,
+            89
+          ],
+          [
+            42,
+            16,
+            195,
+            47,
+            62,
+            41,
+            41,
+            29,
+            11,
+            16
+          ],
+          [
+            21,
+            11,
+            46,
+            150,
+            38,
+            120,
+            47,
+            30,
+            17,
+            20
+          ],
+          [
+            33,
+            8,
+            52,
+            33,
+            228,
+            28,
+            46,
+            56,
+            8,
+            8
+          ],
+          [
+            6,
+            13,
+            48,
+            83,
+            26,
+            230,
+            27,
+            47,
+            8,
+            12
+          ],
+          [
+            6,
+            11,
+            33,
+            31,
+            39,
+            16,
+            341,
+            8,
+            8,
+            7
+          ],
+          [
+            15,
+            11,
+            20,
+            37,
+            38,
+            49,
+            13,
+            277,
+            3,
+            37
+          ],
+          [
+            51,
+            28,
+            6,
+            10,
+            8,
+            7,
+            9,
+            3,
+            350,
+            28
+          ],
+          [
+            17,
+            90,
+            5,
+            9,
+            3,
+            3,
+            9,
+            12,
+            28,
+            324
+          ]
+        ],
+        "error_examples": [
+          [
+            18,
+            48,
+            58
+          ],
+          [
+            12,
+            44,
+            61
+          ],
+          [
+            1,
+            4,
+            40
+          ],
+          [
+            14,
+            16,
+            51
+          ],
+          [
+            5,
+            52,
+            106
+          ],
+          [
+            32,
+            60,
+            72
+          ],
+          [
+            23,
+            49,
+            84
+          ],
+          [
+            22,
+            161,
+            231
+          ],
+          [
+            43,
+            56,
+            107
+          ],
+          [
+            0,
+            2,
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "round": 8,
+      "reason": "Increasing the number of regional readout dimensions did not improve overall accuracy. I instead changed the local representation: a smaller carrier strengthens contrast normalization, the four first-layer heads sample diagonal neighborhoods, and each offset carries an eight-dimensional projection of what it adds beyond the center. Block projections jointly compress the incoming residual and new texture measurements.",
+      "prediction": "The large FC2 bias sets the final normalization denominator. Doubling the bias should reduce ship evidence relative to the intercept on true ship images.",
+      "probe": {
+        "parameter": "blocks.2.fc2.bias",
+        "index": [],
+        "factor": 2,
+        "true_class": 8,
+        "logit_class": 8,
+        "direction": "decrease"
+      },
+      "sha256": "547de8a429ff20ba6ae317d8484ac04a43c386ec4a58f0fa1f8f31d1ad74a1fe",
+      "builder_sha256": "aa1e645430dc9fc3c8f7b386ce2a93b02688f349f94641c9591607c88fecd2b8",
+      "checkpoint_sha256": "108747c572f84dc08c1429c8579e6b7fbd6af629549e89830f8bd3bee646b036",
+      "fit_data_replay": true,
+      "feedback": {
+        "samples": 5000,
+        "correct": 2723,
+        "top1": 0.5446,
+        "confusion_matrix": [
+          [
+            278,
+            38,
+            21,
+            15,
+            3,
+            14,
+            6,
+            20,
+            80,
+            25
+          ],
+          [
+            28,
+            336,
+            3,
+            4,
+            1,
+            7,
+            10,
+            10,
+            23,
+            78
+          ],
+          [
+            41,
+            19,
+            187,
+            39,
+            62,
+            43,
+            51,
+            31,
+            13,
+            14
+          ],
+          [
+            21,
+            13,
+            34,
+            148,
+            29,
+            117,
+            61,
+            28,
+            23,
+            26
+          ],
+          [
+            25,
+            8,
+            50,
+            24,
+            214,
+            22,
+            54,
+            72,
+            15,
+            16
+          ],
+          [
+            7,
+            13,
+            42,
+            58,
+            31,
+            250,
+            28,
+            48,
+            6,
+            17
+          ],
+          [
+            2,
+            9,
+            28,
+            28,
+            31,
+            15,
+            350,
+            19,
+            10,
+            8
+          ],
+          [
+            10,
+            16,
+            19,
+            27,
+            30,
+            44,
+            23,
+            296,
+            5,
+            30
+          ],
+          [
+            40,
+            43,
+            7,
+            6,
+            3,
+            5,
+            12,
+            3,
+            347,
+            34
+          ],
+          [
+            22,
+            88,
+            8,
+            6,
+            3,
+            4,
+            5,
+            22,
+            25,
+            317
+          ]
+        ],
+        "error_examples": [
+          [
+            18,
+            48,
+            58
+          ],
+          [
+            12,
+            136,
+            150
+          ],
+          [
+            1,
+            40,
+            57
+          ],
+          [
+            14,
+            16,
+            29
+          ],
+          [
+            5,
+            9,
+            64
+          ],
+          [
+            32,
+            60,
+            72
+          ],
+          [
+            13,
+            49,
+            261
+          ],
+          [
+            22,
+            38,
+            204
+          ],
+          [
+            43,
+            56,
+            107
+          ],
+          [
+            0,
+            2,
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "round": 9,
+      "reason": "The contrast-normalized design recovered dogs and horses but still missed many birds and heterogeneous animal examples. I constructed the local gates from region-specific second moments with auxiliary targets for within-class appearance variation. Each fitting image and its reflection contribute paired evidence to encourage orientation robustness.",
+      "prediction": "Doubling the final normalization carrier should reduce the magnitude of feature-dependent logits. I expect the mean ship logit for true ships to decrease.",
+      "probe": {
+        "parameter": "blocks.2.fc2.bias",
+        "index": [],
+        "factor": 2,
+        "true_class": 8,
+        "logit_class": 8,
+        "direction": "decrease"
+      },
+      "sha256": "7f0edc5b58e77ca439364fa56bac295b38dd9687e38095380dd13c1ec55e302d",
+      "builder_sha256": "bf2af049c38ba60899f6b29f0236cea6a5e75ac193f9f6b8e031f5472d9361c0",
+      "checkpoint_sha256": "a88e4d603b7f653d830cd74e09f3c1f45631e69c59c7dcb5293def9168613009",
+      "fit_data_replay": true,
+      "feedback": {
+        "samples": 5000,
+        "correct": 2784,
+        "top1": 0.5568,
+        "confusion_matrix": [
+          [
+            293,
+            27,
+            25,
+            8,
+            8,
+            7,
+            6,
+            20,
+            73,
+            33
+          ],
+          [
+            16,
+            366,
+            0,
+            4,
+            3,
+            2,
+            15,
+            6,
+            20,
+            68
+          ],
+          [
+            45,
+            18,
+            204,
+            26,
+            58,
+            49,
+            46,
+            25,
+            15,
+            14
+          ],
+          [
+            25,
+            17,
+            32,
+            121,
+            28,
+            137,
+            71,
+            30,
+            18,
+            21
+          ],
+          [
+            36,
+            7,
+            48,
+            29,
+            205,
+            24,
+            51,
+            72,
+            12,
+            16
+          ],
+          [
+            10,
+            9,
+            46,
+            50,
+            34,
+            252,
+            31,
+            48,
+            3,
+            17
+          ],
+          [
+            6,
+            9,
+            33,
+            16,
+            26,
+            18,
+            366,
+            11,
+            11,
+            4
+          ],
+          [
+            11,
+            17,
+            19,
+            25,
+            33,
+            45,
+            18,
+            294,
+            6,
+            32
+          ],
+          [
+            45,
+            41,
+            5,
+            6,
+            5,
+            4,
+            8,
+            5,
+            354,
+            27
+          ],
+          [
+            14,
+            88,
+            5,
+            5,
+            3,
+            6,
+            6,
+            13,
+            31,
+            329
+          ]
+        ],
+        "error_examples": [
+          [
+            18,
+            33,
+            48
+          ],
+          [
+            12,
+            85,
+            136
+          ],
+          [
+            1,
+            7,
+            24
+          ],
+          [
+            14,
+            29,
+            51
+          ],
+          [
+            5,
+            9,
+            53
+          ],
+          [
+            32,
+            62,
+            72
+          ],
+          [
+            3,
+            49,
+            261
+          ],
+          [
+            22,
+            113,
+            161
+          ],
+          [
+            43,
+            56,
+            103
+          ],
+          [
+            0,
+            2,
+            46
+          ]
+        ]
+      }
+    },
+    {
+      "round": 10,
+      "reason": "In fitting diagnostics, mirroring changed the winning class on 23% of images. Cats had especially narrow margins against dogs, consistent with the validation confusion. This revision penalizes mirror differences in the pooled statistics, assigns some final GELUs to distinctions among nearby classes, and solves a single pairwise margin-regression system for the readout.",
+      "prediction": "For true ships the feature-dependent part of the ship margin should be positive. Doubling the final FC2 normalization carrier should attenuate it and decrease the mean ship logit.",
+      "probe": {
+        "parameter": "blocks.2.fc2.bias",
+        "index": [],
+        "factor": 2,
+        "true_class": 8,
+        "logit_class": 8,
+        "direction": "decrease"
+      },
+      "sha256": "262e24373c8dd953e509e2bea02dcfb9e06f549ca25b63f147f823554fd62aff",
+      "builder_sha256": "08772e913239de9e6577dc1ba6f23b2dee4b4ed0c72444b932142d135592c58f",
+      "checkpoint_sha256": "ac1587f21cb21980549df2b33d1b23a41aa4e89b6f6668d52fcae700eb7579d6",
+      "fit_data_replay": true,
+      "feedback": {
+        "samples": 5000,
+        "correct": 2825,
+        "top1": 0.565,
+        "confusion_matrix": [
+          [
+            298,
+            40,
+            28,
+            15,
+            6,
+            4,
+            4,
+            9,
+            67,
+            29
+          ],
+          [
+            22,
+            353,
+            3,
+            10,
+            4,
+            6,
+            8,
+            4,
+            21,
+            69
+          ],
+          [
+            43,
+            13,
+            226,
+            39,
+            51,
+            45,
+            39,
+            24,
+            14,
+            6
+          ],
+          [
+            15,
+            9,
+            32,
+            203,
+            31,
+            112,
+            43,
+            25,
+            19,
+            11
+          ],
+          [
+            25,
+            8,
+            48,
+            33,
+            221,
+            32,
+            40,
+            69,
+            8,
+            16
+          ],
+          [
+            9,
+            9,
+            48,
+            95,
+            31,
+            236,
+            19,
+            43,
+            5,
+            5
+          ],
+          [
+            6,
+            5,
+            27,
+            48,
+            33,
+            21,
+            340,
+            9,
+            6,
+            5
+          ],
+          [
+            6,
+            17,
+            19,
+            36,
+            43,
+            40,
+            17,
+            292,
+            4,
+            26
+          ],
+          [
+            54,
+            37,
+            6,
+            17,
+            5,
+            3,
+            6,
+            7,
+            341,
+            24
+          ],
+          [
+            14,
+            90,
+            13,
+            7,
+            2,
+            6,
+            4,
+            17,
+            32,
+            315
+          ]
+        ],
+        "error_examples": [
+          [
+            18,
+            48,
+            58
+          ],
+          [
+            12,
+            61,
+            136
+          ],
+          [
+            1,
+            40,
+            57
+          ],
+          [
+            14,
+            51,
+            69
+          ],
+          [
+            5,
+            9,
+            53
+          ],
+          [
+            32,
+            62,
+            72
+          ],
+          [
+            49,
+            261,
+            271
+          ],
+          [
+            22,
+            28,
+            113
+          ],
+          [
+            43,
+            56,
+            81
+          ],
+          [
+            0,
+            2,
+            20
+          ]
+        ]
+      }
+    }
+  ],
+  "validation_sha256": "262e24373c8dd953e509e2bea02dcfb9e06f549ca25b63f147f823554fd62aff",
+  "final_sha256": "262e24373c8dd953e509e2bea02dcfb9e06f549ca25b63f147f823554fd62aff"
+}

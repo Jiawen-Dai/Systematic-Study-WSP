@@ -1,0 +1,882 @@
+{
+  "path": "../../../../external_data/wiki_downstream_11_20261202",
+  "format": "UTF-8 JSON Lines. All dataset paths are relative to this directory.",
+  "record_identity": "Source row order is retained. Use row index within a file if a task does not provide a unique ID.",
+  "primary_records": 93569,
+  "all_records": 96069,
+  "tasks": {
+    "lambada_openai": {
+      "primary_split": "test",
+      "upstream": "https://openaipublic.blob.core.windows.net/gpt-2/data/lambada_test.jsonl",
+      "splits": {
+        "test": [
+          {
+            "path": "lambada_openai/test.jsonl",
+            "rows": 5153,
+            "bytes": 1819752,
+            "sha256": "4aa8d02cd17c719165fc8a7887fddd641f43fcafa4b1c806ca8abc31fabdb226",
+            "source_file": "../../../../external_data/lm_benchmarks/raw/lambada_test.jsonl",
+            "source_sha256": "4aa8d02cd17c719165fc8a7887fddd641f43fcafa4b1c806ca8abc31fabdb226",
+            "compared_arrow": "../../../../external_data/lm_benchmarks/lambada_openai/test/data-00000-of-00001.arrow",
+            "compared_arrow_sha256": "bf5ddc5cbe06570d267e76e3caca4482e330721435bf30df858cc19a87c4196d"
+          }
+        ]
+      },
+      "preparation": "Existing raw data checked row-for-row against the local Arrow split.",
+      "counts": {
+        "test": 5153
+      }
+    },
+    "hellaswag": {
+      "primary_split": "validation",
+      "upstream": "https://github.com/rowanz/hellaswag",
+      "splits": {
+        "validation": [
+          {
+            "path": "hellaswag/validation.jsonl",
+            "rows": 10042,
+            "bytes": 12043623,
+            "sha256": "b7334c0e3499e4e3ca44f74872812e55b67248b892a4cce43c4b00fefedbf75b",
+            "source_file": "../../../../external_data/lm_benchmarks/raw/hellaswag/validation.parquet",
+            "source_sha256": "899813071e1e95efafec90f856e1987d2150fa4d020fc005df6962c259f660cd",
+            "compared_arrow": "../../../../external_data/lm_benchmarks/hellaswag/validation/data-00000-of-00001.arrow",
+            "compared_arrow_sha256": "fdd100245fae28e387869527dd0b8af1a0a931f7cf364abaf6f3138de7f0d27b",
+            "quality": {
+              "choice_count_histogram": {
+                "4": 10042
+              }
+            }
+          }
+        ]
+      },
+      "preparation": "Existing raw data checked row-for-row against the local Arrow split.",
+      "counts": {
+        "validation": 10042
+      }
+    },
+    "piqa": {
+      "primary_split": "validation",
+      "upstream": "https://github.com/ybisk/ybisk.github.io/tree/master/piqa",
+      "splits": {
+        "validation": [
+          {
+            "path": "piqa/validation.jsonl",
+            "rows": 1838,
+            "bytes": 504823,
+            "sha256": "a681e149b89a2f1cf23c88dacc29c3c1040286d9c7f59916dab244c14cb36962",
+            "source_file": "../../../../external_data/lm_benchmarks/raw/piqa/validation.parquet",
+            "source_sha256": "2b17ee1215b1ceb2ddabf4c90a05c5a8b833bef9d207960f57d111c43a2080f3",
+            "compared_arrow": "../../../../external_data/lm_benchmarks/piqa/validation/data-00000-of-00001.arrow",
+            "compared_arrow_sha256": "6e14731c78016adc6a5738d661111f5cb4c6bce461c454561eb66be4abc39222",
+            "quality": {
+              "choice_count_histogram": {
+                "2": 1838
+              }
+            }
+          }
+        ]
+      },
+      "preparation": "Existing raw data checked row-for-row against the local Arrow split.",
+      "counts": {
+        "validation": 1838
+      }
+    },
+    "arc_easy": {
+      "primary_split": "test",
+      "upstream": "https://huggingface.co/datasets/allenai/ai2_arc",
+      "splits": {
+        "test": [
+          {
+            "path": "arc_easy/test.jsonl",
+            "rows": 2376,
+            "bytes": 757347,
+            "sha256": "7c73345800fdb847ae5fca138cb26c65c718087a490170068631c50dee1d6fec",
+            "source_file": "../../../../external_data/lm_benchmarks/raw/arc_easy/test.parquet",
+            "source_sha256": "4160597d618ae851c7eb04e281574f3f654776216ac6b6641588d64527b47177",
+            "compared_arrow": "../../../../external_data/lm_benchmarks/arc_easy/test/data-00000-of-00001.arrow",
+            "compared_arrow_sha256": "8d1f615aaf6fd5256003a72e33b24394a8460806b59e11fe7e6586a9b6642f71",
+            "quality": {
+              "choice_count_histogram": {
+                "3": 7,
+                "4": 2365,
+                "5": 4
+              }
+            }
+          }
+        ]
+      },
+      "preparation": "Existing raw data checked row-for-row against the local Arrow split.",
+      "counts": {
+        "test": 2376
+      }
+    },
+    "arc_challenge": {
+      "primary_split": "test",
+      "upstream": "https://huggingface.co/datasets/allenai/ai2_arc",
+      "splits": {
+        "test": [
+          {
+            "path": "arc_challenge/test.jsonl",
+            "rows": 1172,
+            "bytes": 424767,
+            "sha256": "e6b72ff6d4661d55e4fcae2b816c9a874887d4e029c72241a202530437b2524a",
+            "source_file": "../../../../external_data/lm_benchmarks/raw/arc_challenge/test.parquet",
+            "source_sha256": "62f03257e737aed263f55c6abf87c7bb0028a44a6bdd2a26eb1279eb42c1d1e9",
+            "compared_arrow": "../../../../external_data/lm_benchmarks/arc_challenge/test/data-00000-of-00001.arrow",
+            "compared_arrow_sha256": "e56914301ff03032cabc30b284e0e8d612cc56bac7b6a5ab4e7f35b31d6c3e32",
+            "quality": {
+              "choice_count_histogram": {
+                "3": 4,
+                "4": 1165,
+                "5": 3
+              }
+            }
+          }
+        ]
+      },
+      "preparation": "Existing raw data checked row-for-row against the local Arrow split.",
+      "counts": {
+        "test": 1172
+      }
+    },
+    "winogrande": {
+      "primary_split": "validation",
+      "upstream": "https://huggingface.co/datasets/allenai/winogrande",
+      "splits": {
+        "validation": [
+          {
+            "path": "winogrande/validation.jsonl",
+            "rows": 1267,
+            "bytes": 212329,
+            "sha256": "b9bb62a45b0fda63a7d5e001c67cba8747611a6d91a482c30c3572259bab8482",
+            "source_file": "../../../../external_data/lm_benchmarks/raw/winogrande/validation.parquet",
+            "source_sha256": "f9d914d1818c0aba98cabdf8af2bc4bd943c462b9c5e7062647e05c2ce3315d1",
+            "compared_arrow": "../../../../external_data/lm_benchmarks/winogrande/validation/data-00000-of-00001.arrow",
+            "compared_arrow_sha256": "992af8404b202ada4356228ed2ebb27f10495126efdf78678ced33e94e82b830",
+            "quality": {
+              "choice_count_histogram": {
+                "2": 1267
+              }
+            }
+          }
+        ]
+      },
+      "preparation": "Existing raw data checked row-for-row against the local Arrow split.",
+      "counts": {
+        "validation": 1267
+      }
+    },
+    "openbookqa": {
+      "primary_split": "test",
+      "upstream": "https://huggingface.co/datasets/allenai/openbookqa",
+      "splits": {
+        "test": [
+          {
+            "path": "openbookqa/test.jsonl",
+            "rows": 500,
+            "bytes": 115259,
+            "sha256": "b3a19cc89b1a02e000bfa32d7d3f01ab02dec6715fa6bcb939006686be56df19",
+            "source_file": "../../../../external_data/lm_benchmarks/raw/openbookqa/test.parquet",
+            "source_sha256": "cd5483e366daa230c1c87bbdc512d8b7229f14f6dd04d19fc8b1a3855aaaa8a3",
+            "compared_arrow": "../../../../external_data/lm_benchmarks/openbookqa/test/data-00000-of-00001.arrow",
+            "compared_arrow_sha256": "586293629974e2ed0fb06f33ef5336a737097cac11e063faf554799caacf791e",
+            "quality": {
+              "choice_count_histogram": {
+                "4": 500
+              }
+            }
+          }
+        ]
+      },
+      "preparation": "Existing raw data checked row-for-row against the local Arrow split.",
+      "counts": {
+        "test": 500
+      }
+    },
+    "commonsense_qa": {
+      "primary_split": "validation",
+      "upstream": "https://s3.amazonaws.com/commensenseqa/dev_rand_split.jsonl",
+      "splits": {
+        "validation": [
+          {
+            "path": "commonsense_qa/validation.jsonl",
+            "rows": 1221,
+            "bytes": 344669,
+            "sha256": "ea131825f3821efa77f5793ae7489c3bf4851a2146fe4c16b2428dbecb263607",
+            "source_sha256": "3210497fdaae614ac085d9eb873dd7f4d49b6f965a93adadc803e1229fd8a02a",
+            "quality": {
+              "choice_count_histogram": {
+                "5": 1221
+              },
+              "rows_with_repeated_choice_text_zero_based": [
+                22,
+                24,
+                46,
+                131,
+                177,
+                214,
+                247,
+                306,
+                426,
+                467,
+                510,
+                525,
+                661,
+                721,
+                818,
+                840,
+                890,
+                952,
+                1043,
+                1085,
+                1106,
+                1114,
+                1120,
+                1178
+              ],
+              "rows_with_gold_text_repeated_zero_based": [
+                22,
+                177,
+                247,
+                661,
+                840,
+                1085
+              ]
+            }
+          }
+        ]
+      },
+      "preparation": "Official dev_rand_split, preserving order, labels and IDs in the standard flat dataset schema.",
+      "counts": {
+        "validation": 1221
+      }
+    },
+    "sciq": {
+      "primary_split": "test",
+      "upstream": "https://ai2-public-datasets.s3.amazonaws.com/sciq/SciQ.zip",
+      "splits": {
+        "test": [
+          {
+            "path": "sciq/test.jsonl",
+            "rows": 1000,
+            "bytes": 640001,
+            "sha256": "3d08bd14622775341ef878d57125cf7646ed414f853c2cc84b2218794d2541bd",
+            "source_member": "SciQ dataset-2 3/test.json",
+            "source_member_sha256": "7340983c427dc2ffd3dccf1adb758b6cdc9455bd22bf3db0ddf6ffcae0452006",
+            "quality": {
+              "choice_count_histogram": {
+                "4": 1000
+              },
+              "rows_with_repeated_choice_text_zero_based": [
+                67,
+                124,
+                318,
+                469,
+                526,
+                659,
+                718,
+                884,
+                926
+              ],
+              "rows_with_gold_text_repeated_zero_based": [
+                718,
+                884
+              ],
+              "nonempty_support": 884,
+              "empty_support": 116
+            }
+          }
+        ]
+      },
+      "preparation": "Official test rows and option fields, unfiltered. Support-only comparisons use the same rows where support.strip() is nonempty.",
+      "counts": {
+        "test": 1000
+      }
+    },
+    "cbt_ne": {
+      "primary_split": "validation",
+      "upstream": "https://dl.fbaipublicfiles.com/parlai/cbt/cbt.tar.gz",
+      "splits": {
+        "validation": [
+          {
+            "path": "cbt_ne/validation.jsonl",
+            "rows": 2000,
+            "bytes": 4440316,
+            "sha256": "c18d5049ef081b99cc1f914b294a90b69030459a06ddc7c7bb854ea486e8020e",
+            "source_member": "CBTest/data/cbtest_NE_valid_2000ex.txt",
+            "raw_path": "cbt_ne/source/cbtest_NE_valid_2000ex.txt",
+            "source_member_sha256": "6ac395170a959ceb50cc3b37d57fc985164ba233054327e475533b61237ef9c1",
+            "literal_pipe_option_rows_zero_based": [],
+            "quality": {
+              "choice_count_histogram": {
+                "10": 2000
+              }
+            }
+          }
+        ],
+        "test": [
+          {
+            "path": "cbt_ne/test.jsonl",
+            "rows": 2500,
+            "bytes": 5727722,
+            "sha256": "3f40624f6836869a1b74f443cc827933a0e4553d33fdc93c999995309baf45a7",
+            "source_member": "CBTest/data/cbtest_NE_test_2500ex.txt",
+            "raw_path": "cbt_ne/source/cbtest_NE_test_2500ex.txt",
+            "source_member_sha256": "5f4db6aef8764997988c5329bfe542ee000ae8c86f1df9d7b39cdbfa73f6ed62",
+            "literal_pipe_option_rows_zero_based": [
+              1002,
+              1282,
+              1596,
+              2232
+            ],
+            "quality": {
+              "choice_count_histogram": {
+                "10": 2500
+              }
+            }
+          }
+        ]
+      },
+      "preparation": "20 original sentences, original query and option order. Validation is the GPT-2 reference split; the separately labeled original test is also available.",
+      "checksum_reference": "https://github.com/facebookresearch/ParlAI/blob/main/parlai/tasks/cbt/build.py",
+      "counts": {
+        "validation": 2000,
+        "test": 2500
+      }
+    },
+    "blimp": {
+      "primary_split": "all",
+      "upstream": "https://github.com/alexwarstadt/blimp/tree/3e56b06fcabca9b30822fc66435fca6b1aa40bb1/data",
+      "splits": {
+        "all": [
+          {
+            "path": "blimp/adjunct_island.jsonl",
+            "rows": 1000,
+            "bytes": 359284,
+            "sha256": "ecc71c452516de03deeb9262b4203e45220dc52727327a08eef07c79c01eac8b",
+            "git_blob_sha1": "e2b90a7a52ce5814147eaa9d3ab1695d4945ee99"
+          },
+          {
+            "path": "blimp/anaphor_gender_agreement.jsonl",
+            "rows": 1000,
+            "bytes": 436749,
+            "sha256": "fd7d6e47196fa1310a251d3aa88ae9a62bb64d3cec35fc02617229d5799767e1",
+            "git_blob_sha1": "c0bcabdf757ee96f2b16642525899a09e341a352"
+          },
+          {
+            "path": "blimp/anaphor_number_agreement.jsonl",
+            "rows": 1000,
+            "bytes": 450861,
+            "sha256": "05c16b8bfe4feb5b3552dc2c53d1742ce0c91d9a1c896684335bdddd4373cc9b",
+            "git_blob_sha1": "60f2e3ae7e31db6cc39bbeaa2d617b053294a54e"
+          },
+          {
+            "path": "blimp/animate_subject_passive.jsonl",
+            "rows": 1000,
+            "bytes": 462292,
+            "sha256": "245e91961cf597150244c3945c6d0033e691b27ba6cf298c62920d355426e70c",
+            "git_blob_sha1": "b2acb4f13b386cc6a36a0fcd8e050097f485e89d"
+          },
+          {
+            "path": "blimp/animate_subject_trans.jsonl",
+            "rows": 1000,
+            "bytes": 433098,
+            "sha256": "a7bffeda200f648c33dd215d91d8f5756fcd1e3f410bab467f1ed9235f215850",
+            "git_blob_sha1": "1b79d6675f46fd726ffd01be674bb489a05db6cd"
+          },
+          {
+            "path": "blimp/causative.jsonl",
+            "rows": 1000,
+            "bytes": 317162,
+            "sha256": "2e1006cc24094a3049586888105b22181d77e09e11dea65a326b49977bb366f1",
+            "git_blob_sha1": "9d87193e8bb03a093ada2139cce5c54a65c53442"
+          },
+          {
+            "path": "blimp/complex_NP_island.jsonl",
+            "rows": 1000,
+            "bytes": 392362,
+            "sha256": "1c92472731dd9a21eb222d64bee756042a3763c3797b5283d5b84ab8e3cbb74c",
+            "git_blob_sha1": "6408fc3f99912adbd07ddec9bd5516485b541f8b"
+          },
+          {
+            "path": "blimp/coordinate_structure_constraint_complex_left_branch.jsonl",
+            "rows": 1000,
+            "bytes": 571696,
+            "sha256": "47e0e04efeb320449a8eb2ac722b895041a8609580fec2880dbc719f50fba194",
+            "git_blob_sha1": "9886be5fd29d272ff565aafc4318877cee6f5d6e"
+          },
+          {
+            "path": "blimp/coordinate_structure_constraint_object_extraction.jsonl",
+            "rows": 1000,
+            "bytes": 366045,
+            "sha256": "d01c27a7a893f3ec071a7913efa504d297671d86a987f26ddb565de914db2fd7",
+            "git_blob_sha1": "34ee9af2a53a5d61bf60043db1085acb856a131d"
+          },
+          {
+            "path": "blimp/determiner_noun_agreement_1.jsonl",
+            "rows": 1000,
+            "bytes": 468642,
+            "sha256": "f48065fd760d0fd1a895012860d38bdf3c2ac115cd221e521684cc430c0f1855",
+            "git_blob_sha1": "0371d50db2793a9c8e8c595b03bde41f5005a931"
+          },
+          {
+            "path": "blimp/determiner_noun_agreement_2.jsonl",
+            "rows": 1000,
+            "bytes": 488856,
+            "sha256": "8ae7eff7c7bd384ff5ef3113984834f4d78b34559203aa9d5cb14ea8394291a9",
+            "git_blob_sha1": "daaee047ecdea0461f61a8c03613c6359b15ba21"
+          },
+          {
+            "path": "blimp/determiner_noun_agreement_irregular_1.jsonl",
+            "rows": 1000,
+            "bytes": 474932,
+            "sha256": "4f350e88db9e29e53ae96f1f0b5991c7809fd4fd403190907330b721e1e6e264",
+            "git_blob_sha1": "e22a3bae2e76d1cea652749885d3c70833dc89d0"
+          },
+          {
+            "path": "blimp/determiner_noun_agreement_irregular_2.jsonl",
+            "rows": 1000,
+            "bytes": 490854,
+            "sha256": "d688af0ccd0614d24a936e0929276784f37554f3ad3e247c3bade8dcaa9099df",
+            "git_blob_sha1": "82a76cb1f6227c747bf70e37b8552c78de48908c"
+          },
+          {
+            "path": "blimp/determiner_noun_agreement_with_adj_2.jsonl",
+            "rows": 1000,
+            "bytes": 526806,
+            "sha256": "8d2828d7dfbfc3f7191024514060fedb033ea2e232304f63448c33051a85d2b3",
+            "git_blob_sha1": "c4a4bc8855f504a09a4540190c3d2257392782f4"
+          },
+          {
+            "path": "blimp/determiner_noun_agreement_with_adj_irregular_1.jsonl",
+            "rows": 1000,
+            "bytes": 499664,
+            "sha256": "1f4c6e42a48f4220afec629679641479feac3883cd7fa346d9e9e129cd7e8f55",
+            "git_blob_sha1": "127e2b39eca536856a836eb7f3964273196b8ba3"
+          },
+          {
+            "path": "blimp/determiner_noun_agreement_with_adj_irregular_2.jsonl",
+            "rows": 1000,
+            "bytes": 528528,
+            "sha256": "aa3f297a7ce0c03b5fc00458834f89e54eb855973be098497f766a390b4bc669",
+            "git_blob_sha1": "1512082143089483185a59a9f8a86c339ff923ba"
+          },
+          {
+            "path": "blimp/determiner_noun_agreement_with_adjective_1.jsonl",
+            "rows": 1000,
+            "bytes": 504676,
+            "sha256": "2c3de4e7b7aea499fb7cf1b23b9c3b63662289880f991b9ffabe5ceb94cf7430",
+            "git_blob_sha1": "d88783ab29047e41857b6a0c01c84bcfb3a06c80"
+          },
+          {
+            "path": "blimp/distractor_agreement_relational_noun.jsonl",
+            "rows": 1000,
+            "bytes": 525650,
+            "sha256": "37c1553f4c6594b162256edce0f6b40bad1898b311c8aaa69605b526b6494a34",
+            "git_blob_sha1": "d454cd7d6b293866b427b6759b88fbb8b9c646bf"
+          },
+          {
+            "path": "blimp/distractor_agreement_relative_clause.jsonl",
+            "rows": 1000,
+            "bytes": 564770,
+            "sha256": "854728b6db8f23f12583f7332b654835351eaedb50783e6f2a3bf6c101b8c422",
+            "git_blob_sha1": "ebc95e27000b7febd42c85151de1cb4a3aa33054"
+          },
+          {
+            "path": "blimp/drop_argument.jsonl",
+            "rows": 1000,
+            "bytes": 304196,
+            "sha256": "e262339a262a57a8f56dc41941ee1dc32c62eb97054b27d33cd8c356a6e62064",
+            "git_blob_sha1": "9248308b2de7c3908b5a11182ff031d17cd70ba2"
+          },
+          {
+            "path": "blimp/ellipsis_n_bar_1.jsonl",
+            "rows": 1000,
+            "bytes": 411980,
+            "sha256": "3cc0bcf91631a4476ce573ea9dbf9627d52efbe071c26019e2c2448b68769d09",
+            "git_blob_sha1": "7993468a2e4947682892753209e2564dbd18a01b"
+          },
+          {
+            "path": "blimp/ellipsis_n_bar_2.jsonl",
+            "rows": 1000,
+            "bytes": 427551,
+            "sha256": "3dfc2b378ea4867186917ec9cce5ce927e4d3bb6addf018bc31b870dd2aa8474",
+            "git_blob_sha1": "8ff2575169766be19f0c48f8679a5379c83c34ce"
+          },
+          {
+            "path": "blimp/existential_there_object_raising.jsonl",
+            "rows": 1000,
+            "bytes": 550672,
+            "sha256": "3781bfd54ec1208fc634f4d365189f948ec246526a7345b5148dd3ab6023ff4f",
+            "git_blob_sha1": "c5e5e6b58bc761f518e7a1d341fd93df343f50cf"
+          },
+          {
+            "path": "blimp/existential_there_quantifiers_1.jsonl",
+            "rows": 1000,
+            "bytes": 357321,
+            "sha256": "4bd0f6dee3c1824b51b0dafb9fce2b00933e8053fcd4a7b99b6202e1b8b49f9e",
+            "git_blob_sha1": "7708d54c4c92def643c3bdab7a71b2a9ae82e96b"
+          },
+          {
+            "path": "blimp/existential_there_quantifiers_2.jsonl",
+            "rows": 1000,
+            "bytes": 359216,
+            "sha256": "b1a80f4ebebae90a90927259f95b680059020e6bb4e38e64a41eb8e53bc3f617",
+            "git_blob_sha1": "57c9a8f229f5db072f995f124e776b1dd4af6c0b"
+          },
+          {
+            "path": "blimp/existential_there_subject_raising.jsonl",
+            "rows": 1000,
+            "bytes": 394453,
+            "sha256": "7c6f5b13225f73a777755c1948beef5cfa31d135ae8a0e7ba8853d256fbece23",
+            "git_blob_sha1": "32df72bb2ab132e7413a4ef3b3123fddee48af82"
+          },
+          {
+            "path": "blimp/expletive_it_object_raising.jsonl",
+            "rows": 1000,
+            "bytes": 587648,
+            "sha256": "15ed3a52c978ecfe5eda7f64b0304b5bd133439cccb2c97fde20834f39874c93",
+            "git_blob_sha1": "dc931799d641384ec9b2d77f7f9a4fecb4234ada"
+          },
+          {
+            "path": "blimp/inchoative.jsonl",
+            "rows": 1000,
+            "bytes": 298709,
+            "sha256": "d9389a7130ca84c6f920c9d892cc60c1b20f378d28e7041b1c53ae589fc84f1d",
+            "git_blob_sha1": "ee4957baf1bdf2b66ca724e34c7a656516679cf4"
+          },
+          {
+            "path": "blimp/intransitive.jsonl",
+            "rows": 1000,
+            "bytes": 305487,
+            "sha256": "9af9f3f30c891cd21623922b62fd97685552b4ae94a6cfd5617a5f0cb0f731b3",
+            "git_blob_sha1": "4f5b4ec58f621ebe4156e262ecf829f0547122fc"
+          },
+          {
+            "path": "blimp/irregular_past_participle_adjectives.jsonl",
+            "rows": 1000,
+            "bytes": 444520,
+            "sha256": "5e490be0723989499391ac14d11b3bb6677f4b470514486b2db3fbfe76d56b3c",
+            "git_blob_sha1": "59833aff857d635689685ffc699d4c8d5560c396"
+          },
+          {
+            "path": "blimp/irregular_past_participle_verbs.jsonl",
+            "rows": 1000,
+            "bytes": 420119,
+            "sha256": "75a990117c1a403d3b479e0fbe170f6919c2408def738ffcea8c62b49b70a555",
+            "git_blob_sha1": "89f57d5a7513ef1577ff4bc7533948320fb8130d"
+          },
+          {
+            "path": "blimp/irregular_plural_subject_verb_agreement_1.jsonl",
+            "rows": 1000,
+            "bytes": 460705,
+            "sha256": "0066174143671bffa54232d89254d14221afab666273edfefdfb625fbb75e226",
+            "git_blob_sha1": "99a06c91da16d40695e3cfadeef69609b8e6e992"
+          },
+          {
+            "path": "blimp/irregular_plural_subject_verb_agreement_2.jsonl",
+            "rows": 1000,
+            "bytes": 453376,
+            "sha256": "9b22db814e7b7251f4abafe8beb9616f2f46eaa58f7cdb701cbc737cc8f1a124",
+            "git_blob_sha1": "1065055efd751d24dd998cb2c271870f0bace652"
+          },
+          {
+            "path": "blimp/left_branch_island_echo_question.jsonl",
+            "rows": 1000,
+            "bytes": 482617,
+            "sha256": "7dadbe3c5a5ceadb78b9408807ac88230ddd748abfe8de8121f064e2bce94ad8",
+            "git_blob_sha1": "f2536d74b3008ee6332eaeb442a76a4c84ea37b7"
+          },
+          {
+            "path": "blimp/left_branch_island_simple_question.jsonl",
+            "rows": 1000,
+            "bytes": 343450,
+            "sha256": "e2a64b8a1b7b8d94f931018cf9325836e9c79953a01379233da255eac5e8cd71",
+            "git_blob_sha1": "6902f226eeed8eae5e24c238bd25a7ade66abd2e"
+          },
+          {
+            "path": "blimp/matrix_question_npi_licensor_present.jsonl",
+            "rows": 1000,
+            "bytes": 457806,
+            "sha256": "657c9d6e6d50a9cd651881fcbc57cef2fd998611f6f53158ed05e48822fcd2b5",
+            "git_blob_sha1": "372695783155b6be601751255be7fd3840fdbfef"
+          },
+          {
+            "path": "blimp/npi_present_1.jsonl",
+            "rows": 1000,
+            "bytes": 438013,
+            "sha256": "9aa85dc5c2b0d85ea51f21db50d6d327ab5b45d1669e386d54b1360d3ac954af",
+            "git_blob_sha1": "eccaaa35995ac0ead2751ab6df109d67a9fd20c5"
+          },
+          {
+            "path": "blimp/npi_present_2.jsonl",
+            "rows": 1000,
+            "bytes": 422136,
+            "sha256": "52fcfa230a40ae27998273cc08ecd062aad17025c92389df3404a85ed519909b",
+            "git_blob_sha1": "4e4d11b474504779250155b6839e76f6fc2b8726"
+          },
+          {
+            "path": "blimp/only_npi_licensor_present.jsonl",
+            "rows": 1000,
+            "bytes": 459170,
+            "sha256": "475c6595187a32e4dcfb868d3db90394e89669a94a9312ebd60f88dad1665f1c",
+            "git_blob_sha1": "bd139697bb55a7abc12a49e46394d34b1108e34a"
+          },
+          {
+            "path": "blimp/only_npi_scope.jsonl",
+            "rows": 1000,
+            "bytes": 583720,
+            "sha256": "ca1f0671643e37936515f02125036bc2904ab9b35c4689b0e7a3ea3914e571f6",
+            "git_blob_sha1": "98a10ffd68a29734ce5376447af6dc00a8e990d8"
+          },
+          {
+            "path": "blimp/passive_1.jsonl",
+            "rows": 1000,
+            "bytes": 340272,
+            "sha256": "e9374307bca5c24e9df18597a0859f7fb5ca4cfe5f136ec894d1ba69f4c90116",
+            "git_blob_sha1": "9df36a61ba48c6c05c26d01be61a942b75b49ffa",
+            "quality": {
+              "identical_good_and_bad_rows_zero_based": [
+                324,
+                810
+              ]
+            }
+          },
+          {
+            "path": "blimp/passive_2.jsonl",
+            "rows": 1000,
+            "bytes": 308350,
+            "sha256": "4d49e438185bed4122a252dd9ee69bc8eccb2fe6c1b09ccc78198fd925fed8c5",
+            "git_blob_sha1": "50fcbbeeb0ca3708519fb895321462f3930dcaaf"
+          },
+          {
+            "path": "blimp/principle_A_c_command.jsonl",
+            "rows": 1000,
+            "bytes": 527689,
+            "sha256": "74c8111666542c797dee1c38c9e432b0b65751dfa0faa51874a990f2cbfc76fc",
+            "git_blob_sha1": "0e46a2789c757a953f883206eb1108edcff6767d"
+          },
+          {
+            "path": "blimp/principle_A_case_1.jsonl",
+            "rows": 1000,
+            "bytes": 477239,
+            "sha256": "7efb5246fe315dc2cf56b80739783cffcddee9e52650716cf5aa0f6987f7644d",
+            "git_blob_sha1": "5e05bff424927ea25bbad964ff2df179f2103186"
+          },
+          {
+            "path": "blimp/principle_A_case_2.jsonl",
+            "rows": 1000,
+            "bytes": 492973,
+            "sha256": "5de6db4c21a8433bc1f1030e81d5ee151efce02078460f7de7ca5e9566afd914",
+            "git_blob_sha1": "8bac97358facd764da1871d5fbc6517565ea2817",
+            "quality": {
+              "identical_good_and_bad_rows_zero_based": [
+                105,
+                287,
+                372,
+                816,
+                967
+              ]
+            }
+          },
+          {
+            "path": "blimp/principle_A_domain_1.jsonl",
+            "rows": 1000,
+            "bytes": 499865,
+            "sha256": "2276dc35a51396c7d11a401e378e0f4b31cd10d7916c73e9a361703cb96eddc5",
+            "git_blob_sha1": "9e31850a1ae2055c836614a0a8be2cda9cfd2ac9"
+          },
+          {
+            "path": "blimp/principle_A_domain_2.jsonl",
+            "rows": 1000,
+            "bytes": 493189,
+            "sha256": "9d14e5ae911fb8ddf571484ef2d6a6e6a053765c1c6d34253aec2c11f7d7306a",
+            "git_blob_sha1": "df9915a6222d3a76b01d9c3dfb2056a7dcebacb7"
+          },
+          {
+            "path": "blimp/principle_A_domain_3.jsonl",
+            "rows": 1000,
+            "bytes": 513886,
+            "sha256": "a0d66b9d8541ab1df08f629161c6c4e8bca3aa2693eaa342edd2097e6b579bdd",
+            "git_blob_sha1": "33ece70082af14e769e78d81a1548067cdeb8a26"
+          },
+          {
+            "path": "blimp/principle_A_reconstruction.jsonl",
+            "rows": 1000,
+            "bytes": 345494,
+            "sha256": "65dc403c4d6e9a609f2c4cc2ec6c8baa05cf6fce89b920a816b0d9932204b2a3",
+            "git_blob_sha1": "9ca5bffa24dbffde4d896a17fc904d9b5714938c"
+          },
+          {
+            "path": "blimp/regular_plural_subject_verb_agreement_1.jsonl",
+            "rows": 1000,
+            "bytes": 451850,
+            "sha256": "1a18d94062c8e792c0a200a3b00dff0e051a92bb084c05e9b5e5c73bee32a620",
+            "git_blob_sha1": "846083500c7e341c24c1f7411aa624de85f148bb"
+          },
+          {
+            "path": "blimp/regular_plural_subject_verb_agreement_2.jsonl",
+            "rows": 1000,
+            "bytes": 456477,
+            "sha256": "e5b4668811e63b00ac4c9569cb9553281a39c21df43256905ad78e59ae24942c",
+            "git_blob_sha1": "a0a39113346823981537f4bbdd4635c87eaed1e5"
+          },
+          {
+            "path": "blimp/sentential_negation_npi_licensor_present.jsonl",
+            "rows": 1000,
+            "bytes": 490996,
+            "sha256": "c43405aca13ba4aa6ad87f9b051e4ba5fc458f24e683cfe0af23e6e09ec7268b",
+            "git_blob_sha1": "6d27d60a10711924ed106ce324af16bd1b04e6f6"
+          },
+          {
+            "path": "blimp/sentential_negation_npi_scope.jsonl",
+            "rows": 1000,
+            "bytes": 614930,
+            "sha256": "6c341ccc39c94bea45c0412986751bf2f6eca48626728e30e23d2b6a22c8b949",
+            "git_blob_sha1": "ad979d7cf8a7c946bd55c1fd42609555663637f6"
+          },
+          {
+            "path": "blimp/sentential_subject_island.jsonl",
+            "rows": 1000,
+            "bytes": 365822,
+            "sha256": "a286b67cc5912aafeb06750b38923abf3338786ffa4309e0a6a07b1dbe2444bd",
+            "git_blob_sha1": "adda829c23e32f65d5d74d406c77859dc93c4242"
+          },
+          {
+            "path": "blimp/superlative_quantifiers_1.jsonl",
+            "rows": 1000,
+            "bytes": 381189,
+            "sha256": "bebc5c5ff28cf226cc35293c60cde1fcf7565a7b58cb219d01ac8908b952a497",
+            "git_blob_sha1": "6ca9e29eb5e6047c6ec4265d72bf0fd72cdc9541"
+          },
+          {
+            "path": "blimp/superlative_quantifiers_2.jsonl",
+            "rows": 1000,
+            "bytes": 516120,
+            "sha256": "4bef08f3e6bd3fbb46021dda34000f3c00222c5576babe4882a8541f6820a106",
+            "git_blob_sha1": "7288ec731732ec3da5dab96dac98a618cd60de68"
+          },
+          {
+            "path": "blimp/tough_vs_raising_1.jsonl",
+            "rows": 1000,
+            "bytes": 343026,
+            "sha256": "8eb3a1ecbdbd969c5b77e2f85b12a39d33723bdc58d673e5067bb456da91d0e5",
+            "git_blob_sha1": "13ef8df91ca9ef388a78e805734062dfe117b708"
+          },
+          {
+            "path": "blimp/tough_vs_raising_2.jsonl",
+            "rows": 1000,
+            "bytes": 364074,
+            "sha256": "a6db2f24a8aee0c90a9be63e6bb6787fe04e990c518761115f69f27c7438b5ae",
+            "git_blob_sha1": "d0cf2001774939217a00c0807e43eb64076f490c"
+          },
+          {
+            "path": "blimp/transitive.jsonl",
+            "rows": 1000,
+            "bytes": 460291,
+            "sha256": "48de2025571897c7590659c793d2d1ce85c247808d4199bad60f66cf2eb179ef",
+            "git_blob_sha1": "6c97f105c0ddeaf86acc436058e659b4e900c14d"
+          },
+          {
+            "path": "blimp/wh_island.jsonl",
+            "rows": 1000,
+            "bytes": 448630,
+            "sha256": "77824ca8c0008fb7a204e785ca2dcee1b2803f666bb545bd95cb8a51e04f1a4c",
+            "git_blob_sha1": "e182b245c882cc6709a6a7b5aad3d368550f68ff"
+          },
+          {
+            "path": "blimp/wh_questions_object_gap.jsonl",
+            "rows": 1000,
+            "bytes": 387435,
+            "sha256": "685c74eb8c199f30a24bba1bfabf9d9dff7962a64430e62b9b5f61d5369241ff",
+            "git_blob_sha1": "f282de6e19c294dd3039e5f54a595e9a40ce5c0b"
+          },
+          {
+            "path": "blimp/wh_questions_subject_gap.jsonl",
+            "rows": 1000,
+            "bytes": 389983,
+            "sha256": "3c33e4efc7182824211ff3288694cf010f4ce84f85c8df67410d784139c722b3",
+            "git_blob_sha1": "141d6dfcac81ff1dee269a1e89043b0866c3199d"
+          },
+          {
+            "path": "blimp/wh_questions_subject_gap_long_distance.jsonl",
+            "rows": 1000,
+            "bytes": 462660,
+            "sha256": "985bae202dbc5566b9b5c51bd77dd9d1dbcd87e0f38e008c34a11d7aa07db788",
+            "git_blob_sha1": "af9a2c140a416be92e26239e75cbb7bd1a819555"
+          },
+          {
+            "path": "blimp/wh_vs_that_no_gap.jsonl",
+            "rows": 1000,
+            "bytes": 383262,
+            "sha256": "6a25d0d1499e9f522696a62ce9dba8c49f58c5446fddc6d852bf562d1016163c",
+            "git_blob_sha1": "b797147fa995e35c6c98149009d508660b32b64f"
+          },
+          {
+            "path": "blimp/wh_vs_that_no_gap_long_distance.jsonl",
+            "rows": 1000,
+            "bytes": 441429,
+            "sha256": "968faf59602a67f9cfd7c2e91a314a3f7342fd5daf41c21cadd25288fc85fdcf",
+            "git_blob_sha1": "cc30f0bfa2d7814b6fc1f0f626d3c1d7ef93a025"
+          },
+          {
+            "path": "blimp/wh_vs_that_with_gap.jsonl",
+            "rows": 1000,
+            "bytes": 367776,
+            "sha256": "56f1ca988a8ca368234f12359792c414fdfec2891154e3f8ce6404da1d3f3212",
+            "git_blob_sha1": "e5e459e0c66731e1a19366fc300b97972cf1472d"
+          },
+          {
+            "path": "blimp/wh_vs_that_with_gap_long_distance.jsonl",
+            "rows": 1000,
+            "bytes": 425985,
+            "sha256": "3cb19100d6384264e512801e96c20e172a3c0c7778276b80ed60c65e97b86ab5",
+            "git_blob_sha1": "427efae86505aba8cd3926bb4a9d6e3a6b4c81a6"
+          }
+        ]
+      },
+      "revision": "3e56b06fcabca9b30822fc66435fca6b1aa40bb1",
+      "preparation": "All 67 original evaluation files; one row is one grammatical minimal pair.",
+      "counts": {
+        "all": 67000
+      }
+    }
+  },
+  "source_downloads": {
+    "blimp.tar.gz": {
+      "url": "https://codeload.github.com/alexwarstadt/blimp/tar.gz/3e56b06fcabca9b30822fc66435fca6b1aa40bb1",
+      "resolved_url": "https://codeload.github.com/alexwarstadt/blimp/tar.gz/3e56b06fcabca9b30822fc66435fca6b1aa40bb1",
+      "bytes": 35662249,
+      "sha256": "cbada5cc59b41798f0f0a6b2525166c7a1d82c4a40ed726c78810b898e1979f6",
+      "etag": "5031de9101048109f72bab6c5f384221d22c58e55377e2f028de5cac9da72117"
+    },
+    "blimp-tree.json": {
+      "url": "https://api.github.com/repos/alexwarstadt/blimp/git/trees/3e56b06fcabca9b30822fc66435fca6b1aa40bb1?recursive=1",
+      "resolved_url": "https://api.github.com/repos/alexwarstadt/blimp/git/trees/3e56b06fcabca9b30822fc66435fca6b1aa40bb1?recursive=1",
+      "bytes": 25309,
+      "sha256": "3320ad3cca8491024ca39347f93ef17eac7084f681b1e8c75f64c76caf8170be",
+      "etag": "W/\"3320ad3cca8491024ca39347f93ef17eac7084f681b1e8c75f64c76caf8170be"
+    },
+    "sciq.zip": {
+      "url": "https://ai2-public-datasets.s3.amazonaws.com/sciq/SciQ.zip",
+      "resolved_url": "https://ai2-public-datasets.s3.amazonaws.com/sciq/SciQ.zip",
+      "bytes": 2821345,
+      "sha256": "7f3312f6ac6b09970b32942d106a8c44ec0dad46a0369f17d635aff8e348a87c",
+      "etag": "bac9513c69b90fcf7c43273ee25747e8"
+    },
+    "cbt.tar.gz": {
+      "url": "https://parl.ai/downloads/cbt/cbt.tar.gz",
+      "resolved_url": "https://dl.fbaipublicfiles.com/parlai/cbt/cbt.tar.gz",
+      "bytes": 120547669,
+      "sha256": "932df0cadc1337b2a12b4c696b1041c1d1c6d4b6bd319874c6288f02e4a61e92",
+      "etag": "acca3bda6c17dd2ee5cbda85aa368800-15"
+    },
+    "csqa-validation.jsonl": {
+      "url": "https://s3.amazonaws.com/commensenseqa/dev_rand_split.jsonl",
+      "resolved_url": "https://s3.amazonaws.com/commensenseqa/dev_rand_split.jsonl",
+      "bytes": 471653,
+      "sha256": "3210497fdaae614ac085d9eb873dd7f4d49b6f965a93adadc803e1229fd8a02a",
+      "etag": "43b6b0b8767502a2c3b64ecc6e7a4a6b"
+    }
+  }
+}

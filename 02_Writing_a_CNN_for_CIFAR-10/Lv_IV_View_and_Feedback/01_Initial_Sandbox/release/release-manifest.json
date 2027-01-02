@@ -1,0 +1,12 @@
+{
+  "sha256": {
+    "gateway.py": "4021bae8256a2f0405fdaecc4abdf71026fe04fa910175bc8547d176f0a969d3",
+    "gpu_score.py": "24da79698c92644c2f57a3ed338416f268f44826d8d1466f6cba311fbdf5b441",
+    "inference.py": "3ceb663230447be9a54354a35919c209d1ac393c80d6c4afc0248806fa1e3595",
+    "init_zero.pt": "218e6d40cc1f45df74d39b9902e4c008ea45fc73dd2101c671654c4766d2c17f",
+    "judge.py": "c61445d65aa48030cbf7c33dbc9955b2a420582d17d2ba5ae18751bb64725b32",
+    "prepare_data.py": "93993c91580faf01cea8462fc2c34fb436ce81d01edc1215ab301ec0db5f528a",
+    "prompt_en.md": "f637d4630c702ff799f42a3d153574d7dd38ee6eef35755d2be0e5920cb0ee24",
+    "sandbox.py": "a3521f79233cce6c4e453bae92c1fe35aefc1a529fcb4c9b5dbf88a9e950b50b"
+  }
+}

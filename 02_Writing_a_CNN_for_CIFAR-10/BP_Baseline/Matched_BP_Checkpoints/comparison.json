@@ -1,0 +1,98 @@
+{
+  "reference_gpu": "NVIDIA H100 80GB HBM3",
+  "replay_gpu": "NVIDIA A100-PCIE-40GB",
+  "reference_torch": "2.9.1+cu128",
+  "replay_torch": "2.9.1+cu128",
+  "reference_cuda": "12.8",
+  "replay_cuda": "12.8",
+  "seed": 3407,
+  "matched_reconstructed_initialization": true,
+  "remote_reload_verified": true,
+  "local_file_and_tensor_hashes_verified": true,
+  "reference_weights_available": false,
+  "epochs": [
+    {
+      "epoch": 1,
+      "step": 391,
+      "checkpoint": "epoch_001.pt",
+      "checkpoint_sha256": "d37836ade5a5b481f2ad5d01b4d0d65129c2e4006672d519d9a78e8a29993102",
+      "tensor_sha256": "55f1891c39a2a64d57a0fdfd00e6734545cd162d4ed32b4999afafcdbf5e0fc1",
+      "train": {
+        "replay": {
+          "samples": 50000,
+          "correct": 15589,
+          "top1": 0.31178,
+          "mean_cross_entropy": 1.8804173186511846
+        },
+        "reference": {
+          "samples": 50000,
+          "correct": 15596,
+          "top1": 0.31192,
+          "mean_cross_entropy": 1.8799356015997424
+        },
+        "correct_delta": -7,
+        "top1_delta_percentage_points": -0.014,
+        "ce_delta": 0.00048171705144217647
+      },
+      "test": {
+        "replay": {
+          "samples": 10000,
+          "correct": 3226,
+          "top1": 0.3226,
+          "mean_cross_entropy": 1.8673898429130154
+        },
+        "reference": {
+          "samples": 10000,
+          "correct": 3227,
+          "top1": 0.3227,
+          "mean_cross_entropy": 1.866748567388245
+        },
+        "correct_delta": -1,
+        "top1_delta_percentage_points": -0.01,
+        "ce_delta": 0.000641275524770446
+      }
+    },
+    {
+      "epoch": 2,
+      "step": 782,
+      "checkpoint": "epoch_002.pt",
+      "checkpoint_sha256": "eb28903b0fa013b0b58a3c1b61b5baa104dc78226a4dcf564ac0f60e673714b5",
+      "tensor_sha256": "eb874a032aa92200cb02a9615cebb5d3e7bb67c5b3b3045517aac4116dcd3f9a",
+      "train": {
+        "replay": {
+          "samples": 50000,
+          "correct": 18159,
+          "top1": 0.36318,
+          "mean_cross_entropy": 1.7733883284695138
+        },
+        "reference": {
+          "samples": 50000,
+          "correct": 18228,
+          "top1": 0.36456,
+          "mean_cross_entropy": 1.7691584934850404
+        },
+        "correct_delta": -69,
+        "top1_delta_percentage_points": -0.138,
+        "ce_delta": 0.00422983498447338
+      },
+      "test": {
+        "replay": {
+          "samples": 10000,
+          "correct": 3716,
+          "top1": 0.3716,
+          "mean_cross_entropy": 1.7617354070802098
+        },
+        "reference": {
+          "samples": 10000,
+          "correct": 3728,
+          "top1": 0.3728,
+          "mean_cross_entropy": 1.7570242571791852
+        },
+        "correct_delta": -12,
+        "top1_delta_percentage_points": -0.12,
+        "ce_delta": 0.004711149901024614
+      }
+    }
+  ],
+  "all_reference_metrics_exact": false
+}

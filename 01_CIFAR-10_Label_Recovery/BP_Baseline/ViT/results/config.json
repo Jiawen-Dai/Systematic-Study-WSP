@@ -1,0 +1,43 @@
+{
+  "data": "../../../../Shared_Data/cifar-10-batches-py",
+  "output": ".",
+  "device": "cuda:0",
+  "epochs": 200,
+  "batch_size": 128,
+  "lr": 0.0005,
+  "weight_decay": 0.03,
+  "seed": 3407,
+  "crop_flip": true,
+  "architecture": "Cifar10ViT",
+  "parameters": 26034,
+  "inference_sha256": "f6eac834c846a4bf596acbc51190b5e07ec3407abaaac48d4d816c65c7e1a66e",
+  "training_batch_md5": [
+    "c99cafc152244af753f735de768cd75f",
+    "d4bba439e000b95fd0a9bffe97cbabec",
+    "54ebc095f3ab1f0389bbae665268c751",
+    "634d18415352ddfa80567beed471001a",
+    "482c414d41f54cd18b22e5b47cb7c3cb"
+  ],
+  "initial_state_sha256": "91b9345ce90dc1e84755dab4fa48433a1a2a0692b690bc9448785b6466fb2317",
+  "initialization": "Xavier uniform, unit LayerNorm, zero bias",
+  "optimizer": "AdamW",
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "eps": 1e-08,
+  "schedule": "2.5% linear warmup, cosine to 1% of peak",
+  "augmentation": "4-pixel black pad, random 32x32 crop, horizontal flip p=0.5",
+  "smoothing": 0.0,
+  "objective": "hard-label cross-entropy",
+  "normalization": "RGB / 127.5 - 1",
+  "precision": "float32",
+  "train_samples": 50000,
+  "updates_per_epoch": 391,
+  "selection": "highest validation top1 after each epoch, earliest tie",
+  "validation_source": "official CIFAR-10 test_batch",
+  "validation_samples": 10000,
+  "final_checkpoint": "epoch200.pt",
+  "torch_version": "2.9.1+cu128",
+  "hardware": "NVIDIA H100 80GB HBM3"
+}

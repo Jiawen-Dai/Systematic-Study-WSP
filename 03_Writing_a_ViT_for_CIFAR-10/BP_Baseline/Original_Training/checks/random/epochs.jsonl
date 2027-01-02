@@ -1,0 +1,2 @@
+{"epoch": 0, "validation": {"samples": 5000, "correct": 698, "top1": 0.1396, "mean_cross_entropy": 2.5772924040823755}}
+{"epoch": 1, "train_objective": 2.0142361241022746, "lr": 5e-06, "validation": {"samples": 5000, "correct": 1651, "top1": 0.3302, "mean_cross_entropy": 1.8427184594883903}}

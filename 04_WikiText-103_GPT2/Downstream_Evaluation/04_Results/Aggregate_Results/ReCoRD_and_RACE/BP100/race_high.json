@@ -1,0 +1,38 @@
+{
+  "task": "race_high",
+  "primary_metrics": [
+    "acc"
+  ],
+  "overall": {
+    "n": 3498,
+    "metrics": {
+      "acc": 0.20440251572327045,
+      "acc_norm": 0.24585477415666096
+    }
+  },
+  "groups": {
+    "full_context": {
+      "n": 3484,
+      "metrics": {
+        "acc": 0.20407577497129736,
+        "acc_norm": 0.24569460390355913
+      }
+    },
+    "left_truncated": {
+      "n": 14,
+      "metrics": {
+        "acc": 0.2857142857142857,
+        "acc_norm": 0.2857142857142857
+      }
+    }
+  },
+  "predictions_sha256": "22d80bf6a39e0011362a1b4f91b60f9da8d9d4d6aab191748972046c84523c51",
+  "provenance": {
+    "mode": "full",
+    "name": "BP100",
+    "body_sha256": "d9916820ae979f5c9c3e19b71ea8dfd7a308e84b9df3d21d82ab559c2cb0d072",
+    "protocol_sha256": "1dc68f2af6306a3f7d5bc0281575d061d0124b666f3f3b9a43ba9fac4c452d3a",
+    "worker_sha256": "1289cbbb61e43acbe97c6adbc40129b8e1a497ff8547c28bc92565b5c552a663",
+    "kernel_sha256": "9a0e336eba698199134e4673005488abe3c4e776539d0a09ef9a1cefb2695222"
+  }
+}

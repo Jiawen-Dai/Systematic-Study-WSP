@@ -1,0 +1,216 @@
+{
+  "target_correct": 5628,
+  "test_size": 10000,
+  "selected": {
+    "epoch": 14,
+    "file": "epoch_014.pt",
+    "test": {
+      "samples": 10000,
+      "correct": 5632,
+      "top1": 0.5632,
+      "mean_cross_entropy": 1.1982549873900938
+    },
+    "sha256": "5bf45c2b57f8174de2c7164b3f1c20c49354bdb6ecd3e8f1e72978254d2e913a",
+    "gap": 4
+  },
+  "selected_train": {
+    "samples": 50000,
+    "correct": 28909,
+    "top1": 0.57818,
+    "mean_cross_entropy": 1.1680278889255733
+  },
+  "measurements": [
+    {
+      "epoch": 1,
+      "file": "epoch_001.pt",
+      "test": {
+        "samples": 10000,
+        "correct": 2480,
+        "top1": 0.248,
+        "mean_cross_entropy": 2.0405387372515706
+      },
+      "sha256": "e2240e3c03eda3ad225d4fe94cf6e274fe4c57027a584d9667c14def51889113",
+      "gap": 3148
+    },
+    {
+      "epoch": 2,
+      "file": "epoch_002.pt",
+      "test": {
+        "samples": 10000,
+        "correct": 3238,
+        "top1": 0.3238,
+        "mean_cross_entropy": 1.848036380026174
+      },
+      "sha256": "422937e7998b78c398071e6e8f63380003590c6300992e04b9dee05719cf185c",
+      "gap": 2390
+    },
+    {
+      "epoch": 3,
+      "file": "epoch_003.pt",
+      "test": {
+        "samples": 10000,
+        "correct": 3915,
+        "top1": 0.3915,
+        "mean_cross_entropy": 1.6713904982239969
+      },
+      "sha256": "8b90462f1f056ec356929fbaaaf8eef181b2fcc26c6e3944dc4ee074d1b9fbcb",
+      "gap": 1713
+    },
+    {
+      "epoch": 4,
+      "file": "epoch_004.pt",
+      "test": {
+        "samples": 10000,
+        "correct": 4169,
+        "top1": 0.4169,
+        "mean_cross_entropy": 1.5711484010169412
+      },
+      "sha256": "71a8319b4e700758d2daf3f07570566d7f78d2e3cb12e57940d33f97dd45f7f1",
+      "gap": 1459
+    },
+    {
+      "epoch": 5,
+      "file": "epoch_005.pt",
+      "test": {
+        "samples": 10000,
+        "correct": 4524,
+        "top1": 0.4524,
+        "mean_cross_entropy": 1.5169654300040187
+      },
+      "sha256": "c6ae1d04e6a3dd86c94015bc74c30ea3c90c4901e7cd7721d641eb30da08ec97",
+      "gap": 1104
+    },
+    {
+      "epoch": 6,
+      "file": "epoch_006.pt",
+      "test": {
+        "samples": 10000,
+        "correct": 4874,
+        "top1": 0.4874,
+        "mean_cross_entropy": 1.414333808551427
+      },
+      "sha256": "d24ee5570225a57fa4bb859b65152197e9b990bd2e47bd116f4b773210f00d9a",
+      "gap": 754
+    },
+    {
+      "epoch": 7,
+      "file": "epoch_007.pt",
+      "test": {
+        "samples": 10000,
+        "correct": 4990,
+        "top1": 0.499,
+        "mean_cross_entropy": 1.3814399469437817
+      },
+      "sha256": "4f7013d7750be367cbafdbec3ed44d32a34b69d0ef91d2fe480243391fd6a057",
+      "gap": 638
+    },
+    {
+      "epoch": 8,
+      "file": "epoch_008.pt",
+      "test": {
+        "samples": 10000,
+        "correct": 5093,
+        "top1": 0.5093,
+        "mean_cross_entropy": 1.3441128811955239
+      },
+      "sha256": "824096a7ec8ed64085ecdfb7f4cfcc2f7aa051ae54ca5de5ae8f8910b858dd77",
+      "gap": 535
+    },
+    {
+      "epoch": 9,
+      "file": "epoch_009.pt",
+      "test": {
+        "samples": 10000,
+        "correct": 5132,
+        "top1": 0.5132,
+        "mean_cross_entropy": 1.3333262882464756
+      },
+      "sha256": "1576e925d24a979def06b12e395aabddfe8d3ebf11d8da1bc90e54663c0badff",
+      "gap": 496
+    },
+    {
+      "epoch": 10,
+      "file": "epoch_010.pt",
+      "test": {
+        "samples": 10000,
+        "correct": 5325,
+        "top1": 0.5325,
+        "mean_cross_entropy": 1.2884720477306906
+      },
+      "sha256": "50f55c2c5a4aed8a1800eecbb80bf88a21310b0171ee52ff2df7ae68a0a68572",
+      "gap": 303
+    },
+    {
+      "epoch": 11,
+      "file": "epoch_011.pt",
+      "test": {
+        "samples": 10000,
+        "correct": 5349,
+        "top1": 0.5349,
+        "mean_cross_entropy": 1.2764370721981815
+      },
+      "sha256": "01c54906b48f903c79313208fdf9dc568c053d9a451968806e4cc36b7fb5c5d0",
+      "gap": 279
+    },
+    {
+      "epoch": 12,
+      "file": "epoch_012.pt",
+      "test": {
+        "samples": 10000,
+        "correct": 5453,
+        "top1": 0.5453,
+        "mean_cross_entropy": 1.2470069132877786
+      },
+      "sha256": "06dee398168badff7408ed5c202232d6c43e8b19b9377313b111e3dbdbc0e254",
+      "gap": 175
+    },
+    {
+      "epoch": 13,
+      "file": "epoch_013.pt",
+      "test": {
+        "samples": 10000,
+        "correct": 5587,
+        "top1": 0.5587,
+        "mean_cross_entropy": 1.2069982497204006
+      },
+      "sha256": "7b69b97124fd07d1412f33690b1bb866514c6019184f040c56f96ada8fa8e093",
+      "gap": 41
+    },
+    {
+      "epoch": 14,
+      "file": "epoch_014.pt",
+      "test": {
+        "samples": 10000,
+        "correct": 5632,
+        "top1": 0.5632,
+        "mean_cross_entropy": 1.1982549873900938
+      },
+      "sha256": "5bf45c2b57f8174de2c7164b3f1c20c49354bdb6ecd3e8f1e72978254d2e913a",
+      "gap": 4
+    },
+    {
+      "epoch": 15,
+      "file": "epoch_015.pt",
+      "test": {
+        "samples": 10000,
+        "correct": 5450,
+        "top1": 0.545,
+        "mean_cross_entropy": 1.2405820070576175
+      },
+      "sha256": "0df993d43dd99d1b8ca3e4ef3b42f1d7af7d889ef64e6408eb59dfe76b388c3b",
+      "gap": 178
+    },
+    {
+      "epoch": 16,
+      "file": "epoch_016.pt",
+      "test": {
+        "samples": 10000,
+        "correct": 5670,
+        "top1": 0.567,
+        "mean_cross_entropy": 1.1956069894076626
+      },
+      "sha256": "88cf2f421f087d3f1366a397a1a2080c82ee6629a1889a63418376d06946c1f0",
+      "gap": 42
+    }
+  ]
+}

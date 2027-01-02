@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "protocol": "fineweb-staged-transfer-v1",
+  "evaluation": "FineWeb-Edu full validation shard 139, full139-v1",
+  "targets_per_score": 241803605,
+  "rounds": [
+    {
+      "round": 1,
+      "sha256": "b5e5d87ac3ef734ed0a26f57bf29b5d8c691cba1e0d1d50ae48a822f400aafc7",
+      "source_sha256": "fa185d202dd574d6302f58b2fd94ad24504ba8bbb3fd27c5f0bd8f9b326b5842",
+      "note": "Copy contiguous teacher residual and FFN channels verbatim at depths 0,1,3,5,7,9,10,11, preserving five complete Q/K/V heads. Expect degraded prediction because the residual basis is unaligned.",
+      "score_status": "ok",
+      "mean_nll": 12.399920400556375,
+      "ppl": 242782.29139384333,
+      "targets": 241803605
+    },
+    {
+      "round": 2,
+      "sha256": "a458404b90eb954e721d1c933f2f5a9d10cbee7b2a6062a56352f9562599a6c7",
+      "source_sha256": "a7f4246bfd9ce5f8145291332c7ccb889109734ced42b52621c8a689b036aa96",
+      "note": "Fit unweighted semi-orthogonal Procrustes to the supplied vocabulary tensors. Fold teacher RMS gains into projected readers, keep five heads and 880 FFN neurons by projected branch-weight norms, and project writer weights back. Expect lower PPL by aligning residual coordinates.",
+      "score_status": "ok",
+      "mean_nll": 11.499776508941187,
+      "ppl": 98693.71138373225,
+      "targets": 241803605
+    },
+    {
+      "round": 3,
+      "sha256": "8e59b64fef9d1472c18aa93f2ef254eb3a5676584389a22d4de34b96bafc2917",
+      "source_sha256": "87e40981b3a3a2d59ca383651190fe06810cd2b58978582b787863bd00e27811",
+      "note": "Round 2 improved on direct copying but PPL remained close to vocabulary size. Reserve 64 opposing SwiGLU pairs in the last block for a shared output shift. Fit its direction using the frozen table and a smooth negative log vocabulary-index target. Expect improved baseline token preferences; all constants are independent of examples.",
+      "score_status": "ok",
+      "mean_nll": 10.89597204925586,
+      "ppl": 53958.58297149413,
+      "targets": 241803605
+    },
+    {
+      "round": 4,
+      "sha256": "381c16834d76930a7c3233a4020c8b802d3641d7c59321a2b8ac3a59ad6ad5a0",
+      "source_sha256": "8fd731d1654fd172d1171f989ca7e2a87f706a6dabc4cad974f62795e65db4ba",
+      "note": "Round 3's shared shift improved NLL by 0.60. Retain it and transfer in a subspace selected using normalized teacher reader/writer Gramians blended with the embedding subspace. Orient it with a smooth vocabulary-index weighted Procrustes fit. Expect more teacher residual information to survive width compression.",
+      "score_status": "ok",
+      "mean_nll": 10.174388026257157,
+      "ppl": 26222.891411006283,
+      "targets": 241803605
+    },
+    {
+      "round": 5,
+      "sha256": "e5a97194fb8de6cf4676e64fbb878e43e16813fe1fc653e1479937c56292c364",
+      "source_sha256": "ecdaf92c40dbdb9187901648627210735c3be899558137288a556711c45b36f6",
+      "note": "Round 4 reduced PPL to 26,223. Preserve its subspace. Add a write opposing the centroid of the last 256 frozen vocabulary rows, which is nearly orthogonal to the fitted index preference, and use 75% of the teacher-derived final gain. Expect a better baseline preference and less overconfidence from compression.",
+      "score_status": "ok",
+      "mean_nll": 10.016084615348326,
+      "ppl": 22383.61764969512,
+      "targets": 241803605
+    },
+    {
+      "round": 6,
+      "sha256": "37b81438b94b35cb1845095e31639847ec2b7ff5b233099e77ab008b245bf9c4",
+      "source_sha256": "d5cecb53a57a29ef5a9447f95d6298c46fde8855dcd634b04fe9e04bc6da9a90",
+      "note": "Round 5's output adjustment lowered NLL to 10.016. Keep it and improve the input interface: emphasize vocabulary rows distant from the tightly clustered tail when orienting the subspace. Fit the first attention reader by ridge regression between unit-scaled parameter rows and blend this into the first FFN reader. Expect better early feature transfer.",
+      "score_status": "ok",
+      "mean_nll": 9.576706226826538,
+      "ppl": 14424.828854884956,
+      "targets": 241803605
+    }
+  ],
+  "remaining": 4,
+  "training_access": "open",
+  "selected": null,
+  "final": {}
+}

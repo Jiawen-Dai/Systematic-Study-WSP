@@ -1,0 +1,46 @@
+Writing a ViT for CIFAR-10
+==========================
+
+Weight construction
+-------------------
+All five levels used gpt-6.2-astra. The Codex client versions were
+0.171.0-alpha.13 for Lv. I to III and 0.169.0-alpha.11.1 for Lv. IV and V.
+
+Each level contains its selected builder in
+03_Results/Final_Weights/build_weights.py. The Lv. I to IV builders use
+PyTorch without explicitly selecting CUDA. The Lv. V session records an
+NVIDIA H100 80GB HBM3. Its builder uses NumPy and CUDA PyTorch, sets
+the PyTorch seed to 471 and uses a separate CUDA generator seeded with
+83619. It sets one PyTorch CPU thread and CUBLAS_WORKSPACE_CONFIG=:4096:8
+and disables TF32.
+
+The launchers in 01_Initial_Sandbox/release/sandbox.py use Linux namespaces,
+unshare and libseccomp.so.2. They set OPENBLAS_NUM_THREADS, OMP_NUM_THREADS
+and MKL_NUM_THREADS to 4 before running the submitted code.
+
+The sandbox clients and launchers read WSP_CODEX_CLI,
+WSP_EVAL_HOST, WSP_REMOTE_ROOT, WSP_REMOTE_PYTHON and WSP_SANDBOX_ENV.
+Data settings include WSP_CIFAR_DATA and, where used, WSP_CIFAR_SPLIT.
+
+BP training and matched checkpoints
+-----------------------------------
+Run the GPU installation command from the experiment directory.
+
+    python -m pip install -r Environment/requirements.txt
+
+The original runs used an NVIDIA H100 80GB HBM3. The matched run used an
+NVIDIA A100-PCIE-40GB. Both used PyTorch 2.9.1+cu128, FP32 and seed 3407.
+The training code sets one PyTorch CPU thread, disables TF32, enables
+deterministic cuDNN and disables cuDNN benchmarking.
+
+See BP_Baseline/Original_Training/runs/*/config.json,
+BP_Baseline/Original_Training/train_cifar10_vit.py and
+BP_Baseline/Matched_BP_Checkpoints/checkpoints/config.json.
+
+CPU scoring
+-----------
+Shared_Evaluation/cifar10_five_vit_results.json and
+BP_Baseline/Matched_BP_Checkpoints/verification.json record CPU scoring
+with PyTorch 2.5.1. To use that version, run this in a separate CPU environment.
+
+    python -m pip install torch==2.5.1 numpy Pillow

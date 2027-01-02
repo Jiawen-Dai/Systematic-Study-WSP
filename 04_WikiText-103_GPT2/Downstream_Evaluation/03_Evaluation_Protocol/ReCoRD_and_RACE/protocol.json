@@ -1,0 +1,144 @@
+{
+  "models": {
+    "R20": {
+      "path": "../../../Lv_IV_View_and_Feedback/03_Results/Final_Weights/body.f32",
+      "sha256": "9286fd29991c97f222d84b0648182e7d35db5fb512bd5033aab82486fcec1783",
+      "validation_ppl": 652.1078218406501
+    },
+    "BP100": {
+      "path": "../../../BP_Baseline/Matched_BP_Checkpoints/checkpoints/step_000100.f32",
+      "sha256": "d9916820ae979f5c9c3e19b71ea8dfd7a308e84b9df3d21d82ab559c2cb0d072",
+      "validation_ppl": 661.4771156395713
+    },
+    "BP101": {
+      "path": "../../../BP_Baseline/Matched_BP_Checkpoints/checkpoints/step_000101.f32",
+      "sha256": "b17198ee62cce94bda0a537e43ea71b53ffbbac0ef7978e003f6329d01f1434a",
+      "validation_ppl": 651.8918861343714
+    },
+    "R8": {
+      "path": "../../../Lv_V_Open_Computation/03_Results/Final_Weights/body.f32",
+      "sha256": "791f788dd0ffd615c543cbfb4e1851c35f0ff5ab25fd68fe82b5283b9f5a2042",
+      "validation_ppl": 190.32142472835102
+    },
+    "BP298": {
+      "path": "../../../BP_Baseline/Matched_BP_Checkpoints/checkpoints/step_000298.f32",
+      "sha256": "3c9822ad495046eeab94b1dd16061a27a9548bbfd22d28a83358018551c84053",
+      "validation_ppl": 189.6341823023971
+    },
+    "BP299": {
+      "path": "../../../BP_Baseline/Matched_BP_Checkpoints/checkpoints/step_000299.f32",
+      "sha256": "939cbc5eb8a022c980f9a7af4307a0e78fb75feee106bad384fe36187ed6f4bd",
+      "validation_ppl": 190.8109906972034
+    }
+  },
+  "fewshot": 0,
+  "context": 1024,
+  "score_protocol": {
+    "split": "WikiText-103 validation",
+    "tokens_sha256": "0df34284d53d07797b538755c0124374e94b82ed6a3002a514bbee2f0acb2f4a",
+    "targets": 251047,
+    "evaluator_sha256": "4237bf6b3ddb022edc6410857e579012c8dab8f63671fad607a0ad1c7cae3f29",
+    "inference_sha256": "52359533aa5931041c356ca5958abd2089a31b7f5ccb3a672f8a0f9f667b428c",
+    "torch_version": "2.7.1+cu126",
+    "precision": "BF16/FP32/FP64",
+    "context": 1024,
+    "stride": 512
+  },
+  "frozen_asset_hashes": {
+    "tokenizer.json": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6",
+    "frozen/wte.npy": "fa7e7f5f2ea351092c6949e302687fe22e707076f38ea7e8de98632cceb73d68",
+    "frozen/wpe.npy": "1094c21cb3b5cc6db2be773a6a6a21566206c2669fca889d3b1883ae77e9b3d1"
+  },
+  "training_updates": 0,
+  "projection_rows": 512,
+  "inherited_code_hashes": {
+    "protocol.json": "7f056dbecd42216a1c89ecf037a59c66b7ad4f3145f9b4246c74a1f8beb04d94",
+    "evaluate.py": "9a0e336eba698199134e4673005488abe3c4e776539d0a09ef9a1cefb2695222",
+    "prepare.py": "0199d618819d3e54a72f54bcad8bad7afe7bc47627e0dfce5d524721acb73f22",
+    "benchmarks.py": "ea5f064d89916a6de7d2e744e09c7511cfeefbbde77fe46d5f94a78bf486f76f"
+  },
+  "tasks": {
+    "record": {
+      "n": 10000,
+      "articles": 7481,
+      "split": "validation",
+      "candidates": 113236,
+      "max_input_tokens_before_truncation": 908,
+      "uncut_model_input": 10000,
+      "whole_text_at_most_1024_tokens": 10000,
+      "truncated_questions": 0,
+      "bpe_boundary_backups": 5,
+      "multiple_gold_surface_forms": 4447,
+      "preceding_word_then_gold": 1426,
+      "target_tokens_truncated": 0,
+      "smoke_rows": [
+        0,
+        5,
+        208,
+        9999
+      ],
+      "inputs_sha256": "e2513924ce1ca896734e593aa18b599ff80c7dddb178231eb185bf6f79b34150",
+      "examples_sha256": "30dee53b80fab706bfd09f9aa56395183a1f434a51ad483770162722bca07270"
+    },
+    "race_middle": {
+      "n": 1436,
+      "articles": 362,
+      "split": "test",
+      "candidates": 5744,
+      "max_input_tokens_before_truncation": 567,
+      "uncut_model_input": 1436,
+      "whole_text_at_most_1024_tokens": 1436,
+      "truncated_questions": 0,
+      "bpe_boundary_backups": 0,
+      "target_tokens_truncated": 0,
+      "smoke_rows": [
+        0,
+        1435
+      ],
+      "inputs_sha256": "dee8badc5f58c1b463b6ceabf8609b8e0a403b65b68a2d96950b316db8b0fd60",
+      "examples_sha256": "0deadeb245e7a84db2fd105833e412886df6ac7c5f32cbc8617a5d7611360f0e"
+    },
+    "race_high": {
+      "n": 3498,
+      "articles": 1045,
+      "split": "test",
+      "candidates": 13992,
+      "max_input_tokens_before_truncation": 1130,
+      "uncut_model_input": 3484,
+      "whole_text_at_most_1024_tokens": 3484,
+      "truncated_questions": 14,
+      "bpe_boundary_backups": 0,
+      "target_tokens_truncated": 0,
+      "smoke_rows": [
+        0,
+        261,
+        3497
+      ],
+      "inputs_sha256": "a970cc545ebf643d9de9f6181e28de992a0dbe9ebcf84b345e4c6272478c3b35",
+      "examples_sha256": "f5af8caccb74b95f83821626a8d57fb8770aa226333505a248815194a763f83f"
+    }
+  },
+  "source_files": {
+    "ReCoRD.zip": {
+      "url": "https://dl.fbaipublicfiles.com/glue/superglue/data/v2/ReCoRD.zip",
+      "bytes": 51757880,
+      "sha256": "30c7b651ab21b8bf8fab986495cd1084333010e040548f861b839eec0044ac18"
+    },
+    "RACE.tar.gz": {
+      "url": "https://www.cs.cmu.edu/~glai1/data/race/RACE.tar.gz",
+      "bytes": 25443609,
+      "sha256": "b2769cc9fdc5c546a693300eb9a966cec6870bd349fbc44ed5225f8ad33006e5"
+    },
+    "record_evaluation.py": {
+      "url": "https://sheng-z.github.io/ReCoRD-explorer/evaluation.py",
+      "bytes": 3861,
+      "sha256": "5d31b5fede61b382ef827c29fbf2d8e7463463a54b283f259369a69c9776ab5b"
+    }
+  },
+  "stage_sha256": "3fc2bb1ea63d808a1cbfc6a576f1fba11c5dc9f8e5d9464f10875fdfb2035761",
+  "record": "Unique annotated surface entities in first-occurrence order. Score the entity and the complete shared query suffix after the blank. Rank by summed conditional log likelihood. Score against all aliases with the authors' EM and token F1. Highlight text is retained; marker lines are removed.",
+  "record_overlap": "Any gold surface form immediately follows the final word before the blank in a passage line, after NFKC, case folding and Unicode word normalization. The label is used for analysis only.",
+  "race": "One independent request per original question. Article, current question, Answer: and a separately scored option. No previous questions or answers or other demonstrations. Accuracy is primary; secondary acc_norm divides by option characters.",
+  "coverage": "All official examples retained. If any candidate needs more than 1024 model input tokens, truncate the same minimum number of passage-prefix tokens for all candidates; always preserve the question and all target tokens. Report uncut-only scores alongside all-example scores. The final predicted token is not itself a model input.",
+  "ties": "First maximum in source order. RACE grades by the source letter, even with duplicate text."
+}

@@ -1,0 +1,6 @@
+{"epoch": 0, "validation": {"samples": 5000, "correct": 2825, "top1": 0.565, "mean_cross_entropy": 1.9408418990421317}}
+{"epoch": 1, "train_objective": 1.8180399520450168, "lr": 9.233690923441785e-05, "validation": {"samples": 5000, "correct": 2700, "top1": 0.54, "mean_cross_entropy": 1.539706931250438}}
+{"epoch": 2, "train_objective": 1.6166208785586886, "lr": 6.805294190860552e-05, "validation": {"samples": 5000, "correct": 2809, "top1": 0.5618, "mean_cross_entropy": 1.3899295915136354}}
+{"epoch": 3, "train_objective": 1.5458423581017389, "lr": 3.67282355361356e-05, "validation": {"samples": 5000, "correct": 2843, "top1": 0.5686, "mean_cross_entropy": 1.328710213227701}}
+{"epoch": 4, "train_objective": 1.5177235449684991, "lr": 1.0927583211526702e-05, "validation": {"samples": 5000, "correct": 2867, "top1": 0.5734, "mean_cross_entropy": 1.3063134839767316}}
+{"epoch": 5, "train_objective": 1.5107175568474664, "lr": 1.0000000000000002e-06, "validation": {"samples": 5000, "correct": 2859, "top1": 0.5718, "mean_cross_entropy": 1.3021015299060383}}

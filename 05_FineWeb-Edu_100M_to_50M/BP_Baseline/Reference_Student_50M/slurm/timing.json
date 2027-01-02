@@ -1,0 +1,6 @@
+{
+  "target": "50M reference student",
+  "slurm_elapsed": "00:59:55",
+  "gpus": 4,
+  "gpu_hours": 3.9944444444
+}

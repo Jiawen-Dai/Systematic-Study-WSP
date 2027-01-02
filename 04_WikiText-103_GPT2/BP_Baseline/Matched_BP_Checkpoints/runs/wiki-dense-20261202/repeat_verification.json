@@ -1,0 +1,69 @@
+{
+  "score_protocol": {
+    "split": "WikiText-103 validation",
+    "tokens_sha256": "0df34284d53d07797b538755c0124374e94b82ed6a3002a514bbee2f0acb2f4a",
+    "targets": 251047,
+    "evaluator_sha256": "4237bf6b3ddb022edc6410857e579012c8dab8f63671fad607a0ad1c7cae3f29",
+    "inference_sha256": "52359533aa5931041c356ca5958abd2089a31b7f5ccb3a672f8a0f9f667b428c",
+    "torch_version": "2.7.1+cu126",
+    "precision": "BF16/FP32/FP64",
+    "context": 1024,
+    "stride": 512
+  },
+  "fresh_process": true,
+  "close_crossing_rechecked": [
+    298,
+    299
+  ],
+  "measurements": {
+    "Lv-IV-R20": {
+      "model_sha256": "9286fd29991c97f222d84b0648182e7d35db5fb512bd5033aab82486fcec1783",
+      "original_ppl": 652.1078218406501,
+      "repeat_ppl": 652.1078218406501,
+      "delta_ppl": 0.0
+    },
+    "Lv-V-R8": {
+      "model_sha256": "791f788dd0ffd615c543cbfb4e1851c35f0ff5ab25fd68fe82b5283b9f5a2042",
+      "original_ppl": 190.32142472835102,
+      "repeat_ppl": 190.32142472835102,
+      "delta_ppl": 0.0
+    },
+    "step_000100": {
+      "model_sha256": "d9916820ae979f5c9c3e19b71ea8dfd7a308e84b9df3d21d82ab559c2cb0d072",
+      "original_ppl": 661.4771156395713,
+      "repeat_ppl": 661.4771156395713,
+      "delta_ppl": 0.0
+    },
+    "step_000101": {
+      "model_sha256": "b17198ee62cce94bda0a537e43ea71b53ffbbac0ef7978e003f6329d01f1434a",
+      "original_ppl": 651.8918861343714,
+      "repeat_ppl": 651.8918861343714,
+      "delta_ppl": 0.0
+    },
+    "step_000297": {
+      "model_sha256": "c5a09a0d27e1f5ee4345a6e1e6382b6883ff14eb6760963711ecc7b344019762",
+      "original_ppl": 191.38216979104817,
+      "repeat_ppl": 191.38216979104817,
+      "delta_ppl": 0.0
+    },
+    "step_000298": {
+      "model_sha256": "3c9822ad495046eeab94b1dd16061a27a9548bbfd22d28a83358018551c84053",
+      "original_ppl": 189.6341823023971,
+      "repeat_ppl": 189.6341823023971,
+      "delta_ppl": 0.0
+    },
+    "step_000299": {
+      "model_sha256": "939cbc5eb8a022c980f9a7af4307a0e78fb75feee106bad384fe36187ed6f4bd",
+      "original_ppl": 190.8109906972034,
+      "repeat_ppl": 190.8109906972034,
+      "delta_ppl": 0.0
+    },
+    "step_000300": {
+      "model_sha256": "755603e82490860b19f57e04393746814ee14e4c74ad99993642c3f8f6c4e4e9",
+      "original_ppl": 189.61878605510603,
+      "repeat_ppl": 189.61878605510603,
+      "delta_ppl": 0.0
+    }
+  },
+  "all_scores_identical": true
+}

@@ -1,0 +1,422 @@
+{
+  "matches": {
+    "Lv-IV-R20": {
+      "written": {
+        "model_sha256": "9286fd29991c97f222d84b0648182e7d35db5fb512bd5033aab82486fcec1783",
+        "protocol": {
+          "split": "WikiText-103 validation",
+          "tokens_sha256": "0df34284d53d07797b538755c0124374e94b82ed6a3002a514bbee2f0acb2f4a",
+          "targets": 251047,
+          "evaluator_sha256": "4237bf6b3ddb022edc6410857e579012c8dab8f63671fad607a0ad1c7cae3f29",
+          "inference_sha256": "52359533aa5931041c356ca5958abd2089a31b7f5ccb3a672f8a0f9f667b428c",
+          "torch_version": "2.7.1+cu126",
+          "precision": "BF16/FP32/FP64",
+          "context": 1024,
+          "stride": 512
+        },
+        "checkpoint": "../../../../Lv_IV_View_and_Feedback/03_Results/Final_Weights/body.f32",
+        "ppl": 652.1078218406501,
+        "mean_nll": 6.480209919175632,
+        "targets": 251047
+      },
+      "closest": {
+        "step": 100,
+        "checkpoint": "../../runs/wiki/train/step_000100.f32",
+        "model_sha256": "e9f7e71e5330483535df030279cf72435168b8e5afa3600c1e8b30091ce7a741",
+        "ppl": 658.5617426646476,
+        "delta_nll": 0.009848360200949813,
+        "relative_ppl_gap_pct": 0.989701489207806
+      },
+      "ranked": [
+        {
+          "step": 100,
+          "checkpoint": "../../runs/wiki/train/step_000100.f32",
+          "model_sha256": "e9f7e71e5330483535df030279cf72435168b8e5afa3600c1e8b30091ce7a741",
+          "ppl": 658.5617426646476,
+          "delta_nll": 0.009848360200949813,
+          "relative_ppl_gap_pct": 0.989701489207806
+        },
+        {
+          "step": 103,
+          "checkpoint": "../../runs/wiki/train/step_000103.f32",
+          "model_sha256": "8f8b179494e8df02ae3174c254a9c5dcb9da9c56bbbee117625b8c95bb064ea8",
+          "ppl": 625.1170216686617,
+          "delta_nll": -0.04227105229559491,
+          "relative_ppl_gap_pct": -4.139008806213019
+        },
+        {
+          "step": 104,
+          "checkpoint": "../../runs/wiki/train/step_000104.f32",
+          "model_sha256": "e286d76a8bc7453b01d09ea6fa0bd9e01dff9a0dfe6f48e48486957e348b1349",
+          "ppl": 618.9941132568144,
+          "delta_nll": -0.052114156622178776,
+          "relative_ppl_gap_pct": -5.07794991484205
+        },
+        {
+          "step": 105,
+          "checkpoint": "../../runs/wiki/train/step_000105.f32",
+          "model_sha256": "bc2f11a0a38f4933e05f80a44db355f37838cade58f16af578a2f4b076353262",
+          "ppl": 617.0691389689466,
+          "delta_nll": -0.05522884487236013,
+          "relative_ppl_gap_pct": -5.373142553757859
+        },
+        {
+          "step": 106,
+          "checkpoint": "../../runs/wiki/train/step_000106.f32",
+          "model_sha256": "63918a4fe9b1c068dc0b908c554a3b74c1b1158bd77762ee5a91471028249b56",
+          "ppl": 611.2032838410994,
+          "delta_nll": -0.06478030856108674,
+          "relative_ppl_gap_pct": -6.272664830808639
+        },
+        {
+          "step": 107,
+          "checkpoint": "../../runs/wiki/train/step_000107.f32",
+          "model_sha256": "718f6ea4a33d76cc7c6e235e1ca6c37f381758f7b72e523af96930819680b0a2",
+          "ppl": 597.7268346171347,
+          "delta_nll": -0.08707606788823252,
+          "relative_ppl_gap_pct": -8.339263140567565
+        },
+        {
+          "step": 95,
+          "checkpoint": "../../runs/wiki/train/step_000095.f32",
+          "model_sha256": "5ac64958034c90effcb23db92661f6a67f7b9518c4c454ac5485aa6a034ba790",
+          "ppl": 728.1005481151312,
+          "delta_nll": 0.11022923502674331,
+          "relative_ppl_gap_pct": 11.653398982392638
+        },
+        {
+          "step": 108,
+          "checkpoint": "../../runs/wiki/train/step_000108.f32",
+          "model_sha256": "76d3a98aaab069ee76314b6a540e897eea1b3dc97bd94fe7bfb2aae1145b79bc",
+          "ppl": 581.16634563145,
+          "delta_nll": -0.11517289412603748,
+          "relative_ppl_gap_pct": -10.878795474183944
+        },
+        {
+          "step": 109,
+          "checkpoint": "../../runs/wiki/train/step_000109.f32",
+          "model_sha256": "b88db7964c488399972664a5240e6fd14f91d5f278a93c606cd221e7e87be4c8",
+          "ppl": 571.5266167646449,
+          "delta_nll": -0.13189886350884006,
+          "relative_ppl_gap_pct": -12.357037038530738
+        },
+        {
+          "step": 110,
+          "checkpoint": "../../runs/wiki/train/step_000110.f32",
+          "model_sha256": "adff0a8f8669701b53ff222d34cb19d88914953aed49ec6ddb0321938531394b",
+          "ppl": 563.542228445276,
+          "delta_nll": -0.1459676489379227,
+          "relative_ppl_gap_pct": -13.581433994364211
+        },
+        {
+          "step": 111,
+          "checkpoint": "../../runs/wiki/train/step_000111.f32",
+          "model_sha256": "eff2655695894665498c9d8476a3ac4b8c4fe160286406d855ab24498ea07dc3",
+          "ppl": 558.5188317652487,
+          "delta_nll": -0.15492158276527235,
+          "relative_ppl_gap_pct": -14.351766217315964
+        },
+        {
+          "step": 115,
+          "checkpoint": "../../runs/wiki/train/step_000115.f32",
+          "model_sha256": "984870dc37675a01a883478bbf09aee14ab45adc69675e324f3420e4e5e7ee11",
+          "ppl": 541.349976369697,
+          "delta_nll": -0.1861439430694194,
+          "relative_ppl_gap_pct": -16.98459085467282
+        },
+        {
+          "step": 90,
+          "checkpoint": "../../runs/wiki/train/step_000090.f32",
+          "model_sha256": "aa2c4ad0f33e7e02049e090876b6ea00b33802b75d33d053deb46cb55969f7e5",
+          "ppl": 794.6807233025978,
+          "delta_nll": 0.19773050890476718,
+          "relative_ppl_gap_pct": 21.86339385709546
+        },
+        {
+          "step": 120,
+          "checkpoint": "../../runs/wiki/train/step_000120.f32",
+          "model_sha256": "0b5fb12dc32bdb80c71796e61013e658b13129dc2d3ee1fd0a812ede6b2e5103",
+          "ppl": 495.1755747458137,
+          "delta_nll": -0.27529752304066957,
+          "relative_ppl_gap_pct": -24.06538333674282
+        },
+        {
+          "step": 125,
+          "checkpoint": "../../runs/wiki/train/step_000125.f32",
+          "model_sha256": "6b47408431f3c1a39b83a96362476596cc37b8e45b5abe41ea561cb0ab076cf6",
+          "ppl": 481.94761920101035,
+          "delta_nll": -0.302374484887288,
+          "relative_ppl_gap_pct": -26.093875420684697
+        },
+        {
+          "step": 85,
+          "checkpoint": "../../runs/wiki/train/step_000085.f32",
+          "model_sha256": "9ef1a5b2743ad9f773caa8fd988997d477d178c4185a82ff7f91eaea7241b75c",
+          "ppl": 899.6135871082975,
+          "delta_nll": 0.3217554042951356,
+          "relative_ppl_gap_pct": 37.95473033416983
+        },
+        {
+          "step": 130,
+          "checkpoint": "../../runs/wiki/train/step_000130.f32",
+          "model_sha256": "7ecf3d354ca0ae44f5f9c77ffb6b5920fe87aafc49d7564b5a7ae61a5e1a7d1e",
+          "ppl": 464.90841937568865,
+          "delta_nll": -0.33836948056416105,
+          "relative_ppl_gap_pct": -28.70681752237987
+        }
+      ],
+      "bracketed": true
+    },
+    "Lv-V-R8": {
+      "written": {
+        "model_sha256": "791f788dd0ffd615c543cbfb4e1851c35f0ff5ab25fd68fe82b5283b9f5a2042",
+        "protocol": {
+          "split": "WikiText-103 validation",
+          "tokens_sha256": "0df34284d53d07797b538755c0124374e94b82ed6a3002a514bbee2f0acb2f4a",
+          "targets": 251047,
+          "evaluator_sha256": "4237bf6b3ddb022edc6410857e579012c8dab8f63671fad607a0ad1c7cae3f29",
+          "inference_sha256": "52359533aa5931041c356ca5958abd2089a31b7f5ccb3a672f8a0f9f667b428c",
+          "torch_version": "2.7.1+cu126",
+          "precision": "BF16/FP32/FP64",
+          "context": 1024,
+          "stride": 512
+        },
+        "checkpoint": "../../../../Lv_V_Open_Computation/03_Results/Final_Weights/body.f32",
+        "ppl": 190.32142472835102,
+        "mean_nll": 5.2487143519290145,
+        "targets": 251047
+      },
+      "closest": {
+        "step": 295,
+        "checkpoint": "../../runs/wiki/train/step_000295.f32",
+        "model_sha256": "35f858492896705c43969a7dba7e6ffe284e0a555af32a0931006af3f85e4c6d",
+        "ppl": 192.30732519722903,
+        "delta_nll": 0.010380392489509838,
+        "relative_ppl_gap_pct": 1.043445566736656
+      },
+      "ranked": [
+        {
+          "step": 295,
+          "checkpoint": "../../runs/wiki/train/step_000295.f32",
+          "model_sha256": "35f858492896705c43969a7dba7e6ffe284e0a555af32a0931006af3f85e4c6d",
+          "ppl": 192.30732519722903,
+          "delta_nll": 0.010380392489509838,
+          "relative_ppl_gap_pct": 1.043445566736656
+        },
+        {
+          "step": 300,
+          "checkpoint": "../../runs/wiki/train/step_000300.f32",
+          "model_sha256": "e74d2d8c095195d78ca5489b98d2720b51358a49325c98d74667c28aa24053b1",
+          "ppl": 187.11826825491238,
+          "delta_nll": -0.016973484425969687,
+          "relative_ppl_gap_pct": -1.6830246400322824
+        },
+        {
+          "step": 290,
+          "checkpoint": "../../runs/wiki/train/step_000290.f32",
+          "model_sha256": "d5124ff8c38fffb079b9d2f5e1c3718ed29b8147c4644a85471e153d838dd7ac",
+          "ppl": 196.52861377261348,
+          "delta_nll": 0.03209368594257889,
+          "relative_ppl_gap_pct": 3.2614242212205324
+        },
+        {
+          "step": 305,
+          "checkpoint": "../../runs/wiki/train/step_000305.f32",
+          "model_sha256": "4ab2c32ce13f09ab0b820dc5ac870c18446f5b344245af3dcfd16bec9026fd85",
+          "ppl": 184.20205819699615,
+          "delta_nll": -0.03268105446232816,
+          "relative_ppl_gap_pct": -3.215279908759172
+        },
+        {
+          "step": 304,
+          "checkpoint": "../../runs/wiki/train/step_000304.f32",
+          "model_sha256": "cace791143caa3d0e296272b99cebdd3788a6877cc364a2e43263d35dac04e7d",
+          "ppl": 184.0077366623661,
+          "delta_nll": -0.03373654812590576,
+          "relative_ppl_gap_pct": -3.317381674184361
+        },
+        {
+          "step": 306,
+          "checkpoint": "../../runs/wiki/train/step_000306.f32",
+          "model_sha256": "55b78206a31f27dd098e4b51372584fcc21d4063d4ca41785e75fd9a503ef3c8",
+          "ppl": 183.30485229630008,
+          "delta_nll": -0.037563725549931704,
+          "relative_ppl_gap_pct": -3.6866960417440198
+        },
+        {
+          "step": 307,
+          "checkpoint": "../../runs/wiki/train/step_000307.f32",
+          "model_sha256": "3203b157b0ec376efe0eaa718e92c369b380f6d19ac35e8d9b7c7b2924ab1e31",
+          "ppl": 182.13509406262517,
+          "delta_nll": -0.043965665132740916,
+          "relative_ppl_gap_pct": -4.301318507577556
+        },
+        {
+          "step": 309,
+          "checkpoint": "../../runs/wiki/train/step_000309.f32",
+          "model_sha256": "c6a97b25b0159daeb4086290245d509cb33e7fd0e370ef5c2f763bb214ec4096",
+          "ppl": 181.8983527648841,
+          "delta_nll": -0.0452663221640055,
+          "relative_ppl_gap_pct": -4.425708758480196
+        },
+        {
+          "step": 310,
+          "checkpoint": "../../runs/wiki/train/step_000310.f32",
+          "model_sha256": "9888cd8badeb0dcb0e71a9a2d48c5a9caeab60da4f80ff638df0078ab3009b77",
+          "ppl": 180.26211947165538,
+          "delta_nll": -0.05430234101091802,
+          "relative_ppl_gap_pct": -5.285429778099582
+        },
+        {
+          "step": 308,
+          "checkpoint": "../../runs/wiki/train/step_000308.f32",
+          "model_sha256": "fec8339da0c4af53dc161b2eb512a6bc31a92bb813770b2122e0c5ab70c64309",
+          "ppl": 180.2084668961872,
+          "delta_nll": -0.054600021753222094,
+          "relative_ppl_gap_pct": -5.313620285576482
+        },
+        {
+          "step": 285,
+          "checkpoint": "../../runs/wiki/train/step_000285.f32",
+          "model_sha256": "bd99a1db5a2090e1fa3f2fadfcf59f98e79f97c089ff03e1a7c3be40142ac62d",
+          "ppl": 201.35805455954278,
+          "delta_nll": 0.05637033734731478,
+          "relative_ppl_gap_pct": 5.798942419091557
+        },
+        {
+          "step": 311,
+          "checkpoint": "../../runs/wiki/train/step_000311.f32",
+          "model_sha256": "2aa0c803f10c622bcfdf195e965a8ff2193a3fe3922f16498947f905189dc8f0",
+          "ppl": 179.5990766728482,
+          "delta_nll": -0.057987337093906355,
+          "relative_ppl_gap_pct": -5.633810313687482
+        },
+        {
+          "step": 312,
+          "checkpoint": "../../runs/wiki/train/step_000312.f32",
+          "model_sha256": "e4cd5fc11b5187637e4dbf27f623bff1a829a3957483e5f2c19eecd2e484a1e0",
+          "ppl": 178.48371301822957,
+          "delta_nll": -0.0642169984676233,
+          "relative_ppl_gap_pct": -6.2198524033842295
+        },
+        {
+          "step": 280,
+          "checkpoint": "../../runs/wiki/train/step_000280.f32",
+          "model_sha256": "46df81c685511ecd1bc95fd1bd9b70cb056cb5aac302c32f743e5d712d3fd880",
+          "ppl": 204.0367472074464,
+          "delta_nll": 0.06958575906296982,
+          "relative_ppl_gap_pct": 7.206399646635431
+        },
+        {
+          "step": 315,
+          "checkpoint": "../../runs/wiki/train/step_000315.f32",
+          "model_sha256": "16ca95970fa94b2e98792ac46113ca6d07d7e2b88431006ffbd8812ad38263bc",
+          "ppl": 175.6301116496292,
+          "delta_nll": -0.0803342067862447,
+          "relative_ppl_gap_pct": -7.7192113813202905
+        },
+        {
+          "step": 275,
+          "checkpoint": "../../runs/wiki/train/step_000275.f32",
+          "model_sha256": "49c977fdca46f11303185091325242d3e665efef2bb905a7a8883c186302390c",
+          "ppl": 209.9516982473662,
+          "delta_nll": 0.09816314398660264,
+          "relative_ppl_gap_pct": 10.314274153334967
+        },
+        {
+          "step": 320,
+          "checkpoint": "../../runs/wiki/train/step_000320.f32",
+          "model_sha256": "81f72c15a4141d2bdcfcf4deb37f90e881745b540f69c5ea251e16a28e2d15ca",
+          "ppl": 172.2332998784409,
+          "delta_nll": -0.09986439954568649,
+          "relative_ppl_gap_pct": -9.503987727985752
+        },
+        {
+          "step": 325,
+          "checkpoint": "../../runs/wiki/train/step_000325.f32",
+          "model_sha256": "4aeed54d610e3c70efdafc384d9b522867e03a293cca3c450678caccafbf8651",
+          "ppl": 168.23966190853878,
+          "delta_nll": -0.123324830114937,
+          "relative_ppl_gap_pct": -11.602352626000945
+        },
+        {
+          "step": 270,
+          "checkpoint": "../../runs/wiki/train/step_000270.f32",
+          "model_sha256": "82becd13e4d7c404f6c5ef96e81b0db622be5cd739d4fad9a26a7ef7415b7749",
+          "ppl": 216.25666986805174,
+          "delta_nll": 0.12775163672779932,
+          "relative_ppl_gap_pct": 13.627075972512582
+        },
+        {
+          "step": 330,
+          "checkpoint": "../../runs/wiki/train/step_000330.f32",
+          "model_sha256": "068d58e3b3284cffed47422b42396720caba1d41c3873b09d77e1dadadd1a9f9",
+          "ppl": 165.41149708376886,
+          "delta_nll": -0.14027806097061024,
+          "relative_ppl_gap_pct": -13.088346559057406
+        },
+        {
+          "step": 265,
+          "checkpoint": "../../runs/wiki/train/step_000265.f32",
+          "model_sha256": "fa93bdf3b373f184f2a355246b38117cd4af564e4b358d71201c7770f37f4287",
+          "ppl": 219.56178465806735,
+          "delta_nll": 0.1429193200584411,
+          "relative_ppl_gap_pct": 15.363672256789584
+        },
+        {
+          "step": 335,
+          "checkpoint": "../../runs/wiki/train/step_000335.f32",
+          "model_sha256": "d5ab7f4182c9b4b6f3e3e58c9462fa7b2564406dcea094b428e703ae461e76b7",
+          "ppl": 162.03934835491845,
+          "delta_nll": -0.1608751551101495,
+          "relative_ppl_gap_pct": -14.860164279350085
+        },
+        {
+          "step": 340,
+          "checkpoint": "../../runs/wiki/train/step_000340.f32",
+          "model_sha256": "c00b348ffe5f3c8d00366a8dee5bfc7e417fd0cf07d99771fe8f6047be147f9e",
+          "ppl": 159.74390242404147,
+          "delta_nll": -0.17514242888941212,
+          "relative_ppl_gap_pct": -16.06625336477665
+        },
+        {
+          "step": 345,
+          "checkpoint": "../../runs/wiki/train/step_000345.f32",
+          "model_sha256": "59dd4a617013affba37c7400c69bc4bb75ad0a55838dd30777a866ac2380fb1a",
+          "ppl": 157.7492549281946,
+          "delta_nll": -0.18770757363647128,
+          "relative_ppl_gap_pct": -17.114294854952472
+        },
+        {
+          "step": 350,
+          "checkpoint": "../../runs/wiki/train/step_000350.f32",
+          "model_sha256": "fe767947e27ed8155af43574700fff49d286791ac73b2302ec4dd1700f092e8a",
+          "ppl": 154.64570098511362,
+          "delta_nll": -0.20757765153469787,
+          "relative_ppl_gap_pct": -18.744985644237357
+        },
+        {
+          "step": 355,
+          "checkpoint": "../../runs/wiki/train/step_000355.f32",
+          "model_sha256": "f9e8f797264ff11b9d49b063778f4fce05f970d6c2f3d1a781093de35e6b9225",
+          "ppl": 150.7600079341731,
+          "delta_nll": -0.23302513090224153,
+          "relative_ppl_gap_pct": -20.786633375955756
+        }
+      ],
+      "bracketed": true
+    }
+  },
+  "archived_trajectory": {
+    "1": {
+      "same_body_sha256": false,
+      "archived_val_ppl": 22883270864852.7,
+      "replay_val_ppl": 22885860255397.344
+    },
+    "250": {
+      "same_body_sha256": false,
+      "archived_val_ppl": 232.87816976825957,
+      "replay_val_ppl": 234.72187566439055
+    }
+  }
+}

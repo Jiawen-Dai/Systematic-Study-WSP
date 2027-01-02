@@ -1,0 +1,750 @@
+{
+  "source_run": "../../runs/wiki-dense-20261202",
+  "one_continuous_trajectory": true,
+  "seed": 3407,
+  "completed_updates": 315,
+  "original_lr_schedule_updates": 7308,
+  "scored_post_update_snapshots": 62,
+  "score_protocol": {
+    "split": "WikiText-103 validation",
+    "tokens_sha256": "0df34284d53d07797b538755c0124374e94b82ed6a3002a514bbee2f0acb2f4a",
+    "targets": 251047,
+    "evaluator_sha256": "4237bf6b3ddb022edc6410857e579012c8dab8f63671fad607a0ad1c7cae3f29",
+    "inference_sha256": "52359533aa5931041c356ca5958abd2089a31b7f5ccb3a672f8a0f9f667b428c",
+    "torch_version": "2.7.1+cu126",
+    "precision": "BF16/FP32/FP64",
+    "context": 1024,
+    "stride": 512
+  },
+  "pairing_rule": "Among consecutive updates on opposite sides, minimize the larger absolute relative PPL gap, then the sum of the gaps, then the earlier step.",
+  "nearest_single_rule": "Smallest absolute validation PPL difference within the window, then earlier step.",
+  "validation_anchors": {
+    "1": {
+      "archive": {
+        "split": "validation",
+        "step": 1,
+        "body_sha256": "99aa510fc898629214c4ae48c8a80e1819e6edb37c4278d901173e53811ace0a",
+        "token_sha256": "0df34284d53d07797b538755c0124374e94b82ed6a3002a514bbee2f0acb2f4a",
+        "ppl": 22883270864852.7,
+        "scored_tokens": 251047
+      },
+      "dense": {
+        "split": "validation",
+        "step": 1,
+        "body_sha256": "e55544d0bcb067922939758ce462859b7329053392aae838514247f4985a2369",
+        "token_sha256": "0df34284d53d07797b538755c0124374e94b82ed6a3002a514bbee2f0acb2f4a",
+        "ppl": 22882471257840.96,
+        "scored_tokens": 251047
+      },
+      "identical_body": false
+    },
+    "250": {
+      "archive": {
+        "split": "validation",
+        "step": 250,
+        "body_sha256": "33973e96755fd97726b3e5ef0849987dabe570dd5358772ac25014ab8c9c8bb2",
+        "token_sha256": "0df34284d53d07797b538755c0124374e94b82ed6a3002a514bbee2f0acb2f4a",
+        "ppl": 232.87816976825957,
+        "scored_tokens": 251047
+      },
+      "dense": {
+        "split": "validation",
+        "step": 250,
+        "body_sha256": "4ac5815603ea073959a80bcae37556ed71f253877f8cab902f81447bb480f1d5",
+        "token_sha256": "0df34284d53d07797b538755c0124374e94b82ed6a3002a514bbee2f0acb2f4a",
+        "ppl": 235.3613779943784,
+        "scored_tokens": 251047
+      },
+      "identical_body": false
+    }
+  },
+  "plan_sha256": "28f7552b47ceb97b0578b5ca3ee2be9f124b27634d3ee6db013e14af95bc12b9",
+  "pairs": {
+    "Lv-IV-R20": {
+      "written": {
+        "model_sha256": "9286fd29991c97f222d84b0648182e7d35db5fb512bd5033aab82486fcec1783",
+        "protocol": {
+          "split": "WikiText-103 validation",
+          "tokens_sha256": "0df34284d53d07797b538755c0124374e94b82ed6a3002a514bbee2f0acb2f4a",
+          "targets": 251047,
+          "evaluator_sha256": "4237bf6b3ddb022edc6410857e579012c8dab8f63671fad607a0ad1c7cae3f29",
+          "inference_sha256": "52359533aa5931041c356ca5958abd2089a31b7f5ccb3a672f8a0f9f667b428c",
+          "torch_version": "2.7.1+cu126",
+          "precision": "BF16/FP32/FP64",
+          "context": 1024,
+          "stride": 512
+        },
+        "checkpoint": "../../../../Lv_IV_View_and_Feedback/03_Results/Final_Weights/body.f32",
+        "ppl": 652.1078218406501,
+        "mean_nll": 6.480209919175632,
+        "targets": 251047
+      },
+      "prior_written_val_ppl": 652.1078218406501,
+      "window_inclusive": [
+        90,
+        115
+      ],
+      "earlier_checkpoint": {
+        "step": 100,
+        "checkpoint": "../../runs/wiki-dense-20261202/train/step_000100.f32",
+        "checkpoint_in_run": "train/step_000100.f32",
+        "model_sha256": "d9916820ae979f5c9c3e19b71ea8dfd7a308e84b9df3d21d82ab559c2cb0d072",
+        "ppl": 661.4771156395713,
+        "delta_ppl": 9.369293798921149,
+        "relative_ppl_gap_pct": 1.4367706512820577
+      },
+      "later_checkpoint": {
+        "step": 101,
+        "checkpoint": "../../runs/wiki-dense-20261202/train/step_000101.f32",
+        "checkpoint_in_run": "train/step_000101.f32",
+        "model_sha256": "b17198ee62cce94bda0a537e43ea71b53ffbbac0ef7978e003f6329d01f1434a",
+        "ppl": 651.8918861343714,
+        "delta_ppl": -0.21593570627874215,
+        "relative_ppl_gap_pct": -0.03311349734607362
+      },
+      "nearest_single_checkpoint": {
+        "step": 101,
+        "checkpoint": "../../runs/wiki-dense-20261202/train/step_000101.f32",
+        "checkpoint_in_run": "train/step_000101.f32",
+        "model_sha256": "b17198ee62cce94bda0a537e43ea71b53ffbbac0ef7978e003f6329d01f1434a",
+        "ppl": 651.8918861343714,
+        "delta_ppl": -0.21593570627874215,
+        "relative_ppl_gap_pct": -0.03311349734607362
+      },
+      "adjacent_crossing_steps": [
+        [
+          100,
+          101
+        ]
+      ],
+      "candidates": [
+        {
+          "step": 90,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000090.f32",
+          "checkpoint_in_run": "train/step_000090.f32",
+          "model_sha256": "89bb01506c7081e2e6508801d22ee9d44328ccc046158b9c8be84f3b7fba02cd",
+          "ppl": 792.4664154029912,
+          "delta_ppl": 140.35859356234107,
+          "relative_ppl_gap_pct": 21.523832234700485
+        },
+        {
+          "step": 91,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000091.f32",
+          "checkpoint_in_run": "train/step_000091.f32",
+          "model_sha256": "dbfa7dbf3fd9f0cf03bcf53da472d565f83ae5e315a6e35b54952cceb0511d39",
+          "ppl": 776.0433391601551,
+          "delta_ppl": 123.93551731950504,
+          "relative_ppl_gap_pct": 19.00537199042984
+        },
+        {
+          "step": 92,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000092.f32",
+          "checkpoint_in_run": "train/step_000092.f32",
+          "model_sha256": "0631c8eee03d9ae2662c4f65c0d3e1d43446f95a777e038ebbf204cb78c72ec3",
+          "ppl": 762.3154181109334,
+          "delta_ppl": 110.20759627028326,
+          "relative_ppl_gap_pct": 16.90021075950439
+        },
+        {
+          "step": 93,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000093.f32",
+          "checkpoint_in_run": "train/step_000093.f32",
+          "model_sha256": "5bc384a6e8cc513a9d84dca1a84bb011f385853d129adfdbc329b1102ab6047d",
+          "ppl": 755.6196013037085,
+          "delta_ppl": 103.51177946305836,
+          "relative_ppl_gap_pct": 15.873414793719899
+        },
+        {
+          "step": 94,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000094.f32",
+          "checkpoint_in_run": "train/step_000094.f32",
+          "model_sha256": "31af0a0cf18b81c66acf3512611e523b316d97bf464e745c5d536f7ad2f6bee3",
+          "ppl": 743.4320543802505,
+          "delta_ppl": 91.32423253960042,
+          "relative_ppl_gap_pct": 14.004468200032804
+        },
+        {
+          "step": 95,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000095.f32",
+          "checkpoint_in_run": "train/step_000095.f32",
+          "model_sha256": "97258c75d92fd518834f6d957441a53f84bb66965f8a35f8ea4f6221ba01843d",
+          "ppl": 731.0673237735315,
+          "delta_ppl": 78.95950193288138,
+          "relative_ppl_gap_pct": 12.10835068808238
+        },
+        {
+          "step": 96,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000096.f32",
+          "checkpoint_in_run": "train/step_000096.f32",
+          "model_sha256": "b9c5f4fb4025b71cacd67ce09bb0f4706458df8790d13ff86040e3d1e7842dcd",
+          "ppl": 719.0874259759416,
+          "delta_ppl": 66.97960413529154,
+          "relative_ppl_gap_pct": 10.271246853968693
+        },
+        {
+          "step": 97,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000097.f32",
+          "checkpoint_in_run": "train/step_000097.f32",
+          "model_sha256": "63bdbe91a7589961770aa39038fa1a09171d8055de0895e0480920dc6ce6c618",
+          "ppl": 716.879965298638,
+          "delta_ppl": 64.77214345798791,
+          "relative_ppl_gap_pct": 9.932735245401751
+        },
+        {
+          "step": 98,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000098.f32",
+          "checkpoint_in_run": "train/step_000098.f32",
+          "model_sha256": "bbbbd8a305318462d383d062e8edc6c7e4cf339ed75952d055c0d05f7e7247b1",
+          "ppl": 694.5241836996152,
+          "delta_ppl": 42.41636185896505,
+          "relative_ppl_gap_pct": 6.504501316858911
+        },
+        {
+          "step": 99,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000099.f32",
+          "checkpoint_in_run": "train/step_000099.f32",
+          "model_sha256": "0699da0223d957887a2af2fb66ae7cf88f3d5fd29ce3bd065a90f7a264f02bd2",
+          "ppl": 676.949115114605,
+          "delta_ppl": 24.841293273954875,
+          "relative_ppl_gap_pct": 3.809384344422896
+        },
+        {
+          "step": 100,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000100.f32",
+          "checkpoint_in_run": "train/step_000100.f32",
+          "model_sha256": "d9916820ae979f5c9c3e19b71ea8dfd7a308e84b9df3d21d82ab559c2cb0d072",
+          "ppl": 661.4771156395713,
+          "delta_ppl": 9.369293798921149,
+          "relative_ppl_gap_pct": 1.4367706512820577
+        },
+        {
+          "step": 101,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000101.f32",
+          "checkpoint_in_run": "train/step_000101.f32",
+          "model_sha256": "b17198ee62cce94bda0a537e43ea71b53ffbbac0ef7978e003f6329d01f1434a",
+          "ppl": 651.8918861343714,
+          "delta_ppl": -0.21593570627874215,
+          "relative_ppl_gap_pct": -0.03311349734607362
+        },
+        {
+          "step": 102,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000102.f32",
+          "checkpoint_in_run": "train/step_000102.f32",
+          "model_sha256": "3b78e76d904cefc8eb0bb83263be98b653c131ad9dc3aa8da018820783e87dfe",
+          "ppl": 638.9708662409872,
+          "delta_ppl": -13.136955599662883,
+          "relative_ppl_gap_pct": -2.014537344849246
+        },
+        {
+          "step": 103,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000103.f32",
+          "checkpoint_in_run": "train/step_000103.f32",
+          "model_sha256": "5040875b7847b391de5d6b61d9c44519fb3b5323a68d88b59a93eee7edf20b7b",
+          "ppl": 631.5810492455279,
+          "delta_ppl": -20.526772595122225,
+          "relative_ppl_gap_pct": -3.1477574578361938
+        },
+        {
+          "step": 104,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000104.f32",
+          "checkpoint_in_run": "train/step_000104.f32",
+          "model_sha256": "7ce0a625d90eab03fb14b8db701c570b6743c01d3e34b3ba242f4d00516a1e4b",
+          "ppl": 622.9840081419184,
+          "delta_ppl": -29.123813698731738,
+          "relative_ppl_gap_pct": -4.466104028092531
+        },
+        {
+          "step": 105,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000105.f32",
+          "checkpoint_in_run": "train/step_000105.f32",
+          "model_sha256": "a883a9888827c528fc7acf952542ccefa34c8221babe6fd76d61becf18f647af",
+          "ppl": 619.9874753045764,
+          "delta_ppl": -32.120346536073725,
+          "relative_ppl_gap_pct": -4.925618963657009
+        },
+        {
+          "step": 106,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000106.f32",
+          "checkpoint_in_run": "train/step_000106.f32",
+          "model_sha256": "cdd4af668184439435ee1569125f6d14e1bf377f7b01c6985bc4ea0c2a3845d0",
+          "ppl": 613.274715831131,
+          "delta_ppl": -38.833106009519156,
+          "relative_ppl_gap_pct": -5.955013068223626
+        },
+        {
+          "step": 107,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000107.f32",
+          "checkpoint_in_run": "train/step_000107.f32",
+          "model_sha256": "8a7f5f22c776c5f2f81809f6efeb8551080ed61cf74f8d72109a691d76f85987",
+          "ppl": 604.6188575887517,
+          "delta_ppl": -47.48896425189844,
+          "relative_ppl_gap_pct": -7.282379180463641
+        },
+        {
+          "step": 108,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000108.f32",
+          "checkpoint_in_run": "train/step_000108.f32",
+          "model_sha256": "5affcbc31894baf474e108e935386d6f61d17bebf95d615757d0b228fba0991f",
+          "ppl": 590.757621009037,
+          "delta_ppl": -61.35020083161305,
+          "relative_ppl_gap_pct": -9.407984197834798
+        },
+        {
+          "step": 109,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000109.f32",
+          "checkpoint_in_run": "train/step_000109.f32",
+          "model_sha256": "ba10f2e5000d569b50d1e4700062d9862a470186b831e5c1889fb326c4ccccf7",
+          "ppl": 581.0313357891507,
+          "delta_ppl": -71.07648605149939,
+          "relative_ppl_gap_pct": -10.899499081436831
+        },
+        {
+          "step": 110,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000110.f32",
+          "checkpoint_in_run": "train/step_000110.f32",
+          "model_sha256": "220c3d4648ef72f206ae0a13fb0bd8a8b66e582bc36a25e5b92a176f35fda7e4",
+          "ppl": 571.7611054340894,
+          "delta_ppl": -80.34671640656074,
+          "relative_ppl_gap_pct": -12.321078465179701
+        },
+        {
+          "step": 111,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000111.f32",
+          "checkpoint_in_run": "train/step_000111.f32",
+          "model_sha256": "f9d34c08ef35647075a89fbb54bd54bed9b7435742c8a49b6de5117c420a38c7",
+          "ppl": 563.4383839805287,
+          "delta_ppl": -88.66943786012143,
+          "relative_ppl_gap_pct": -13.597358426071573
+        },
+        {
+          "step": 112,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000112.f32",
+          "checkpoint_in_run": "train/step_000112.f32",
+          "model_sha256": "a9dc8f59a61dc6414c85f3199521cbfa918e7a4ea84066eb67e46b72c9b969a0",
+          "ppl": 556.4522411953212,
+          "delta_ppl": -95.65558064532888,
+          "relative_ppl_gap_pct": -14.668675553580984
+        },
+        {
+          "step": 113,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000113.f32",
+          "checkpoint_in_run": "train/step_000113.f32",
+          "model_sha256": "1768f73302b05a6b4a323a9f8fe83b0193abda47835a2be687977d74b41870bb",
+          "ppl": 554.6847370932278,
+          "delta_ppl": -97.42308474742231,
+          "relative_ppl_gap_pct": -14.93972031686943
+        },
+        {
+          "step": 114,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000114.f32",
+          "checkpoint_in_run": "train/step_000114.f32",
+          "model_sha256": "313af7dcdad4aeef4eb699e87bdf922d08bb8b8426830ccb33c210b9132e81b3",
+          "ppl": 551.2534615080376,
+          "delta_ppl": -100.85436033261249,
+          "relative_ppl_gap_pct": -15.465902563158856
+        },
+        {
+          "step": 115,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000115.f32",
+          "checkpoint_in_run": "train/step_000115.f32",
+          "model_sha256": "0ae0b52268509dae00aac3207b74a623e0fe7d08688441ce6db13d43cc2f30b2",
+          "ppl": 544.7781753626713,
+          "delta_ppl": -107.32964647797883,
+          "relative_ppl_gap_pct": -16.458880400334476
+        }
+      ]
+    },
+    "Lv-V-R8": {
+      "written": {
+        "model_sha256": "791f788dd0ffd615c543cbfb4e1851c35f0ff5ab25fd68fe82b5283b9f5a2042",
+        "protocol": {
+          "split": "WikiText-103 validation",
+          "tokens_sha256": "0df34284d53d07797b538755c0124374e94b82ed6a3002a514bbee2f0acb2f4a",
+          "targets": 251047,
+          "evaluator_sha256": "4237bf6b3ddb022edc6410857e579012c8dab8f63671fad607a0ad1c7cae3f29",
+          "inference_sha256": "52359533aa5931041c356ca5958abd2089a31b7f5ccb3a672f8a0f9f667b428c",
+          "torch_version": "2.7.1+cu126",
+          "precision": "BF16/FP32/FP64",
+          "context": 1024,
+          "stride": 512
+        },
+        "checkpoint": "../../../../Lv_V_Open_Computation/03_Results/Final_Weights/body.f32",
+        "ppl": 190.32142472835102,
+        "mean_nll": 5.2487143519290145,
+        "targets": 251047
+      },
+      "prior_written_val_ppl": 190.32142472835102,
+      "window_inclusive": [
+        280,
+        315
+      ],
+      "earlier_checkpoint": {
+        "step": 298,
+        "checkpoint": "../../runs/wiki-dense-20261202/train/step_000298.f32",
+        "checkpoint_in_run": "train/step_000298.f32",
+        "model_sha256": "3c9822ad495046eeab94b1dd16061a27a9548bbfd22d28a83358018551c84053",
+        "ppl": 189.6341823023971,
+        "delta_ppl": -0.6872424259539116,
+        "relative_ppl_gap_pct": -0.3610956711441312
+      },
+      "later_checkpoint": {
+        "step": 299,
+        "checkpoint": "../../runs/wiki-dense-20261202/train/step_000299.f32",
+        "checkpoint_in_run": "train/step_000299.f32",
+        "model_sha256": "939cbc5eb8a022c980f9a7af4307a0e78fb75feee106bad384fe36187ed6f4bd",
+        "ppl": 190.8109906972034,
+        "delta_ppl": 0.48956596885238923,
+        "relative_ppl_gap_pct": 0.25723113913798984
+      },
+      "nearest_single_checkpoint": {
+        "step": 299,
+        "checkpoint": "../../runs/wiki-dense-20261202/train/step_000299.f32",
+        "checkpoint_in_run": "train/step_000299.f32",
+        "model_sha256": "939cbc5eb8a022c980f9a7af4307a0e78fb75feee106bad384fe36187ed6f4bd",
+        "ppl": 190.8109906972034,
+        "delta_ppl": 0.48956596885238923,
+        "relative_ppl_gap_pct": 0.25723113913798984
+      },
+      "adjacent_crossing_steps": [
+        [
+          297,
+          298
+        ],
+        [
+          298,
+          299
+        ],
+        [
+          299,
+          300
+        ]
+      ],
+      "candidates": [
+        {
+          "step": 280,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000280.f32",
+          "checkpoint_in_run": "train/step_000280.f32",
+          "model_sha256": "e44bd647ce85025b10603652a6637e6f24caf70500f9f6edb1f65f271d954d33",
+          "ppl": 207.67424786651966,
+          "delta_ppl": 17.352823138168645,
+          "relative_ppl_gap_pct": 9.117640414334131
+        },
+        {
+          "step": 281,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000281.f32",
+          "checkpoint_in_run": "train/step_000281.f32",
+          "model_sha256": "1ba37254ff29089e348e075fb6645b9a609b065f484f01fb217d37139762b671",
+          "ppl": 206.21791400380562,
+          "delta_ppl": 15.896489275454599,
+          "relative_ppl_gap_pct": 8.35244339839507
+        },
+        {
+          "step": 282,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000282.f32",
+          "checkpoint_in_run": "train/step_000282.f32",
+          "model_sha256": "dceb95429f9ba3240a6697df326a33a342b03438dcd35190d44b80ebc8619019",
+          "ppl": 206.04634327109213,
+          "delta_ppl": 15.724918542741108,
+          "relative_ppl_gap_pct": 8.26229551674781
+        },
+        {
+          "step": 283,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000283.f32",
+          "checkpoint_in_run": "train/step_000283.f32",
+          "model_sha256": "5f66d3402c8e19b1fd483a3c98f0234c76f180b13a0ae2e70b48fe6fe6a6de59",
+          "ppl": 204.09473694477657,
+          "delta_ppl": 13.773312216425552,
+          "relative_ppl_gap_pct": 7.236869015710886
+        },
+        {
+          "step": 284,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000284.f32",
+          "checkpoint_in_run": "train/step_000284.f32",
+          "model_sha256": "85f71d85e32f9e60de2aa8cd507aef5ca4cbf26392a36a87b6f2d918475ea12d",
+          "ppl": 203.6700651097821,
+          "delta_ppl": 13.348640381431068,
+          "relative_ppl_gap_pct": 7.013735001450209
+        },
+        {
+          "step": 285,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000285.f32",
+          "checkpoint_in_run": "train/step_000285.f32",
+          "model_sha256": "b9858fd35289e3dddd485264bdc849b42703f773220ec3d114a5247d7d6b7a41",
+          "ppl": 203.94727824577305,
+          "delta_ppl": 13.62585351742203,
+          "relative_ppl_gap_pct": 7.159390245670155
+        },
+        {
+          "step": 286,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000286.f32",
+          "checkpoint_in_run": "train/step_000286.f32",
+          "model_sha256": "9c364827ecd6446ed2dc7c94580bc0b52a23a3fb31b0921f5acf46d22d88e949",
+          "ppl": 201.1698247683352,
+          "delta_ppl": 10.84840003998417,
+          "relative_ppl_gap_pct": 5.700041419650087
+        },
+        {
+          "step": 287,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000287.f32",
+          "checkpoint_in_run": "train/step_000287.f32",
+          "model_sha256": "76aa3bc8e4891936b98a6517555ebd6fdbad481afd562d5e509b958ae9078eff",
+          "ppl": 200.78953583538348,
+          "delta_ppl": 10.468111107032456,
+          "relative_ppl_gap_pct": 5.50022737690923
+        },
+        {
+          "step": 288,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000288.f32",
+          "checkpoint_in_run": "train/step_000288.f32",
+          "model_sha256": "83c2d1b793461c0fcb53914fcd2734eafc46c280859b63e9b54958a207377ca5",
+          "ppl": 199.8237914731024,
+          "delta_ppl": 9.502366744751384,
+          "relative_ppl_gap_pct": 4.992799291154043
+        },
+        {
+          "step": 289,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000289.f32",
+          "checkpoint_in_run": "train/step_000289.f32",
+          "model_sha256": "b502a1fb41fb41eae57284ace31256b2bca6c84dcb7536ecbcf27082bd023062",
+          "ppl": 199.55609889450875,
+          "delta_ppl": 9.234674166157731,
+          "relative_ppl_gap_pct": 4.852146404083795
+        },
+        {
+          "step": 290,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000290.f32",
+          "checkpoint_in_run": "train/step_000290.f32",
+          "model_sha256": "a81585f2b2dfee88857ab5785b8f16cbb85d3e95283b88ab9ac1c85c7389875c",
+          "ppl": 197.8450929397308,
+          "delta_ppl": 7.523668211379771,
+          "relative_ppl_gap_pct": 3.9531378152083665
+        },
+        {
+          "step": 291,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000291.f32",
+          "checkpoint_in_run": "train/step_000291.f32",
+          "model_sha256": "d69d44d0b682d9d761ed452df9856810bc2d0aab847300061eecc2cbdb905faa",
+          "ppl": 197.31429550142275,
+          "delta_ppl": 6.992870773071729,
+          "relative_ppl_gap_pct": 3.6742425520683084
+        },
+        {
+          "step": 292,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000292.f32",
+          "checkpoint_in_run": "train/step_000292.f32",
+          "model_sha256": "37d9948eadf1d51e914c9eb68c81cf8e09d9af19022ee1996210af5ada464e5f",
+          "ppl": 197.49717624211527,
+          "delta_ppl": 7.175751513764254,
+          "relative_ppl_gap_pct": 3.770333016372868
+        },
+        {
+          "step": 293,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000293.f32",
+          "checkpoint_in_run": "train/step_000293.f32",
+          "model_sha256": "e60c3e674154a23aceb8b63b6323ce0994fc18dfa50021ffc2ac25b70eca2e06",
+          "ppl": 195.5964235165366,
+          "delta_ppl": 5.27499878818557,
+          "relative_ppl_gap_pct": 2.7716263661406826
+        },
+        {
+          "step": 294,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000294.f32",
+          "checkpoint_in_run": "train/step_000294.f32",
+          "model_sha256": "775a0cdd5c9fa3119b053f3f3942ac13db209d76a220a10f24f9643daf95a280",
+          "ppl": 193.97990660247848,
+          "delta_ppl": 3.6584818741274603,
+          "relative_ppl_gap_pct": 1.9222648629019425
+        },
+        {
+          "step": 295,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000295.f32",
+          "checkpoint_in_run": "train/step_000295.f32",
+          "model_sha256": "09131bfd022574f5c14081f075ea2727d0b6e973097b86a4e1c8060abca2c4ea",
+          "ppl": 193.2355441785012,
+          "delta_ppl": 2.9141194501501673,
+          "relative_ppl_gap_pct": 1.5311568071274892
+        },
+        {
+          "step": 296,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000296.f32",
+          "checkpoint_in_run": "train/step_000296.f32",
+          "model_sha256": "734eaeb6a67f6ec0dfc4326f6c10df7811d568b0d1f1cfda514a2a2944068c33",
+          "ppl": 192.71007049494722,
+          "delta_ppl": 2.3886457665961984,
+          "relative_ppl_gap_pct": 1.2550587880505586
+        },
+        {
+          "step": 297,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000297.f32",
+          "checkpoint_in_run": "train/step_000297.f32",
+          "model_sha256": "c5a09a0d27e1f5ee4345a6e1e6382b6883ff14eb6760963711ecc7b344019762",
+          "ppl": 191.38216979104817,
+          "delta_ppl": 1.0607450626971513,
+          "relative_ppl_gap_pct": 0.5573440111701405
+        },
+        {
+          "step": 298,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000298.f32",
+          "checkpoint_in_run": "train/step_000298.f32",
+          "model_sha256": "3c9822ad495046eeab94b1dd16061a27a9548bbfd22d28a83358018551c84053",
+          "ppl": 189.6341823023971,
+          "delta_ppl": -0.6872424259539116,
+          "relative_ppl_gap_pct": -0.3610956711441312
+        },
+        {
+          "step": 299,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000299.f32",
+          "checkpoint_in_run": "train/step_000299.f32",
+          "model_sha256": "939cbc5eb8a022c980f9a7af4307a0e78fb75feee106bad384fe36187ed6f4bd",
+          "ppl": 190.8109906972034,
+          "delta_ppl": 0.48956596885238923,
+          "relative_ppl_gap_pct": 0.25723113913798984
+        },
+        {
+          "step": 300,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000300.f32",
+          "checkpoint_in_run": "train/step_000300.f32",
+          "model_sha256": "755603e82490860b19f57e04393746814ee14e4c74ad99993642c3f8f6c4e4e9",
+          "ppl": 189.61878605510603,
+          "delta_ppl": -0.7026386732449907,
+          "relative_ppl_gap_pct": -0.3691852739374344
+        },
+        {
+          "step": 301,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000301.f32",
+          "checkpoint_in_run": "train/step_000301.f32",
+          "model_sha256": "8236acdfee71f365a84d5fe788a91220a58f635c1de7ff7d6e52a27fad42c37c",
+          "ppl": 188.46194128398778,
+          "delta_ppl": -1.859483444363235,
+          "relative_ppl_gap_pct": -0.9770226589136285
+        },
+        {
+          "step": 302,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000302.f32",
+          "checkpoint_in_run": "train/step_000302.f32",
+          "model_sha256": "57e61d6eaa39ba6c0ee1fc09a00704e761986323b8fd90b76a33f064c9672417",
+          "ppl": 186.32997899736918,
+          "delta_ppl": -3.9914457309818374,
+          "relative_ppl_gap_pct": -2.09721303667146
+        },
+        {
+          "step": 303,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000303.f32",
+          "checkpoint_in_run": "train/step_000303.f32",
+          "model_sha256": "417e36a7ca6d89eb13d162900bed78570552d2dd2c3c25e080de0c919f29dd69",
+          "ppl": 185.99839805727726,
+          "delta_ppl": -4.323026671073762,
+          "relative_ppl_gap_pct": -2.2714345887459024
+        },
+        {
+          "step": 304,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000304.f32",
+          "checkpoint_in_run": "train/step_000304.f32",
+          "model_sha256": "4665446328d5120d412bc0be8ebc919b91ebf063d6585008c39b10c2cb3e99f4",
+          "ppl": 184.99620727565093,
+          "delta_ppl": -5.3252174527000875,
+          "relative_ppl_gap_pct": -2.7980126043617317
+        },
+        {
+          "step": 305,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000305.f32",
+          "checkpoint_in_run": "train/step_000305.f32",
+          "model_sha256": "e1ef1898b65623e02ec7b132c4839d3a339a73ddb27c18ce2e9437db184ce058",
+          "ppl": 184.64550866603207,
+          "delta_ppl": -5.675916062318947,
+          "relative_ppl_gap_pct": -2.9822790946527844
+        },
+        {
+          "step": 306,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000306.f32",
+          "checkpoint_in_run": "train/step_000306.f32",
+          "model_sha256": "7f4957420f3bb709b8878c37ed078c77cabd8cc191e39e7f60bcddec5ca3a76f",
+          "ppl": 183.7696996907714,
+          "delta_ppl": -6.551725037579615,
+          "relative_ppl_gap_pct": -3.4424527070092097
+        },
+        {
+          "step": 307,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000307.f32",
+          "checkpoint_in_run": "train/step_000307.f32",
+          "model_sha256": "ede9264b6941fe3a399b958d49fa54574d4f154ecea2acc38491cc7dbff02032",
+          "ppl": 183.14962477682658,
+          "delta_ppl": -7.171799951524434,
+          "relative_ppl_gap_pct": -3.7682567591961154
+        },
+        {
+          "step": 308,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000308.f32",
+          "checkpoint_in_run": "train/step_000308.f32",
+          "model_sha256": "dbb28695127bc2bf2a7181633276806ee8dab381681b54b404616e0e382081a3",
+          "ppl": 182.1602384934004,
+          "delta_ppl": -8.161186234950605,
+          "relative_ppl_gap_pct": -4.288106946760831
+        },
+        {
+          "step": 309,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000309.f32",
+          "checkpoint_in_run": "train/step_000309.f32",
+          "model_sha256": "c02b0500c957d0172163ab40a11084d14c31b12f719dc38e0623b51c1c04da92",
+          "ppl": 183.08824947344146,
+          "delta_ppl": -7.233175254909554,
+          "relative_ppl_gap_pct": -3.8005049958162025
+        },
+        {
+          "step": 310,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000310.f32",
+          "checkpoint_in_run": "train/step_000310.f32",
+          "model_sha256": "0cfba23d7e1088da78c230a8249ccbd577f0a07dbd1f9b123ef0c71a5734adce",
+          "ppl": 180.87649791266074,
+          "delta_ppl": -9.44492681569028,
+          "relative_ppl_gap_pct": -4.962618806143966
+        },
+        {
+          "step": 311,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000311.f32",
+          "checkpoint_in_run": "train/step_000311.f32",
+          "model_sha256": "d7127bb6b7a05ab5ec2faceca0d03548c7f7c56c8686d9605d8d4fd79175acae",
+          "ppl": 179.5167237511304,
+          "delta_ppl": -10.80470097722062,
+          "relative_ppl_gap_pct": -5.677080755696502
+        },
+        {
+          "step": 312,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000312.f32",
+          "checkpoint_in_run": "train/step_000312.f32",
+          "model_sha256": "f63483001a396c837e43c4ee91645954523a87ec6e14a12be984ca93dc4dd06d",
+          "ppl": 179.47238608327024,
+          "delta_ppl": -10.849038645080782,
+          "relative_ppl_gap_pct": -5.700376959959079
+        },
+        {
+          "step": 313,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000313.f32",
+          "checkpoint_in_run": "train/step_000313.f32",
+          "model_sha256": "db2f5972ab74076fdda2d6322c47a3a300491a66f1f6975d45ca4e6818013b8e",
+          "ppl": 177.3025176512858,
+          "delta_ppl": -13.018907077065222,
+          "relative_ppl_gap_pct": -6.840484246924554
+        },
+        {
+          "step": 314,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000314.f32",
+          "checkpoint_in_run": "train/step_000314.f32",
+          "model_sha256": "173bd57499a80b6faf491db2a15d6afdf1beabf3e96b352c4d912fa2b35fc24d",
+          "ppl": 176.89448336946768,
+          "delta_ppl": -13.42694135888334,
+          "relative_ppl_gap_pct": -7.054876442863877
+        },
+        {
+          "step": 315,
+          "checkpoint": "../../runs/wiki-dense-20261202/train/step_000315.f32",
+          "checkpoint_in_run": "train/step_000315.f32",
+          "model_sha256": "87beac5bd79626fbb247200dbbc73f54cc11f2b1c724df599c6b9ff41153e754",
+          "ppl": 176.56097253748888,
+          "delta_ppl": -13.76045219086214,
+          "relative_ppl_gap_pct": -7.230112012088321
+        }
+      ]
+    }
+  }
+}

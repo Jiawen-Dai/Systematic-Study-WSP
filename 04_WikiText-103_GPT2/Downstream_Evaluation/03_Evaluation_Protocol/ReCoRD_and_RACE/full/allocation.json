@@ -1,0 +1,74 @@
+{
+  "mode": "full",
+  "utc": "2026-12-01T20:20:25.591219+00:00",
+  "assignments": [
+    [
+      {
+        "index": 2,
+        "uuid": "gpu-slot-18",
+        "free_mib": 37118,
+        "load": 100
+      },
+      [
+        "R20"
+      ]
+    ],
+    [
+      {
+        "index": 5,
+        "uuid": "gpu-slot-19",
+        "free_mib": 27998,
+        "load": 100
+      },
+      [
+        "BP100"
+      ]
+    ],
+    [
+      {
+        "index": 6,
+        "uuid": "gpu-slot-20",
+        "free_mib": 27276,
+        "load": 100
+      },
+      [
+        "BP101"
+      ]
+    ],
+    [
+      {
+        "index": 1,
+        "uuid": "gpu-slot-21",
+        "free_mib": 26136,
+        "load": 100
+      },
+      [
+        "R8"
+      ]
+    ],
+    [
+      {
+        "index": 3,
+        "uuid": "gpu-slot-24",
+        "free_mib": 20662,
+        "load": 100
+      },
+      [
+        "BP298"
+      ]
+    ],
+    [
+      {
+        "index": 0,
+        "uuid": "gpu-slot-9",
+        "free_mib": 19548,
+        "load": 100
+      },
+      [
+        "BP299"
+      ]
+    ]
+  ],
+  "limit": 6,
+  "worker_memory_cap_gib": 4
+}

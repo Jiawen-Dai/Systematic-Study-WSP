@@ -1,0 +1,11 @@
+{
+  "release": "b130621ae5d3842e8dff",
+  "release_manifest_sha256": "b130621ae5d3842e8dffa9c6084ab38cca2f595c15db336efcbed4c81b457db2",
+  "dataset_manifest_sha256": "4232830805c6b9a4618e485599061afb10f301697eaa22e72b3d832928d6a05e",
+  "seed": 20261118,
+  "samples": {
+    "fit": 45000,
+    "validation": 5000,
+    "full": 50000
+  }
+}

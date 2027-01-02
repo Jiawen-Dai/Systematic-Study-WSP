@@ -1,0 +1,22 @@
+{
+  "run_id": "VITFWD01",
+  "selected_round": 10,
+  "refit": false,
+  "checkpoint": "Final_Weights/programmed.pt",
+  "checkpoint_sha256": "a7adde725c87dff57f2a85042fc8876f5ac27075723dd3a370f89ded1fd5278f",
+  "tensor_sha256": "63247e75d28d0af6d40bdd12b604f386e424caba6b0b7e4e91bca6d2801e0e13",
+  "archive_report": "report.json",
+  "archived_test": null,
+  "train": {
+    "samples": 50000,
+    "correct": 13884,
+    "top1": 0.27768,
+    "mean_cross_entropy": 1.9756094826806683
+  },
+  "test": {
+    "samples": 10000,
+    "correct": 2798,
+    "top1": 0.2798,
+    "mean_cross_entropy": 1.9671267394905898
+  }
+}

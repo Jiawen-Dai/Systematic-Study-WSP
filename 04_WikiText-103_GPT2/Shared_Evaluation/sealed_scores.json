@@ -1,0 +1,34 @@
+{
+  "Direct": {
+    "protocol": "wikitext-gpt2-direct-v2",
+    "release": "1f2f7145d86251c3edd4",
+    "assets_sha256": "552c2920307b2d578bb1719d3418785958d26a45049975552e417987a3c0da3b",
+    "selected_round": 20,
+    "body_sha256": "9286fd29991c97f222d84b0648182e7d35db5fb512bd5033aab82486fcec1783",
+    "train": {
+      "ppl": 635.1836615412792,
+      "scored_tokens": 119721488
+    },
+    "test": {
+      "ppl": 603.2087486289512,
+      "scored_tokens": 287643
+    },
+    "run": "WIKILM01"
+  },
+  "Open": {
+    "protocol": "wikitext-gpt2-open-v1",
+    "release": "8b6b5f6b177a4f1dd2a9",
+    "assets_sha256": "552c2920307b2d578bb1719d3418785958d26a45049975552e417987a3c0da3b",
+    "selected_round": 8,
+    "body_sha256": "791f788dd0ffd615c543cbfb4e1851c35f0ff5ab25fd68fe82b5283b9f5a2042",
+    "train": {
+      "ppl": 192.40843307780906,
+      "scored_tokens": 119721488
+    },
+    "test": {
+      "ppl": 183.03431303123818,
+      "scored_tokens": 287643
+    },
+    "run": "WIKILMOPEN01"
+  }
+}

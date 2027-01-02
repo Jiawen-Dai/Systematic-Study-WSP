@@ -1,0 +1,8 @@
+{
+  "input_tokens": 6482531,
+  "cached_input_tokens": 6416384,
+  "output_tokens": 24300,
+  "reasoning_output_tokens": 10067,
+  "total_tokens": 6506831,
+  "calls": 123
+}

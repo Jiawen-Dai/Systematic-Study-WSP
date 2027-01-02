@@ -1,0 +1,6 @@
+{
+  "target": "100M teacher",
+  "slurm_elapsed": "02:39:45",
+  "gpus": 4,
+  "gpu_hours": 10.65
+}

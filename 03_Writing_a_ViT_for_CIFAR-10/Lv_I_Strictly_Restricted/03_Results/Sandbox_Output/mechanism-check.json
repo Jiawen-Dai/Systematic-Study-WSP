@@ -1,0 +1,21 @@
+{
+  "probe": {
+    "parameter": "blocks.2.proj.weight",
+    "index": [
+      11
+    ],
+    "factor": 0,
+    "true_class": 9,
+    "logit_class": 9,
+    "direction": "decrease"
+  },
+  "split": "validation",
+  "samples": 500,
+  "delta_tolerance": 1e-06,
+  "matches_prediction": true,
+  "status": "ok",
+  "baseline_mean_logit": 0.31540562976896763,
+  "intervened_mean_logit": -0.5223010810241103,
+  "mean_delta": -0.8377067107930779,
+  "direction_observed": "decrease"
+}

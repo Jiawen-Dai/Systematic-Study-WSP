@@ -1,0 +1,162 @@
+{
+  "source": "Archived training status. This is the numerical JSON returned on 2026-12-02. No continuation checkpoints or full training logs are included.",
+  "local_launch_record": "launch.json",
+  "time": "2026-12-02T16:16:35+08:00",
+  "jobs": {
+    "r20-full": {
+      "exit": "0",
+      "live": false,
+      "start": 0,
+      "done": 7308,
+      "budget": 7308,
+      "last": [
+        7308,
+        103.91623681490739
+      ],
+      "best": [
+        7308,
+        103.91623681490739
+      ],
+      "terminal_val": 103.91623681490739,
+      "test": {
+        "ppl": 98.67100414835144,
+        "val": 103.91623681490739,
+        "selected": 7308,
+        "tokens": 287643,
+        "verified": true
+      }
+    },
+    "r8-full": {
+      "exit": "0",
+      "live": false,
+      "start": 0,
+      "done": 7308,
+      "budget": 7308,
+      "last": [
+        7308,
+        431.81648948892683
+      ],
+      "best": [
+        6500,
+        377.36811551327924
+      ],
+      "terminal_val": 431.81648948892683,
+      "test": {
+        "ppl": 378.93348573372145,
+        "val": 377.36811551327924,
+        "selected": 6500,
+        "tokens": 287643,
+        "verified": true
+      }
+    },
+    "r20-remaining": {
+      "exit": "0",
+      "live": false,
+      "start": 0,
+      "done": 7207,
+      "budget": 7207,
+      "last": [
+        7207,
+        104.73905967384923
+      ],
+      "best": [
+        7000,
+        103.76537905768446
+      ],
+      "terminal_val": 104.73905967384923,
+      "test": {
+        "ppl": 98.50898154644987,
+        "val": 103.76537905768446,
+        "selected": 7000,
+        "tokens": 287643,
+        "verified": true
+      }
+    },
+    "r8-remaining": {
+      "exit": "0",
+      "live": false,
+      "start": 0,
+      "done": 7010,
+      "budget": 7010,
+      "last": [
+        7010,
+        380.05771667549124
+      ],
+      "best": [
+        7000,
+        375.70723547648697
+      ],
+      "terminal_val": 380.05771667549124,
+      "test": {
+        "ppl": 376.15904742376154,
+        "val": 375.70723547648697,
+        "selected": 7000,
+        "tokens": 287643,
+        "verified": true
+      }
+    },
+    "r20-adamw": {
+      "exit": "0",
+      "live": false,
+      "start": 101,
+      "done": 7207,
+      "budget": 7207,
+      "last": [
+        7308,
+        75.20760406259211
+      ],
+      "best": [
+        7308,
+        75.20760406259211
+      ],
+      "terminal_val": 75.20760406259211,
+      "test": {
+        "ppl": 71.61008874459131,
+        "val": 75.20760406259211,
+        "selected": 7308,
+        "tokens": 287643,
+        "verified": true
+      }
+    },
+    "r8-adamw": {
+      "exit": "0",
+      "live": false,
+      "start": 298,
+      "done": 7010,
+      "budget": 7010,
+      "last": [
+        7308,
+        1827.5609352337976
+      ],
+      "best": [
+        500,
+        1545.975764338355
+      ],
+      "terminal_val": 1827.5609352337976,
+      "test": {
+        "ppl": 1601.472056429952,
+        "val": 1545.975764338355,
+        "selected": 500,
+        "tokens": 287643,
+        "verified": true
+      }
+    }
+  },
+  "baseline": {
+    "ppl": 31.682891294008176,
+    "val": 32.65393492634898,
+    "selected": 7308,
+    "tokens": 287643,
+    "verified": true
+  },
+  "common_step": 7000,
+  "common_val": {
+    "scratch": 32.77272157214543,
+    "r20-full": 104.49669596457845,
+    "r8-full": 392.9037851248915,
+    "r20-remaining": 103.76537905768446,
+    "r8-remaining": 375.70723547648697,
+    "r20-adamw": 76.39949957201601,
+    "r8-adamw": 1819.0832597528863
+  }
+}

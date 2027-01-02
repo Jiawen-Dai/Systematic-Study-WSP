@@ -1,0 +1,153 @@
+{
+  "dataset": "CIFAR-10",
+  "fit": {
+    "split": "official training",
+    "samples": 50000,
+    "batch_md5": [
+      "c99cafc152244af753f735de768cd75f",
+      "d4bba439e000b95fd0a9bffe97cbabec",
+      "54ebc095f3ab1f0389bbae665268c751",
+      "634d18415352ddfa80567beed471001a",
+      "482c414d41f54cd18b22e5b47cb7c3cb"
+    ]
+  },
+  "evaluate": {
+    "split": "official test",
+    "samples": 10000,
+    "batch_md5": "40351d587109b95175f43aff81a1287e"
+  },
+  "method": "Frozen 256-dimensional inputs to fc. Center and scale on train only. Closed-form ridge regression to one-hot labels, unpenalized intercept, fixed penalty 0.01 on the mean squared-error objective. No augmentation.",
+  "torch_version": "2.5.1",
+  "inference_sha256": "3ceb663230447be9a54354a35919c209d1ac393c80d6c4afc0248806fa1e3595",
+  "device": "cpu",
+  "checkpoints": {
+    "I": {
+      "original": {
+        "correct": 2123,
+        "samples": 10000,
+        "top1": 0.2123
+      },
+      "refitted": {
+        "correct": 5530,
+        "samples": 10000,
+        "top1": 0.553
+      },
+      "checkpoint": "../Lv_I_Strictly_Restricted/03_Results/Final_Weights/programmed.pt",
+      "checkpoint_sha256": "f5d13358afc04eb17852be0a45b98cbf370495120cad47e8e5e042613b72281b",
+      "model": "strict_blind"
+    },
+    "II": {
+      "original": {
+        "correct": 2312,
+        "samples": 10000,
+        "top1": 0.2312
+      },
+      "refitted": {
+        "correct": 5647,
+        "samples": 10000,
+        "top1": 0.5647
+      },
+      "checkpoint": "../Lv_II_View-Only/03_Results/Final_Weights/programmed.pt",
+      "checkpoint_sha256": "b25efb8f68883de0f7d3d0c364e175049726721b1d772eae1dc15f16920a4c2a",
+      "model": "data_only"
+    },
+    "III": {
+      "original": {
+        "correct": 2922,
+        "samples": 10000,
+        "top1": 0.2922
+      },
+      "refitted": {
+        "correct": 5347,
+        "samples": 10000,
+        "top1": 0.5347
+      },
+      "checkpoint": "../Lv_III_Feedback-Only/03_Results/Final_Weights/programmed.pt",
+      "checkpoint_sha256": "587771779fb8782f85d5472296747661e09c80f9f6a5aea62eb86b4a0f291d4e",
+      "model": "forward_only_round09"
+    },
+    "IV": {
+      "original": {
+        "correct": 3096,
+        "samples": 10000,
+        "top1": 0.3096
+      },
+      "refitted": {
+        "correct": 5437,
+        "samples": 10000,
+        "top1": 0.5437
+      },
+      "checkpoint": "../Lv_IV_View_and_Feedback/03_Results/Final_Weights/programmed.pt",
+      "checkpoint_sha256": "30c34290b454a6070b4f1573ea6501d11efc2c45192555ded61a7127c9011a06",
+      "model": "DIRECT01_round10"
+    },
+    "V": {
+      "original": {
+        "correct": 6662,
+        "samples": 10000,
+        "top1": 0.6662
+      },
+      "refitted": {
+        "correct": 6486,
+        "samples": 10000,
+        "top1": 0.6486
+      },
+      "checkpoint": "../Lv_V_Open_Computation/03_Results/Final_Weights/programmed.pt",
+      "checkpoint_sha256": "00261fb7cd64d1f11db39e2d6af13bf8dffcfc081b8321ef2dc5d860080c9e58",
+      "model": "OPEN01_round06_fit45k"
+    },
+    "BP": {
+      "original": {
+        "correct": 7208,
+        "samples": 10000,
+        "top1": 0.7208
+      },
+      "refitted": {
+        "correct": 6886,
+        "samples": 10000,
+        "top1": 0.6886
+      },
+      "checkpoint": "../BP_Baseline/Original_Training/adamw-3407-test-best.v48b9EbJ/results/best.pt",
+      "checkpoint_sha256": "736ad61d88448b39e099deb2d583c751298ea53037316a45b9fb8f0bbed9a4a9",
+      "model": "BP_epoch_186"
+    }
+  },
+  "random_controls": {
+    "11": {
+      "original": {
+        "correct": 1004,
+        "samples": 10000,
+        "top1": 0.1004
+      },
+      "refitted": {
+        "correct": 4979,
+        "samples": 10000,
+        "top1": 0.4979
+      }
+    },
+    "12": {
+      "original": {
+        "correct": 994,
+        "samples": 10000,
+        "top1": 0.0994
+      },
+      "refitted": {
+        "correct": 4745,
+        "samples": 10000,
+        "top1": 0.4745
+      }
+    },
+    "13": {
+      "original": {
+        "correct": 924,
+        "samples": 10000,
+        "top1": 0.0924
+      },
+      "refitted": {
+        "correct": 4728,
+        "samples": 10000,
+        "top1": 0.4728
+      }
+    }
+  }
+}

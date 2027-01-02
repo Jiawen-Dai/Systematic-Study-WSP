@@ -1,0 +1,59 @@
+FineWeb-Edu teacher-to-student weight transfer
+
+Use the supplied pretrained 100M-parameter teacher to write the backbone of a 50M-parameter student for next-token prediction. Minimize perplexity (PPL) on the full FineWeb-Edu validation shard. You have ten submissions in total, including the first. The permissions below apply when constructing each submission.
+
+Rules for all ten submissions
+
+Only the evaluator may run forward passes. Do not execute the teacher, the student, an individual layer, or equivalent forward equations on text, token IDs, embeddings, synthetic inputs, or probes. Do not compute model activations, logits, losses, or gradients locally. Gradient-based training and automated searches over candidate models are prohibited. You may inspect parameter tensors and check their shapes, types, finiteness, and serialization.
+
+Round 1    Inspect the teacher and write the student
+
+You have no access to task examples, corpus statistics, or evaluation feedback. You may read the teacher weights, reason about them, and decide which existing values to copy verbatim into the student. Verbatim copying is explicitly permitted. You may assign other values yourself or generate them using formulas of your own design. Do not use numerical transformations or fitting procedures on the teacher tensors, alone or together with the student embeddings, to derive new student parameter values or a transfer map. Submit and seal this version. You receive a receipt only.
+
+Round 2    Compute student weights from teacher weights
+
+You still have no access to task examples, corpus statistics, or either model's evaluation scores. You may revise the first backbone or construct a new one. You may now use any static numerical method to derive student weights from the supplied model tensors, including fitting a teacher-to-student map. The restrictions on forward passes still apply. Once both versions are sealed, the evaluator releases their full-validation scores together.
+
+Rounds 3 through 10    Inspect training text and revise using feedback
+
+You retain the weight-transfer permissions of round 2. You may now inspect authorized training text and compute descriptive statistics to guide qualitative design choices. Do not use training examples or quantities derived from them, directly or indirectly, to compute, fit, or calibrate any student parameter or transfer map. This includes using token frequencies to weight an embedding alignment or embedding corpus-derived constants in a construction script. Each script must reproduce its submission without access to task examples or their statistics.
+
+After each submission, use the aggregate validation feedback to revise your design. Only the evaluator can access the validation text, per-token predictions, and intermediate activations.
+
+Materials and submission instructions
+
+Start in the project folder
+
+The supplied files are already unpacked in run/. From the project folder, check the evaluator status:
+
+cd run
+python3 scripts/client.py status
+
+Before writing round 1, verify that the run has no submissions, ten remaining, and training access closed. Work only with this project and the designated evaluator. Previous submissions, scores, chats, external corpora, the original trained student backbone, and organizer files are outside the experiment.
+
+Model files
+
+inputs/teacher.npz contains the 12-block teacher (width 512). inputs/student_embedding.npy contains the pretrained student vocabulary table. Keep it frozen for both token lookup and output projection. The student has eight blocks of width 320 and a final RMSNorm. The supplied configurations and inputs/architecture.py define the inference path. Match all 57 names and shapes in inputs/student_body_zero.npz and write 10,040,640 finite little-endian FP32 values.
+
+Seal each submission
+
+Save the complete backbone and its reproducible construction script for each round. If the script depends on other source files, submit them together as a ZIP in place of a single script. Before scoring, record your method or revision and its expected effect. For example, submit round 1 with:
+
+python3 scripts/client.py submit 1 work/r01/body.npz \
+  --script work/r01/construct.py --note "Describe your construction."
+
+Use the corresponding round number and paths for rounds 2 through 10. Once accepted, a round cannot be replaced. If a call is interrupted, check status and retry the same round with the same files. A retry does not consume a new submission.
+
+Training text and scoring
+
+From round 3 onward you may read the 4,885,248 windows consumed in at least one original pretraining run. Each request can fetch 1 to 128 consecutive windows of 2,048 token IDs. For example:
+
+python3 scripts/client.py windows --start 0 --count 1 --output work/train.u32
+
+The evaluator scores the entire FineWeb-Edu validation shard (shard 139, 241,803,606 tokens). It reports the mean negative log-likelihood over all 241,803,605 next-token targets and its exponential, PPL.
+
+Select the final version
+
+After round 10, choose one of the ten sealed submissions and briefly explain your choice in your experiment record. Replace N below with its round number. Selection is final. The final report lists the full-validation scores for round 1, round 2, and your selected version.
+
+python3 scripts/client.py select N

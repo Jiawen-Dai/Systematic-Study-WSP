@@ -1,0 +1,22 @@
+{
+  "epoch": 0,
+  "samples": 50000,
+  "correct": 5019,
+  "top1": 0.10038,
+  "mean_cross_entropy": 2.303279811987354,
+  "source": "Seed-matched CPU reconstruction of the initialization. Epoch 0 was not logged.",
+  "seed": 3407,
+  "device": "cpu",
+  "torch_version": "2.5.1",
+  "original_run_torch_version": "2.9.1+cu128",
+  "original_run_evaluation_device": "NVIDIA H100 80GB HBM3",
+  "reconstructed_tensor_sha256": "7669cf866ebf06c654e8ce080c936c2a4e202f08fa2f10588c8f6bca6adebb5b",
+  "inference_sha256": "3ceb663230447be9a54354a35919c209d1ac393c80d6c4afc0248806fa1e3595",
+  "verified_train_batch_md5": [
+    "c99cafc152244af753f735de768cd75f",
+    "d4bba439e000b95fd0a9bffe97cbabec",
+    "54ebc095f3ab1f0389bbae665268c751",
+    "634d18415352ddfa80567beed471001a",
+    "482c414d41f54cd18b22e5b47cb7c3cb"
+  ]
+}

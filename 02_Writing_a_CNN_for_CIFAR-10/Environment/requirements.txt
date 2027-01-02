@@ -1,0 +1,8 @@
+# GPU environment for BP training and Lv. V construction.
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.9.1+cu128
+numpy
+Pillow
+# The Lv. V task also made SciPy available in the sandbox.
+scipy
+# See environment.txt for the separate CPU scoring environment.

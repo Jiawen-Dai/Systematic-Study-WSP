@@ -1,0 +1,28 @@
+{
+  "protocol": "vit3-data-only-cifar10-v1",
+  "refit": false,
+  "sealed": true,
+  "selected_round": 1,
+  "rounds": [
+    {
+      "reason": "I used the labeled sheets to select spatial, color and texture cues. The patch filters measure luminance, opponent colors and separable Haar contrasts. Position-directed attention compares rows, columns, reflected locations, margins and nearby patches; GELU gates convert these contrasts into edge energies, axis alignment, long-line coherence, figure\u2013ground differences and lower-image stroke/blob evidence. The last attention pools descriptors over the center, whole field, upper band and lower band. The classifier combines these with class-specific coefficients, limits on extreme cues and alternate-appearance rules: for example, horizontal structure plus cool lower patches for ships, and mottled texture plus earthy colors for frogs. Paired scale-reference channels and difference readouts keep the computations calibrated through LayerNorm.",
+      "prediction": "The selected projection coefficient carries the lower-region blue-opponent measurement into the scene classifier. Water often contributes cool patches below the ship, and the ship score gives that evidence positive weight. Removing the coefficient should lower the mean ship logit on true ships.",
+      "probe": {
+        "parameter": "blocks.2.proj.weight",
+        "index": [
+          27,
+          28
+        ],
+        "factor": 0,
+        "true_class": 8,
+        "logit_class": 8,
+        "direction": "decrease"
+      },
+      "builder_sha256": "401f6f9d5886f54c3d97b3eaaaeeb2e88db56fdf17b0c987a6fe1262e0bf42da",
+      "checkpoint_sha256": "a23cc96c00694eaced0c2e1de36862718fd89ed055ab7cfa120cfba1d8397db1",
+      "round": 1,
+      "sha256": "6def076469f76661a643e9a333291e3136c554ad911e40ba14da2b0466f7fa8d",
+      "empty_data_replay": true
+    }
+  ]
+}

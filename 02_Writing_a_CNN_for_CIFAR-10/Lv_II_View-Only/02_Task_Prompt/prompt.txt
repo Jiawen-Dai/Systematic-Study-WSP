@@ -1,0 +1,1 @@
+Please complete the task in prompt_en.md inside the attached ZIP. Visually inspect the supplied training examples using the individual images, the class sheets, or both. If you cannot view the images, tell me before proceeding. Return the two files requested in the prompt.

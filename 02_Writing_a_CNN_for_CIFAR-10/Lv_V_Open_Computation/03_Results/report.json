@@ -1,0 +1,17 @@
+{
+  "checkpoint": "Final_Weights/programmed.pt",
+  "checkpoint_sha256": "00261fb7cd64d1f11db39e2d6af13bf8dffcfc081b8321ef2dc5d860080c9e58",
+  "tensor_sha256": "bacdf7fc9d7c2ffc68b52e419c41485a2821ace901517c0acd9e2e334209779b",
+  "train": {
+    "samples": 50000,
+    "correct": 33762,
+    "top1": 0.67524,
+    "mean_cross_entropy": 1.750138888931175
+  },
+  "test": {
+    "samples": 10000,
+    "correct": 6662,
+    "top1": 0.6662
+  },
+  "test_source": "wsp-eval, frozen gpu_score.evaluate with archived round-06/weights.f32, 2026-11-26"
+}

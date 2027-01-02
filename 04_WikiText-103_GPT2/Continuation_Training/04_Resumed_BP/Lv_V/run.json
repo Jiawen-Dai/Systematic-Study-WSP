@@ -1,0 +1,7 @@
+{
+  "job": "r8-adamw",
+  "configuration": "../../02_Training_Configuration/launch.json",
+  "written_body": "../../../Lv_V_Open_Computation/03_Results/Final_Weights/body.f32",
+  "script": "../../01_Training_Code/train_written_remaining_bp_adamw.py",
+  "bp_checkpoint": "../../02_Training_Configuration/donors/step_000298.pt"
+}

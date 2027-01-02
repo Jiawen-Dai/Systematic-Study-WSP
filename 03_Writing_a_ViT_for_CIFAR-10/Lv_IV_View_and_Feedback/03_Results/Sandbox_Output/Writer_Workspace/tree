@@ -1,0 +1,28 @@
+# Hierarchical contrasts: a penalty for contradicting a semantic split, not a
+# class vote for each of several almost identical background cues.
+idx={c:28-c for c in range(10)};g=2**17
+ALL=list(range(10));vehicle=[0,1,8,9];animal=[2,3,4,5,6,7];pets=[3,5];wild=[2,4,6,7];road=[1,9];openair=[0,8];hoof=[4,7];small=[2,6]
+def parse(t):
+ z=0*one
+ for term in t.split():
+  k,w=term.split(':');z+=float(w)*(one if k=='bias' else X[k])
+ return z
+def votes(e,pos,neg,wt):
+ # One-sided penalty and smaller positive reward, so a single striking cue doesn't override group membership
+ for sign,cc in [(1,pos),(-1,neg)]:
+  unit(2,sign*4*e,[(idx[c],wt*g/4*(.25 if c in cc else -1)) for c in pos+neg]);
+for c,i in idx.items():
+ unit(2,reg(i,g)+2*one,[(i,-g)]);s['blocks.2.fc2.bias'][i]+=2*g
+ s['head.weight'][c]=reg(i,g)[:32];s['head.bias'][c]=1
+votes(parse('horiz:1 fine:.8 tcool:.55 bcool:.55 tgreen:-.35 bgreen:-.35'),vehicle,animal,1.4)
+votes(parse('tcool:.8 bcool:1.2 blight:.8 trough:-.9 brough:-.5 black:-.5'),openair,road,1)
+votes(parse('blight:1.1 horizon:-.8 bhoriz:-.65 sil:.8 brough:-.8 smooth:.4'),[0],[8],1)
+votes(parse('horizon:.75 tlight:.75 vert:.75 sil:.4 stripe:-.45 bhoriz:-.2 sym:-.2'),[9],[1],1)
+# Within animals choose close-up domestic animals vs outdoor ecology.
+votes(parse('tgreen:-1.1 bgreen:-1 ccool:.7 bcool:.4 vert:.65 sym:.35 fine:-.3'),pets,wild,.95)
+votes(parse('clight:.65 fine:-.3 cgreen:-.6 warmbody:-.65 sym:.6 vert:-.65 black:-.5'),[3],[5],.82)
+votes(parse('sil:.55 warmbody:1.25 bhoriz:-.45 horizon:.55 ccool:.5 tcool:.6 smooth:-.3'),hoof,small,.9)
+votes(parse('tgreen:-1.15 tlight:.65 horizon:.55 cwarm:.65 vert:.4 trough:-.2'),[7],[4],.95)
+votes(parse('bcool:.9 tcool:.95 smooth:.8 tgreen:.55 ccool:.4 brough:-.65 sil:.35'),[2],[6],.95)
+print(used)
+torch.save(s,'programmed.pt')

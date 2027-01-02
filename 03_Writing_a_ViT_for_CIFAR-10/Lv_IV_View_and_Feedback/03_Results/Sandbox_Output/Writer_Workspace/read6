@@ -1,0 +1,22 @@
+# Relative, hand-designed shape likelihood. h/layer register axial geometry
+# at fine and scene scales, whereas a locally varied texture favors animals.
+# Table columns: h, axiality, layer, fine texture, leg, wheel, snout, top-bottom, silhouette.
+shape=[
+ [.35,.5,.4,-.2,-.1,-.6,-.5,-.35,.4],
+ [1.2,1.1,.8,-.5,-.2,1.,-.4,-.4,-.3],
+ [-.4,-.6,-.15,.15,-.3,-.5,-.4,-.1,.15],
+ [-.35,-.4,-.3,.9,-.3,-.2,0,-.25,-.1],
+ [.1,-.45,.15,.2,.6,-.2,-.5,-.35,-.1],
+ [-.85,-.45,-.3,.25,-.1,-.2,.9,-.25,-.15],
+ [-.3,-.65,-.3,.5,-.5,-.15,-.25,-.4,-.25],
+ [-.1,-.4,.05,-.3,1.,-.15,-.5,.5,.45],
+ [1.3,.9,1.15,-.25,-.3,.4,-.6,.7,-.15],
+ [.9,1.2,.65,-.5,-.1,.85,-.3,.85,.4]]
+for c in range(10):
+ i=2*c;j=i+1;g=65536.;a=reg(i,G)+C[i]*one;b=reg(j,G)+C[j]*one
+ # Remove score i's residual in same affine as adding b
+ se=sum(v*e for v,e in zip(shape[c],geom.values()))
+ unit(2,16*one+b+se-reg(i,g),[(i,g)]);s['blocks.2.fc2.bias'][i]-=16*g
+ unit(2,4*(a-b),[(i,g/4)])
+ s['head.weight'][c]=reg(i,g)[:32];s['head.bias'][c]=1
+print(used);torch.save(s,'programmed.pt')

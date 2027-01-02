@@ -1,0 +1,16 @@
+{
+  "selected_epoch": 1,
+  "checkpoint_sha256": "6828582a8b7ffa76ecd7c3b9b0c29cb8c0b3a80c0a4c715052c8551c36c0d1f0",
+  "train": {
+    "samples": 45000,
+    "correct": 15012,
+    "top1": 0.3336,
+    "mean_cross_entropy": 1.8410737397893093
+  },
+  "validation": {
+    "samples": 5000,
+    "correct": 1651,
+    "top1": 0.3302,
+    "mean_cross_entropy": 1.8427184594883903
+  }
+}

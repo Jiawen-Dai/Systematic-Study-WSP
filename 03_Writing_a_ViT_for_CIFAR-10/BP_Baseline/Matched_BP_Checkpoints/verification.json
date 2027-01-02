@@ -1,0 +1,14 @@
+{
+  "epoch": 14,
+  "model_sha256": "5bf45c2b57f8174de2c7164b3f1c20c49354bdb6ecd3e8f1e72978254d2e913a",
+  "matrix": "blocks.1.fc1.weight",
+  "matrix_sha256": "60a493fd50543a073e2e36bf1023f6d316a6ba3c23e5540303df597ee48482ee",
+  "test": {
+    "samples": 10000,
+    "correct": 5632,
+    "top1": 0.5632,
+    "mean_cross_entropy": 1.198254998563913
+  },
+  "torch": "2.5.1",
+  "hardware": "CPU"
+}

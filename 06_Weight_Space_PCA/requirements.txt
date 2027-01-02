@@ -1,0 +1,6 @@
+# Tested on CPU with Python 3.10. No training data or GPU is needed.
+numpy==2.2.5
+torch==2.5.1
+reportlab==4.4.10
+# TeX Live with URW Times is optional for matching the paper typeface.
+# Run python plot_pca.py to generate Figure 8 directly from the checkpoints.

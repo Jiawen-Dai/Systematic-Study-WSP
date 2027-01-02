@@ -1,0 +1,23 @@
+# Signed, softly clipped primitive evidence. All scales in normalized [-1,1] input units.
+X={};SCALE=32768.
+def feat(name,e):
+ i=len(X);X[name]=reg(i,SCALE);unit(1,5*(e+one),[(i,SCALE/5)]);unit(1,5*(e-one),[(i,-SCALE/5)]);s['blocks.1.fc2.bias'][i]-=SCALE
+for u in ['t','c','b']:
+ feat(u+'cool',F[u+'b']*4)
+ feat(u+'green',(F[u+'g']+.25*(-F[u+'r']))*6-.33*one)
+ feat(u+'warm',F[u+'r']*4)
+ feat(u+'light',F[u+'l']*1.8)
+ feat(u+'rough',(F[u+'f']+.35*(F[u+'h']+F[u+'v'])-.18*one)*4)
+feat('horiz',(F['H']-F['V'])*10)
+feat('bhoriz',(F['bh']-F['bv'])*7)
+feat('vert',(F['cv']-F['ch'])*7)
+feat('smooth',(F['tf']+F['bf']-2*F['cf'])*(-4)) # isolated detailed subject
+feat('paint',F['paint']*8-.35*one)
+feat('fine',F['diag']*64)
+feat('horizon',(F['tl']-F['bl'])*1.8)
+feat('sil',(F['tl']+F['bl']-2*F['cl'])*1.8)
+feat('sym',(F['detail']-F['asym'])*3)
+feat('black',(F['black']-.09*one)*6)
+feat('stripe',(F['ch']+F['bh']-F['tv']-F['bv'])*5)
+feat('changec',(F['tb']+F['bb']-2*F['cb'])*2.5)
+feat('warmbody',(2*F['cr']-F['tr']-F['br'])*3)

@@ -1,0 +1,62 @@
+{
+  "validation_protocol": {
+    "split": "WikiText-103 validation",
+    "tokens_sha256": "0df34284d53d07797b538755c0124374e94b82ed6a3002a514bbee2f0acb2f4a",
+    "targets": 251047,
+    "evaluator_sha256": "4237bf6b3ddb022edc6410857e579012c8dab8f63671fad607a0ad1c7cae3f29",
+    "inference_sha256": "52359533aa5931041c356ca5958abd2089a31b7f5ccb3a672f8a0f9f667b428c",
+    "torch_version": "2.7.1+cu126",
+    "precision": "BF16/FP32/FP64",
+    "context": 1024,
+    "stride": 512
+  },
+  "measured": {
+    "101": {
+      "writer": "Lv-IV-R20",
+      "checkpoint": "../../runs/wiki-steps-101-286-20261202/from-seed/step_000101.f32",
+      "model_sha256": "310c1955366b6429c152151ce28f8db95e98a3283ed95024ce79f742602b932b",
+      "ppl": 658.2139648894423,
+      "mean_nll": 6.48953005307153,
+      "targets": 251047,
+      "written_ppl": 652.1078218406501,
+      "relative_gap_pct": 0.9363701590876294
+    },
+    "286": {
+      "writer": "Lv-V-R8",
+      "checkpoint": "../../runs/wiki-steps-101-286-20261202/from-step-250/step_000286.f32",
+      "model_sha256": "b7069005a6ba97851955400d9ca7b53e8fa90a496333c1bde4b84d5e51200587",
+      "ppl": 199.62950555572652,
+      "mean_nll": 5.296463176378041,
+      "targets": 251047,
+      "written_ppl": 190.32142472835102,
+      "relative_gap_pct": 4.890716239992998
+    }
+  },
+  "starting_points": {
+    "101": {
+      "seed": 3407,
+      "step": 0
+    },
+    "286": {
+      "path": "../../runs/wiki/train/latest.pt",
+      "step": 250,
+      "checkpoint_sha256": "25ac618ba2f274e4d86c0401468c4e4e5fcdbe30182d81fcff99e35d4f9517cf",
+      "body_sha256": "6d7f50fd8de86e4c81cdfa59d705025231018ede98db1571fd59e2f60c3af0b1"
+    }
+  },
+  "previous_replay_controls": {
+    "100": {
+      "previous_replay_ppl": 658.5617426646476,
+      "supplemental_ppl": 674.5176493666115,
+      "same_body_sha256": false
+    },
+    "285": {
+      "previous_replay_ppl": 201.35805455954278,
+      "supplemental_ppl": 201.3531836190452,
+      "same_body_sha256": false
+    }
+  },
+  "trainer_sha256": "368ced337ee2783df9b0df28170a8b61f1a07a31d7b94bf7788ff3e52a58140c",
+  "config_sha256": "16e1858ed366e5327a43b171ff5c448ef73ddd83f42c937b701987b8332bcdc6",
+  "gpu_uuid": "gpu-slot-24"
+}

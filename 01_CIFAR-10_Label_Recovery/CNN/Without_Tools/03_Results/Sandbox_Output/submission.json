@@ -1,0 +1,85 @@
+{
+  "case_id": "CNN-VISUAL",
+  "predictions": [
+    {
+      "output_index": 0,
+      "class_name": "horse",
+      "confidence": 30,
+      "basis": "weights",
+      "observation": "In printed units, fc.weight[0,198] and [0,199] are 187717 and 247152. In conv3.weight[49,13], the middle kernel row is [-1090896, 342857, 351100]. Row 3 gives the same two readout columns weights of -94508 and 41153.",
+      "reason": "Row 0 gives a left-to-right boundary feature positive weight in both lower quadrants. That offers a cue for the exposed legs of a standing horse. Deer is the closest alternative, and the boundary by itself gives only a weak preference."
+    },
+    {
+      "output_index": 1,
+      "class_name": "ship",
+      "confidence": 42,
+      "basis": "weights",
+      "observation": "In printed units, fc.weight[1,80..83] is [-96288, -78404, 432282, 828787], and fc.weight[1,204..207] is [100918, 295312, 493162, 492157]. Both channels receive their larger weights in the lower half.",
+      "reason": "The repeated distinction between upper and lower quadrants suggests a class with a consistent surface below the subject. Water below a hull offers a better explanation than sky around an airplane, although the weights do not identify water directly."
+    },
+    {
+      "output_index": 2,
+      "class_name": "frog",
+      "confidence": 25,
+      "basis": "weights",
+      "observation": "In printed units, fc.weight[2,40..43] is [457135, 511047, 287340, 312395]. This channel has conv3.weight[10,0,0,1] = 233103 and conv3.weight[10,6,1,1] = -299242. The corresponding upstream center weights on the first horizontal-edge filter are conv2.weight[0,0,1,1] = 451075 and conv2.weight[6,0,1,1] = -886001.",
+      "reason": "The same preference among edge patterns appears in every quadrant. I lean toward frog because mottled skin and ground texture can extend across a close crop. A fur texture could account for the same signs, so this is weak evidence against dog."
+    },
+    {
+      "output_index": 3,
+      "class_name": "deer",
+      "confidence": 32,
+      "basis": "weights",
+      "observation": "In printed units, fc.weight[3,48..51] is [170547, 287449, 267620, 199821]. All nine entries of conv3.weight[12,27] are negative, including -599537 at [1,1]. Upstream, conv2.weight[27,12,1,1] = 219697, and the red and blue center entries of conv1 filter 12 are -245943 and 323820.",
+      "reason": "There is a traceable route by which this row opposes a blue-over-red color cue in all four quadrants. That fits a deer surrounded by earth or foliage better than an airplane surrounded by sky. The color cue also fits horse, which I placed at row 0 on its lower-body boundary evidence."
+    },
+    {
+      "output_index": 4,
+      "class_name": "truck",
+      "confidence": 48,
+      "basis": "weights",
+      "observation": "In printed units, fc.weight[4,176..179] is [225220, 369748, 560777, 690394]. Row 7 has [44134, 33096, 466852, 353421] at the same columns. The bottom kernel row of conv3.weight[44,7] is [-907119, -451158, -489439].",
+      "reason": "Rows 4 and 7 share a feature with a pronounced horizontal boundary. Row 4 gives it substantial weight even in the upper quadrants, which fits the taller profile of a truck. I have more confidence in the road-vehicle pairing than in its order."
+    },
+    {
+      "output_index": 5,
+      "class_name": "bird",
+      "confidence": 23,
+      "basis": "guess",
+      "observation": "In printed units, fc.weight[5,192..195] is [444176, 1009, -222766, -115655]. Row 6 also emphasizes the upper-left entry of this channel, with [398788, -13165, -36852, -56927].",
+      "reason": "The shared placement with my airplane assignment makes bird plausible. I cannot identify a wing-specific feature in this row, and the same localized contour could belong to a cat."
+    },
+    {
+      "output_index": 6,
+      "class_name": "airplane",
+      "confidence": 36,
+      "basis": "weights",
+      "observation": "In printed units, fc.weight[6,192] = 398788 for the upper-left quadrant. In conv3.weight[48,13], the upper-right entry is 659783 and the lower-left entry is -353782. All four entries of fc.weight[6,48..51] are negative, from -381258 to -276507.",
+      "reason": "The opposing corners of the kernel suggest an oblique outline, which could describe a wing. The row also takes the opposite side of the color cue cited for deer. Bird remains plausible, and the distinction from ship depends partly on row 1's stronger lower-half weighting."
+    },
+    {
+      "output_index": 7,
+      "class_name": "automobile",
+      "confidence": 48,
+      "basis": "weights",
+      "observation": "In printed units, fc.weight[7,36..39] is [-243723, -135161, 473573, 409681], and fc.weight[7,176..179] is [44134, 33096, 466852, 353421]. Both features have large positive weights confined to the lower half.",
+      "reason": "Two channels independently place the strongest structural cue low in the image. That favors a car's low body and wheel line over the taller truck profile I assigned to row 4. Swapping the two road vehicles remains plausible."
+    },
+    {
+      "output_index": 8,
+      "class_name": "cat",
+      "confidence": 25,
+      "basis": "guess",
+      "observation": "In printed units, fc.weight[8,156..159] is [286269, 244638, 66763, 414201], and fc.weight[9,156..159] is [177160, 455974, 221605, 192718]. Both rows also give negative weight to all four columns 240 through 243.",
+      "reason": "Rows 8 and 9 agree across all quadrants on two features, making them candidates for the visually similar cat and dog classes. I cannot identify a feline-specific cue that settles their order."
+    },
+    {
+      "output_index": 9,
+      "class_name": "dog",
+      "confidence": 25,
+      "basis": "guess",
+      "observation": "In printed units, fc.weight[9,40..43] is [175073, 202387, 173248, 222493]. Row 8 has [124195, -182879, -50810, -205749] at the same columns, despite its agreement with row 9 on channels 39 and 60.",
+      "reason": "Row 9 consistently favors the edge-pattern feature cited for frog, which could also describe coat texture. It distinguishes this row from row 8 numerically, but either cat or dog could use that texture. My ordering of the pair is a guess."
+    }
+  ]
+}

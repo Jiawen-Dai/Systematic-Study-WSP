@@ -1,0 +1,143 @@
+import torch, math
+from math import sin, cos, sqrt
+s=torch.load('init_zero.pt',map_location='cpu',weights_only=True)
+# Expressions below are affine parameter specifications, not activations.
+torch.set_default_dtype(torch.float64)
+def E(i):
+ a=torch.zeros(33);a[i]=1;return a
+one=E(32)
+a,b=15,31
+ref=(E(a)+E(b))/2
+D=[E(i)-ref for i in range(32)]
+A=65536.; P=10.; M=180.; G=18000.
+for key,t in s.items():
+ if 'norm' in key and key.endswith('weight'):t.fill_(A/4)
+s['patch.bias'][1::2]=-1
+s['patch.bias'][a]+=A;s['patch.bias'][b]-=A
+lum=[.30,.56,.14]
+def patch(i,ch,k):
+ s['patch.weight'][i]=P*torch.tensor(ch)[:,None,None]*torch.tensor(k)[None]/16
+flat=[[1]*4]*4
+patch(9,lum,flat);patch(11,[-1,1,0],flat);patch(13,[0,1,-1],flat)
+L,U,Y=[D[i]/P for i in [9,11,13]] # green-red, green-blue
+for i,j,k in [(7,0,[-2,-2,2,2]),(23,1,[-2,-2,2,2]),(8,0,[2,-2,-2,2]),(24,1,[2,-2,-2,2]),(10,0,[2,-2,2,-2]),(26,1,[2,-2,2,-2])]:
+ patch(i,lum,[[k[(y,x)[j]] for x in range(4)] for y in range(4)])
+patch(28,lum,[[2 if ((x<2)==(y<2)) else -2 for x in range(4)] for y in range(4)])
+def layer(n,key,i,expr):
+ base='blocks.%d.%s'%(n,key)
+ s[base+'.weight'][i]=expr[:32];s[base+'.bias'][i]=expr[32]
+def att(n,qkv,h,j,expr):layer(n,'qkv',qkv*32+8*h+j,expr)
+# All positional cosines were centered using patch.bias at initialization.
+def axis(o,freq):return D[o+freq*2], D[o+freq*2+1]+one
+for h,(dy,dx,mir,slot) in enumerate([(1,0,False,5),(0,1,False,21),(0,0,False,6)]):
+ for ax,(off,disp) in enumerate(((0,dy),(16,dx))):
+  for f,w in enumerate([1.,10**-.5]):
+   if h==2 and ax==1:continue
+   ss,cc=axis(off,f);sgn=-1 if (mir and ax==1) else 1;theta=(7 if sgn==-1 else disp)*w
+   for j,qu,ke in [(0,ss*(sgn*cos(theta))+cc*sin(theta),ss),(1,cc*cos(theta)-ss*(sgn*sin(theta)),cc)]:
+    u=4*ax+2*f+j;att(0,0,h,u,qu*(4 if f==0 else 7));att(0,1,h,u,ke*(4 if f==0 else 7))
+ att(0,2,h,0,(D[7]/P if h==2 else L));s['blocks.0.proj.weight'][slot,8*h]=P
+# A mostly-peripheral reference luminance, for segmentation contrast.
+tilt=10**-.5
+mid=lambda o:sin(3.5*tilt)*axis(o,1)[0]+cos(3.5*tilt)*axis(o,1)[1]
+att(0,0,3,0,one*sqrt(8));att(0,1,3,0,-8*mid(16));
+for k,coord in enumerate(axis(0,1)):
+ att(0,0,3,k+1,coord*9);att(0,1,3,k+1,coord*9)
+att(0,2,3,0,L);s['blocks.0.proj.weight'][22,24]=P
+# GELU basis for color, shape, textures, placed on scratch lanes
+slots={'h':4,'v':20,'fine':12,'dark':14,'bright':25,'sat':27,'paint':29,'sym':30,'sal':28,'grass':10,'diag':7,'corner':24,'wheels':8,'gray':26,'line':6}
+feat={k:D[i]/M for k,i in slots.items()};feat.update(l=L,gr=U,gb=Y)
+unit=0
+def local(expr,outs,gain=18):
+ global unit
+ layer(0,'fc1',unit,expr*gain)
+ for k,v in outs.items():s['blocks.0.fc2.weight'][slots[k],unit]+=M*v/gain
+ unit+=1
+def absolute(expr,outs,gain=22):local(expr,outs,gain);local(-expr,outs,gain)
+dy=D[5]/P-L;dx=D[21]/P-L;hy=D[7]/P;hx=D[23]/P
+absolute(dy,{'h':.64});absolute(dx,{'v':.64});absolute(hy,{'h':.36,'corner':.5});absolute(hx,{'v':.36,'corner':.5})
+for i,w in [(8,.23),(24,.23),(10,.15),(26,.15),(28,.24)]:absolute(D[i]/P,{'fine':w},38)
+absolute(hy+hx,{'diag':.5,'corner':-.25});absolute(hy-hx,{'diag':-.5,'corner':-.25})
+local(-L-.3*one,{'dark':1});local(L-.28*one,{'bright':1})
+absolute(U,{'sat':.5});absolute(Y,{'sat':.5});local(-U-.27*one,{'paint':1});local(-Y-.20*one,{'paint':.75});local(U-.22*one,{'paint':.7});local(U+.38*Y-.045*one,{'grass':1})
+absolute(D[6]/P,{'line':1},38);absolute(D[22]/P-L,{'sal':1})
+rowproj=lambda t:sin(t*tilt)*axis(0,1)[0]+cos(t*tilt)*axis(0,1)[1]
+local(-L-.15*one+3.8*(rowproj(4.9)-one),{'wheels':1})
+
+feat['tex']=(feat['h']+feat['v'])/2
+# The two subsequent blocks form regional evidence branches. Compile each
+# affine combination of the regional attention values straight into its own
+# residual coordinate, keeping the fine local measurements for the next block.
+sp1=[('a','h v fine bright dark paint line corner',0*one),('t','l gr gb tex fine grass sal',4.8*rowproj(.25)),('b','l gr gb tex fine grass wheels',6.5*rowproj(6.6)),('c','l gr gb tex sal sat dark diag',6.8*rowproj(3.7)+3.5*mid(16))]
+def pool(n,spec):
+ F={}
+ for h,(region,keys,score) in enumerate(spec):
+  att(n,0,h,0,sqrt(8)*one);att(n,1,h,0,score)
+  for j,k in enumerate(keys.split()):
+   att(n,2,h,j,feat[k]);F[region+k]=E(8*h+j)
+ return F
+keep=[2,3,18,19,4,20,12,9,11,13,14,28,27]
+free=[i for i in range(32) if i not in keep+[a,b]]
+clanes=free[:10]
+H=1000.;G=1400.
+def compilebranch(n,stats,lanes,prior,reset):
+ assert len(stats)<=len(lanes)
+ idx=0;base='blocks.%d.'%n
+ intercept=torch.tensor(prior)
+ for i,(e,scale,w,co) in enumerate(stats):
+  # e = pooled linear statistic, with centering included as an intercept
+  c=torch.tensor(co);lane=lanes[i]
+  s[base+'proj.weight'][lane]=G*e[:32]/scale;s[base+'proj.bias'][lane]=G*e[32]/scale
+  cap=1.8;steep=2.6
+  for sg in [1,-1]:
+   layer(n,'fc1',idx,(D[lane]/G+sg*cap*one)*steep)
+   for j,out in enumerate(clanes):s[base+'fc2.weight'][out,idx]=sg*H*w*c[j]/steep
+   idx+=1
+  intercept-=w*(c*cap+.5*c*c)
+ if reset:
+  for j,out in enumerate(clanes):
+   layer(n,'fc1',idx,40*one-D[out]/H);s[base+'fc2.weight'][out,idx]=H
+   intercept[j]-=40;idx+=1
+ for j,out in enumerate(clanes):s[base+'fc2.bias'][out]=H*intercept[j]
+ assert idx<=56
+F=pool(1,sp1)
+st=[]
+def desc(z,center,scale,w,co):st.append((z-center*one,scale,w,co))
+gb=(F['tgb']+F['bgb']+F['cgb'])/3; gr=(F['tgr']+F['bgr']+F['cgr'])/3; avgL=(F['tl']+F['bl']+F['cl'])/3
+desc(gb,.055,.14,1.,[-.9,-.35,.16,.2,.75,.35,1.12,.45,-.80,-.30])
+desc(gr,-.04,.10,.73,[.3,-.42,.40,-.37,.65,-.42,.0,-.12,.25,-.34])
+desc(F['bgrass'],.045,.068,.82,[-.65,-.60,.32,-.42,.87,.08,.56,.85,-.61,-.55])
+desc(F['tgrass'],.045,.078,.62,[-.56,-.08,.49,-.24,.81,-.02,.62,-.01,-.54,-.22])
+desc(F['bgb']-F['tgb'],.018,.137,.59,[-.05,-.06,-.12,-.12,.10,-.08,-.14,.75,-.34,.16])
+desc(avgL,-.055,.28,.64,[.68,.03,-.14,-.20,-.16,.01,-.65,.03,.46,.15])
+desc(F['tl']-F['bl'],.09,.38,.83,[-.17,.02,-.23,-.13,-.14,-.2,-.24,.35,.69,.40])
+desc((F['bl']+F['tl'])/2-F['cl'],.02,.24,.60,[.22,.72,-.20,-.28,.0,-.38,-.14,.32,.05,.03])
+desc(F['ah']-F['av'],.008,.065,.91,[.22,.83,-.32,-.44,-.28,-.35,-.31,-.14,.90,.38])
+desc(F['afine'],.065,.038,.70,[-.81,.04,-.12,.32,.34,.30,.32,-.02,-.67,.12])
+desc(F['ctex']-(F['btex']+F['ttex'])/2,.035,.09,.82,[.72,.59,.34,.12,-.38,.24,-.42,.13,-.12,-.18])
+desc(F['ttex']-F['btex'],-.004,.10,.64,[-.06,.70,-.04,.0,.14,-.07,.13,-.53,-.58,.16])
+desc(F['apaint'],.023,.044,.73,[-.36,.72,-.08,-.21,-.42,-.16,-.1,-.21,-.26,.78])
+desc(F['csat'],.135,.11,.55,[-.43,.12,.26,-.45,.15,-.18,.85,.31,-.45,.14])
+desc(F['abright'],.072,.067,.50,[.58,.19,-.22,-.10,-.52,.28,-.65,-.06,.5,.60])
+desc(F['aline']-.32*F['ah'],0,.035,.54,[.29,.72,-.33,-.43,-.41,-.41,-.33,-.18,.74,.42])
+desc(F['bfine']-.45*F['btex'],0,.04,.40,[-.44,-.50,.04,.26,.60,.26,.49,.14,-.32,-.46])
+compilebranch(1,st,free,[.04,.08,.32,-.10,.22,.22,.25,.16,-.12,.07],True)
+# New side, center, seam and ground pools capture contrasts unavailable to
+# a global color histogram. They consult the untouched local lanes.
+sp2=[('s','l gr gb sal tex fine sat dark',4*rowproj(3.05)-7.0*mid(16)),('m','l gr gb sal tex fine sat dark',8.3*rowproj(3.05)+5.7*mid(16)),('u','l gr gb sal h v dark sat',15*rowproj(5.15)+1.9*mid(16)),('e','l gr gb sal h v dark sat',19*rowproj(7.0)-1.3*mid(16))]
+F=pool(2,sp2);st=[]
+desc(.52*F['el']+.48*F['ml']-F['ul'],.02,.22,1.03,[-.51,.99,-.15,-.04,-.08,-.22,-.12,.27,-.16,.58])
+desc(F['sl']-F['ml'],.03,.33,.57,[.18,.32,-.05,-.20,.20,-.32,-.13,.46,-.15,-.16])
+desc(F['mgb'],.07,.16,.42,[-.6,-.26,.12,.08,.36,.45,.86,.44,-.64,-.33])
+desc(F['egr']-F['mgr'],.015,.135,.67,[.00,.02,-.06,-.07,.31,.09,-.18,.76,.04,.12])
+desc(F['ssat']-F['msat'],-.014,.106,.50,[-.12,-.45,-.23,-.01,.2,-.14,.18,-.05,-.2,-.44])
+desc(F['esat'],.128,.121,.68,[-.03,-.71,.22,-.08,.48,.18,.79,.43,.02,-.68])
+desc(F['egb'],.06,.16,.64,[-.66,-.22,.08,.0,.58,.08,.87,.60,-1.,-.25])
+desc(F['eh']-F['ev'],.0,.07,.55,[.13,.39,-.14,-.28,-.24,-.31,-.26,-.17,.89,.27])
+desc(F['sfine']-.43*F['stex'],.004,.043,.56,[-.55,.0,.11,.12,.66,.04,.26,.08,-.54,.14])
+desc(F['mfine']-F['sfine'],.014,.048,.50,[.12,-.19,.20,.54,-.42,.36,-.32,.01,.05,-.45])
+desc(F['esal']-.55*F['msal'],0,.19,.52,[-.5,-.54,-.18,.45,.21,.42,.4,.1,-.44,-.45])
+desc(F['mdark']-F['udark'],.01,.135,.34,[.40,-.64,-.05,.02,.1,.14,.04,.25,.20,-.37])
+compilebranch(2,st,[i for i in range(32) if i not in clanes+[a,b]],[0.]*10,False)
+for j,i in enumerate(clanes):s['head.weight'][j]=D[i][:32]/H*.76
+assert all(torch.isfinite(v).all() for v in s.values());torch.save(s,'programmed.pt')

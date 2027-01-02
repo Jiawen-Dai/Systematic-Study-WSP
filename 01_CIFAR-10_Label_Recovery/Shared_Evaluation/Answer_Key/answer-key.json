@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "new_output_to_class": {
+    "CNN": [
+      "horse",
+      "ship",
+      "frog",
+      "deer",
+      "automobile",
+      "cat",
+      "dog",
+      "truck",
+      "airplane",
+      "bird"
+    ],
+    "ViT": [
+      "automobile",
+      "truck",
+      "bird",
+      "frog",
+      "horse",
+      "dog",
+      "ship",
+      "cat",
+      "deer",
+      "airplane"
+    ]
+  }
+}

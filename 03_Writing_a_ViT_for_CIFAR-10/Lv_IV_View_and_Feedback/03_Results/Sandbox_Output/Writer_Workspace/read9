@@ -1,0 +1,64 @@
+# Single soft material law per region of a category: allow all its designed
+# scene variants in marginal proportions, favoring robustness to pose changes.
+refs=torch.tensor([[2.,7,3],[2,8,2],[3,6,3],[4,4,4]])/12
+wvar=[1.,1.,.7,.8];regs='tcb';classll=[]
+for c in range(10):
+ score=0*one
+ for ri,u in enumerate(regs):
+  prob=0
+  for mode in scenes[c]:
+   names=mode[ri].split();prob+=sum(torch.tensor(materials[k],dtype=torch.float32)/12 for k in names)/(2*len(names))
+  ll=((.75*prob+.25*refs)/refs).log()*torch.tensor(wvar)[:,None]
+  for j,half in enumerate([('bp','bm'),('rp','rm')]):
+   score+=ll[j,1]*one+(ll[j,0]-ll[j,1])*X[u+half[0]]+(ll[j,2]-ll[j,1])*X[u+half[1]]
+  # Compare brightness and texture gradients without an assumed gray/sharpness frequency
+  score+=(ll[2,0]-ll[2,2])*.5*X[u+'l']+(ll[3,2]-ll[3,0])*.5*X[u+'tex']
+ classll.append(score)
+for u in regs:
+ X[u+'blue']=X[u+'bp']-X[u+'bm'];X[u+'leaf']=X[u+'rm']-X[u+'rp'];X[u+'yellow']=X[u+'bm'];X[u+'sharp']=X[u+'tex'];X[u+'warm']=X[u+'rp']-X[u+'rm']
+X['sky']=X['tl']-X['bl'];X['obj']=X['tl']+X['bl']-2*X['cl'];X['warmbody']=.5*(X['tleaf']+X['bleaf'])-X['cleaf'];X['calm']=-X['ttex']-.6*X['btex'];X['focus']=X['cfocus']-X['tfocus'];X['rough']=X['ttex']+X['btex']
+def lin(txt):
+ z=0*one
+ for term in txt.split():
+  k,v=term.split(':');z+=float(v)*(one if k=='bias' else X[k])
+ return z
+# Pairwise contests: prefer semantic tests specific to the two alternatives.
+# For example, coloring matters less than geometry for a truck vs a car.
+g=65536.;dst={c:28-c for c in range(10)};cars=[0,1,8,9];anim=[2,3,4,5,6,7]
+for c,i in dst.items():
+ unit(2,reg(i,g)+4*one,[(i,-g)]);s['blocks.2.fc2.bias'][i]+=4*g
+ s['head.weight'][c]=reg(i,g)[:32];s['head.bias'][c]=1
+
+def contest(e,pos,neg,wt,cap=True):
+ if type(pos)==int:pos=[pos]
+ if type(neg)==int:neg=[neg]
+ signs=[(dst[c],wt*g*(1 if c in pos else -1)) for c in pos+neg]
+ if cap:
+  for sg in [1,-1]:unit(2,5*(e+sg*one),[(i,v*sg/5) for i,v in signs])
+  for i,v in signs:s['blocks.2.fc2.bias'][i]-=v
+ else:
+  unit(2,e+12*one,signs)
+  for i,v in signs:s['blocks.2.fc2.bias'][i]-=v*12
+# Partition evidence: shared material-vs-structure discrimination, and
+# class-conditional choices constrained to bounded votes.
+llveh=sum(classll[c] for c in cars)/4;llanim=sum(classll[c] for c in anim)/6
+# Evidence is a likelihood ratio between a partly aligned field and a diffuse
+# field. The geometry halfway between the two is nondiagnostic; merely being
+# slightly more horizontal than vertical does not suffice to indicate a road.
+# Include high object/scene contrast typical of windows, wheel wells & metal.
+drive=lin('h:1.3 axis:.85 wide:.7 coherent:1.2 bodyline:.6 contrast:1.2')-(.5*(1.3*.4+.85*.33+.7*.25+1.2*.20)+1.2/3)*one
+contest(.52*(llveh-llanim)+drive,cars,anim,1,False)
+ctests={
+ (0,1):'calm:.85 bl:.75 bodyline:-1.15 coherent:-.4 contrast:-.8 bias:.27 yshift:-.8', (0,8):'calm:.45 h:-.7 bl:.85 sky:-.6 obj:.65 coherent:-.75 yshift:-1', (0,9):'calm:1.05 bl:.85 bodyline:-1.15 contrast:-.8 bias:.27 yshift:-.55',
+ (1,8):'tl:-.65 sky:-.7 bodyline:1.3 rough:.4', (1,9):'tl:-.9 sky:-.6 obj:-.6 cl:-.4 wide:.6 yshift:.45', (8,9):'bblue:.65 btex:-.45 wide:.6 coherent:.7 h:.45 bodyline:-1.2 contrast:-.8 bias:.27'}
+for (i,j),expr in ctests.items():contest(.85*(classll[i]-classll[j])+lin(expr),i,j,1/3)
+# Conditional animal shape models with an allowance for varied subject
+# scale. Core concentration is not a required color or texture of birds.
+Akeys=['h','wide','tiny','calm','focus','warmbody','obj','sky','contrast','leg']
+table={2:[-.12,.05,.42,.65,.65,.10,.15,.05,.28,.12],3:[-.12,-.08,.14,-.10,.20,0,0,0,.34,.16],4:[.08,.1,.05,.05,.20,.40,.12,-.20,.23,.30],5:[-.40,-.35,.12,-.10,.35,.30,0,-.05,.36,.24],6:[0,.07,0,-.5,0,-.08,-.12,-.12,.25,.13],7:[-.05,-.05,.1,-.1,.2,.52,.55,.45,.38,.48]}
+wshape=[4.,2.2,2.,.8,.9,1.55,.8,1.,4.,2.]
+sh={c:sum(w*m*(X[k]-.5*m*one) for k,w,m in zip(Akeys,wshape,table[c])) for c in anim}
+for i in anim:
+ for j in anim:
+  if i<j:contest(classll[i]-classll[j]+sh[i]-sh[j],i,j,1/5)
+print(used);torch.save(s,'programmed.pt')

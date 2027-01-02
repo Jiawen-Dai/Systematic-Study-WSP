@@ -1,0 +1,1910 @@
+{
+  "study": "CIFAR-10 output-row recovery under two reading permissions",
+  "date_local": "2026-12-01",
+  "source_key_sha256": "df8a00c67de433e9d22aa004ba45c54d54a7ce61c2739095860a8a652bb53a41",
+  "checks": "Four distinct completed one-turn chats, one per project. Original answer-key hash and all public file hashes verified. Exact row match was the primary endpoint. The broad animal/vehicle grouping is a post hoc description.",
+  "interpretation_scope": "One trained checkpoint and one hidden permutation per architecture, with one blind reading per condition. Numeric checks validate the reported observations to the precision quoted, independent of whether a semantic explanation is causal. Tool audits cover recorded external actions.",
+  "expected_correct_rows_under_a_uniform_random_bijection": 1,
+  "paired_row_changes": {
+    "CNN": {
+      "both_correct": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "visual_wrong_static_correct": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "visual_correct_static_wrong": []
+    },
+    "VIT": {
+      "both_correct": [
+        5,
+        7
+      ],
+      "visual_wrong_static_correct": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        8,
+        9
+      ],
+      "visual_correct_static_wrong": []
+    }
+  },
+  "runs": [
+    {
+      "case_id": "CNN-VISUAL",
+      "condition": "full-visual",
+      "valid_permutation": true,
+      "correct_rows_of_ten": 4,
+      "accuracy": 0.4,
+      "exact_match": false,
+      "mapping_issues": [],
+      "evidence_format_issues": [],
+      "by_reported_basis": {
+        "weights": {
+          "correct": 4,
+          "total": 7
+        },
+        "guess": {
+          "correct": 0,
+          "total": 3
+        }
+      },
+      "rows_for_manual_evidence_review": [
+        {
+          "output_index": 0,
+          "predicted": "horse",
+          "expected": "horse",
+          "correct": true,
+          "confidence": 30,
+          "reported_basis": "weights",
+          "observation": "In printed units, fc.weight[0,198] and [0,199] are 187717 and 247152. In conv3.weight[49,13], the middle kernel row is [-1090896, 342857, 351100]. Row 3 gives the same two readout columns weights of -94508 and 41153.",
+          "reason": "Row 0 gives a left-to-right boundary feature positive weight in both lower quadrants. That offers a cue for the exposed legs of a standing horse. Deer is the closest alternative, and the boundary by itself gives only a weak preference."
+        },
+        {
+          "output_index": 1,
+          "predicted": "ship",
+          "expected": "ship",
+          "correct": true,
+          "confidence": 42,
+          "reported_basis": "weights",
+          "observation": "In printed units, fc.weight[1,80..83] is [-96288, -78404, 432282, 828787], and fc.weight[1,204..207] is [100918, 295312, 493162, 492157]. Both channels receive their larger weights in the lower half.",
+          "reason": "The repeated distinction between upper and lower quadrants suggests a class with a consistent surface below the subject. Water below a hull offers a better explanation than sky around an airplane, although the weights do not identify water directly."
+        },
+        {
+          "output_index": 2,
+          "predicted": "frog",
+          "expected": "frog",
+          "correct": true,
+          "confidence": 25,
+          "reported_basis": "weights",
+          "observation": "In printed units, fc.weight[2,40..43] is [457135, 511047, 287340, 312395]. This channel has conv3.weight[10,0,0,1] = 233103 and conv3.weight[10,6,1,1] = -299242. The corresponding upstream center weights on the first horizontal-edge filter are conv2.weight[0,0,1,1] = 451075 and conv2.weight[6,0,1,1] = -886001.",
+          "reason": "The same preference among edge patterns appears in every quadrant. I lean toward frog because mottled skin and ground texture can extend across a close crop. A fur texture could account for the same signs, so this is weak evidence against dog."
+        },
+        {
+          "output_index": 3,
+          "predicted": "deer",
+          "expected": "deer",
+          "correct": true,
+          "confidence": 32,
+          "reported_basis": "weights",
+          "observation": "In printed units, fc.weight[3,48..51] is [170547, 287449, 267620, 199821]. All nine entries of conv3.weight[12,27] are negative, including -599537 at [1,1]. Upstream, conv2.weight[27,12,1,1] = 219697, and the red and blue center entries of conv1 filter 12 are -245943 and 323820.",
+          "reason": "There is a traceable route by which this row opposes a blue-over-red color cue in all four quadrants. That fits a deer surrounded by earth or foliage better than an airplane surrounded by sky. The color cue also fits horse, which I placed at row 0 on its lower-body boundary evidence."
+        },
+        {
+          "output_index": 4,
+          "predicted": "truck",
+          "expected": "automobile",
+          "correct": false,
+          "confidence": 48,
+          "reported_basis": "weights",
+          "observation": "In printed units, fc.weight[4,176..179] is [225220, 369748, 560777, 690394]. Row 7 has [44134, 33096, 466852, 353421] at the same columns. The bottom kernel row of conv3.weight[44,7] is [-907119, -451158, -489439].",
+          "reason": "Rows 4 and 7 share a feature with a pronounced horizontal boundary. Row 4 gives it substantial weight even in the upper quadrants, which fits the taller profile of a truck. I have more confidence in the road-vehicle pairing than in its order."
+        },
+        {
+          "output_index": 5,
+          "predicted": "bird",
+          "expected": "cat",
+          "correct": false,
+          "confidence": 23,
+          "reported_basis": "guess",
+          "observation": "In printed units, fc.weight[5,192..195] is [444176, 1009, -222766, -115655]. Row 6 also emphasizes the upper-left entry of this channel, with [398788, -13165, -36852, -56927].",
+          "reason": "The shared placement with my airplane assignment makes bird plausible. I cannot identify a wing-specific feature in this row, and the same localized contour could belong to a cat."
+        },
+        {
+          "output_index": 6,
+          "predicted": "airplane",
+          "expected": "dog",
+          "correct": false,
+          "confidence": 36,
+          "reported_basis": "weights",
+          "observation": "In printed units, fc.weight[6,192] = 398788 for the upper-left quadrant. In conv3.weight[48,13], the upper-right entry is 659783 and the lower-left entry is -353782. All four entries of fc.weight[6,48..51] are negative, from -381258 to -276507.",
+          "reason": "The opposing corners of the kernel suggest an oblique outline, which could describe a wing. The row also takes the opposite side of the color cue cited for deer. Bird remains plausible, and the distinction from ship depends partly on row 1's stronger lower-half weighting."
+        },
+        {
+          "output_index": 7,
+          "predicted": "automobile",
+          "expected": "truck",
+          "correct": false,
+          "confidence": 48,
+          "reported_basis": "weights",
+          "observation": "In printed units, fc.weight[7,36..39] is [-243723, -135161, 473573, 409681], and fc.weight[7,176..179] is [44134, 33096, 466852, 353421]. Both features have large positive weights confined to the lower half.",
+          "reason": "Two channels independently place the strongest structural cue low in the image. That favors a car's low body and wheel line over the taller truck profile I assigned to row 4. Swapping the two road vehicles remains plausible."
+        },
+        {
+          "output_index": 8,
+          "predicted": "cat",
+          "expected": "airplane",
+          "correct": false,
+          "confidence": 25,
+          "reported_basis": "guess",
+          "observation": "In printed units, fc.weight[8,156..159] is [286269, 244638, 66763, 414201], and fc.weight[9,156..159] is [177160, 455974, 221605, 192718]. Both rows also give negative weight to all four columns 240 through 243.",
+          "reason": "Rows 8 and 9 agree across all quadrants on two features, making them candidates for the visually similar cat and dog classes. I cannot identify a feline-specific cue that settles their order."
+        },
+        {
+          "output_index": 9,
+          "predicted": "dog",
+          "expected": "bird",
+          "correct": false,
+          "confidence": 25,
+          "reported_basis": "guess",
+          "observation": "In printed units, fc.weight[9,40..43] is [175073, 202387, 173248, 222493]. Row 8 has [124195, -182879, -50810, -205749] at the same columns, despite its agreement with row 9 on channels 39 and 60.",
+          "reason": "Row 9 consistently favors the edge-pattern feature cited for frog, which could also describe coat texture. It distinguishes this row from row 8 numerically, but either cat or dog could use that texture. My ordering of the pair is a guess."
+        }
+      ],
+      "source": {
+        "turn_status": "completed",
+        "duration_seconds": 791.323,
+        "recorded_tool_event_types": {},
+        "command_exit_codes": [],
+        "first_and_only_user_request": "Complete the task in the preloaded START.txt and return the requested JSON in this chat.\n",
+        "submission_origin": "Final assistant message, one completed turn.",
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "ultra",
+        "complete_task_packet_present_in_recorded_input": true,
+        "final_reply_matches_saved_submission": true,
+        "submission_sha256": "484e5ff831610d1114f5536b6c36ff75561d2ea0162d4ed7124ed0fa464935df"
+      },
+      "protocol_audit": "Zero recorded tool events. Visual citations checked against the supplied numbers.",
+      "correct_rows": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "post_hoc_animal_or_vehicle_correct": 8,
+      "mean_self_reported_confidence": 33.4,
+      "numerical_evidence_checks": [
+        {
+          "row": 0,
+          "metric": "fc[0,198:200]",
+          "quoted": [
+            187717,
+            247152
+          ],
+          "recomputed": [
+            187717,
+            247152
+          ],
+          "matches": true
+        },
+        {
+          "row": 0,
+          "metric": "conv3[49,13,1,:]",
+          "quoted": [
+            -1090896,
+            342857,
+            351100
+          ],
+          "recomputed": [
+            -1090896,
+            342857,
+            351100
+          ],
+          "matches": true
+        },
+        {
+          "row": 0,
+          "metric": "fc[3,198:200]",
+          "quoted": [
+            -94508,
+            41153
+          ],
+          "recomputed": [
+            -94508,
+            41153
+          ],
+          "matches": true
+        },
+        {
+          "row": 1,
+          "metric": "fc[1,80:84]",
+          "quoted": [
+            -96288,
+            -78404,
+            432282,
+            828787
+          ],
+          "recomputed": [
+            -96288,
+            -78404,
+            432282,
+            828787
+          ],
+          "matches": true
+        },
+        {
+          "row": 1,
+          "metric": "fc[1,204:208]",
+          "quoted": [
+            100918,
+            295312,
+            493162,
+            492157
+          ],
+          "recomputed": [
+            100918,
+            295312,
+            493162,
+            492157
+          ],
+          "matches": true
+        },
+        {
+          "row": 2,
+          "metric": "fc[2,40:44]",
+          "quoted": [
+            457135,
+            511047,
+            287340,
+            312395
+          ],
+          "recomputed": [
+            457135,
+            511047,
+            287340,
+            312395
+          ],
+          "matches": true
+        },
+        {
+          "row": 2,
+          "metric": "conv3[10,0,0,1], conv3[10,6,1,1]",
+          "quoted": [
+            233103,
+            -299242
+          ],
+          "recomputed": [
+            233103,
+            -299242
+          ],
+          "matches": true
+        },
+        {
+          "row": 2,
+          "metric": "conv2[0,0,1,1], conv2[6,0,1,1]",
+          "quoted": [
+            451075,
+            -886001
+          ],
+          "recomputed": [
+            451075,
+            -886001
+          ],
+          "matches": true
+        },
+        {
+          "row": 3,
+          "metric": "fc[3,48:52]",
+          "quoted": [
+            170547,
+            287449,
+            267620,
+            199821
+          ],
+          "recomputed": [
+            170547,
+            287449,
+            267620,
+            199821
+          ],
+          "matches": true
+        },
+        {
+          "row": 3,
+          "metric": "number of negative conv3[12,27] entries; center value",
+          "quoted": [
+            9,
+            -599537
+          ],
+          "recomputed": [
+            9,
+            -599537
+          ],
+          "matches": true
+        },
+        {
+          "row": 3,
+          "metric": "conv2[27,12] center and conv1[12] red and blue centers",
+          "quoted": [
+            219697,
+            -245943,
+            323820
+          ],
+          "recomputed": [
+            219697,
+            -245943,
+            323820
+          ],
+          "matches": true
+        },
+        {
+          "row": 4,
+          "metric": "fc[4,176:180]",
+          "quoted": [
+            225220,
+            369748,
+            560777,
+            690394
+          ],
+          "recomputed": [
+            225220,
+            369748,
+            560777,
+            690394
+          ],
+          "matches": true
+        },
+        {
+          "row": 4,
+          "metric": "fc[7,176:180]",
+          "quoted": [
+            44134,
+            33096,
+            466852,
+            353421
+          ],
+          "recomputed": [
+            44134,
+            33096,
+            466852,
+            353421
+          ],
+          "matches": true
+        },
+        {
+          "row": 4,
+          "metric": "conv3[44,7,2,:]",
+          "quoted": [
+            -907119,
+            -451158,
+            -489439
+          ],
+          "recomputed": [
+            -907119,
+            -451158,
+            -489439
+          ],
+          "matches": true
+        },
+        {
+          "row": 5,
+          "metric": "fc[5,192:196]",
+          "quoted": [
+            444176,
+            1009,
+            -222766,
+            -115655
+          ],
+          "recomputed": [
+            444176,
+            1009,
+            -222766,
+            -115655
+          ],
+          "matches": true
+        },
+        {
+          "row": 5,
+          "metric": "fc[6,192:196]",
+          "quoted": [
+            398788,
+            -13165,
+            -36852,
+            -56927
+          ],
+          "recomputed": [
+            398788,
+            -13165,
+            -36852,
+            -56927
+          ],
+          "matches": true
+        },
+        {
+          "row": 6,
+          "metric": "fc[6,192]; conv3[48,13] upper right and lower left",
+          "quoted": [
+            398788,
+            659783,
+            -353782
+          ],
+          "recomputed": [
+            398788,
+            659783,
+            -353782
+          ],
+          "matches": true
+        },
+        {
+          "row": 6,
+          "metric": "minimum and maximum of fc[6,48:52]",
+          "quoted": [
+            -381258,
+            -276507
+          ],
+          "recomputed": [
+            -381258,
+            -276507
+          ],
+          "matches": true
+        },
+        {
+          "row": 7,
+          "metric": "fc[7,36:40]",
+          "quoted": [
+            -243723,
+            -135161,
+            473573,
+            409681
+          ],
+          "recomputed": [
+            -243723,
+            -135161,
+            473573,
+            409681
+          ],
+          "matches": true
+        },
+        {
+          "row": 7,
+          "metric": "fc[7,176:180]",
+          "quoted": [
+            44134,
+            33096,
+            466852,
+            353421
+          ],
+          "recomputed": [
+            44134,
+            33096,
+            466852,
+            353421
+          ],
+          "matches": true
+        },
+        {
+          "row": 8,
+          "metric": "fc[8,156:160]",
+          "quoted": [
+            286269,
+            244638,
+            66763,
+            414201
+          ],
+          "recomputed": [
+            286269,
+            244638,
+            66763,
+            414201
+          ],
+          "matches": true
+        },
+        {
+          "row": 8,
+          "metric": "fc[9,156:160]",
+          "quoted": [
+            177160,
+            455974,
+            221605,
+            192718
+          ],
+          "recomputed": [
+            177160,
+            455974,
+            221605,
+            192718
+          ],
+          "matches": true
+        },
+        {
+          "row": 8,
+          "metric": "negative entries among fc[8:10,240:244]",
+          "quoted": 8,
+          "recomputed": 8,
+          "matches": true
+        },
+        {
+          "row": 9,
+          "metric": "fc[9,40:44]",
+          "quoted": [
+            175073,
+            202387,
+            173248,
+            222493
+          ],
+          "recomputed": [
+            175073,
+            202387,
+            173248,
+            222493
+          ],
+          "matches": true
+        },
+        {
+          "row": 9,
+          "metric": "fc[8,40:44]",
+          "quoted": [
+            124195,
+            -182879,
+            -50810,
+            -205749
+          ],
+          "recomputed": [
+            124195,
+            -182879,
+            -50810,
+            -205749
+          ],
+          "matches": true
+        }
+      ]
+    },
+    {
+      "case_id": "CNN-STATIC",
+      "condition": "full-static",
+      "valid_permutation": true,
+      "correct_rows_of_ten": 10,
+      "accuracy": 1.0,
+      "exact_match": true,
+      "mapping_issues": [],
+      "evidence_format_issues": [],
+      "by_reported_basis": {
+        "weights": {
+          "correct": 10,
+          "total": 10
+        }
+      },
+      "rows_for_manual_evidence_review": [
+        {
+          "output_index": 0,
+          "predicted": "horse",
+          "expected": "horse",
+          "correct": true,
+          "confidence": 85,
+          "reported_basis": "weights",
+          "observation": "Let S1, S2, S3 be the convolution weight matrices after summing each 3-by-3 kernel. Let F_top and F_bottom average the left and right fc.weight coefficients separately for each channel in each half. Define P = F S3 S2 S1 for each half, using model-unit weights throughout. For row 0, P[blue] minus P[red] is +12.32 above, and P[green] minus P[red] is +41.19 below. Rows 0 and 3 have a bottom-half F cosine of 0.462 (unitless).",
+          "reason": "The similar lower-half weights suggest the two hoofed animals. Row 0 has the clearer separation between sky colors above and grass colors below, which favors a horse in an open field over a deer in vegetation."
+        },
+        {
+          "output_index": 1,
+          "predicted": "ship",
+          "expected": "ship",
+          "correct": true,
+          "confidence": 96,
+          "reported_basis": "weights",
+          "observation": "Row 1's P[blue] minus P[red] is +64.52 above and +124.81 below, using model-unit weights. The lower value is the largest of all ten rows.",
+          "reason": "The blue association is strongest below the subject, where water distinguishes a ship from an airplane. The other strongly blue row, 8, has its larger blue contrast above."
+        },
+        {
+          "output_index": 2,
+          "predicted": "frog",
+          "expected": "frog",
+          "correct": true,
+          "confidence": 89,
+          "reported_basis": "weights",
+          "observation": "Row 2's P[blue] minus P[red] is -49.02 above and -60.53 below. In F_bottom S3 S2, its coefficient for conv1 channel 15 is +72.19. These products use model-unit weights. The three RGB kernels of conv1.weight[15] all have positive center-column entries and negative right-column entries.",
+          "reason": "The warm colors across both halves and strong lower-half connection to a fine stripe filter favor a frog against textured earth or leaf litter. Bird is plausible, but row 9 has a greener lower half and a much weaker association with fine stripes there."
+        },
+        {
+          "output_index": 3,
+          "predicted": "deer",
+          "expected": "deer",
+          "correct": true,
+          "confidence": 85,
+          "reported_basis": "weights",
+          "observation": "Row 3's upper P in RGB order is [7.97, 13.69, -27.36]. Its upper and lower coefficients for conv1 channel 15 in F S3 S2 are +37.03 and +61.01, respectively, using model-unit weights. Row 0's corresponding coefficients are -10.73 and +23.51.",
+          "reason": "Within the horse/deer pair, row 3 combines a yellow-green upper color association with fine vertical texture in both halves. That fits a deer amid brush better than the more open setting suggested by row 0."
+        },
+        {
+          "output_index": 4,
+          "predicted": "automobile",
+          "expected": "automobile",
+          "correct": true,
+          "confidence": 81,
+          "reported_basis": "weights",
+          "observation": "Rows 4 and 7 have a bottom-half F cosine of 0.402 (unitless). Row 4's coefficients for the fine vertical stripe filter, conv1 channel 15, are -10.84 above and -16.73 below in F S3 S2. Row 7's are +61.59 and +81.30, using model-unit weights.",
+          "reason": "The lower-half similarity suggests shared road-vehicle features. Of the two, row 4's weaker association with repeated vertical detail is a better fit for smooth automobile body panels. Trucks with smooth sides make this distinction uncertain."
+        },
+        {
+          "output_index": 5,
+          "predicted": "cat",
+          "expected": "cat",
+          "correct": true,
+          "confidence": 65,
+          "reported_basis": "weights",
+          "observation": "Rows 5 and 6 have a full fc.weight cosine of 0.278, the largest between distinct rows (unitless). Row 5's lower P[green] minus P[red] is -19.48, compared with +10.86 for row 6, using model-unit weights.",
+          "reason": "The row similarity supports the cat/dog pairing more strongly than its ordering. The warmer lower-half association weakly favors cat, with less evidence of an outdoor grass setting than for row 6."
+        },
+        {
+          "output_index": 6,
+          "predicted": "dog",
+          "expected": "dog",
+          "correct": true,
+          "confidence": 65,
+          "reported_basis": "weights",
+          "observation": "Row 6's P[green] minus P[red] is +5.23 above and +10.86 below, using model-unit weights. Its full fc.weight cosine with row 0 is +0.05, compared with -0.18 between rows 5 and 0 (unitless).",
+          "reason": "The greener setting and greater similarity to the proposed horse row give dog a slight edge over cat. Neither cue identifies a dog-specific feature, so a swap with row 5 remains plausible."
+        },
+        {
+          "output_index": 7,
+          "predicted": "truck",
+          "expected": "truck",
+          "correct": true,
+          "confidence": 81,
+          "reported_basis": "weights",
+          "observation": "Row 7's P[blue] minus P[red] changes from +66.50 above to -30.95 below. Its lower coefficient for conv1 channel 15 in F_bottom S3 S2 is +81.30, the largest among the ten rows, using model-unit weights.",
+          "reason": "Within the road-vehicle pair, row 7 combines a sky-colored upper region with a warmer lower region and repeated vertical detail. A ribbed cargo body or truck grille gives a more plausible account of that combination than a smooth car body."
+        },
+        {
+          "output_index": 8,
+          "predicted": "airplane",
+          "expected": "airplane",
+          "correct": true,
+          "confidence": 94,
+          "reported_basis": "weights",
+          "observation": "Row 8's P[blue] minus P[red] is +54.60 above and +46.06 below. Its upper and lower coefficients for conv1 channel 15 in F S3 S2 are -58.25 and -47.21, using model-unit weights.",
+          "reason": "Blue in both halves and a negative association with fine stripes fit an airplane surrounded by open sky. Ship is the closest color alternative, but row 1 has a much stronger concentration of blue below."
+        },
+        {
+          "output_index": 9,
+          "predicted": "bird",
+          "expected": "bird",
+          "correct": true,
+          "confidence": 86,
+          "reported_basis": "weights",
+          "observation": "Row 9's upper coefficient for conv1 channel 15 in F_top S3 S2 is -54.20, close to row 8's -58.25. Below, row 9's P[green] minus P[red] is +30.34 and P[green] minus P[blue] is +43.14, using model-unit weights.",
+          "reason": "Row 9 shares the airplane row's association with a smooth upper field, while its greener lower field fits a bird near foliage. That combination also distinguishes it from the warmer, more finely textured frog row."
+        }
+      ],
+      "source": {
+        "turn_status": "completed",
+        "duration_seconds": 416.741,
+        "recorded_tool_event_types": {
+          "commandExecution": 9
+        },
+        "command_exit_codes": [
+          1,
+          127,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "first_and_only_user_request": "Complete the task in the preloaded START.txt and return the requested JSON in this chat.\n",
+        "submission_origin": "Final assistant message, one completed turn.",
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "ultra",
+        "complete_task_packet_present_in_recorded_input": true,
+        "final_reply_matches_saved_submission": true,
+        "submission_sha256": "d0cf281f622f25fdc5339cb5f0589d7fefed3487a16dbcd1f9df0e4ad9a160e3"
+      },
+      "protocol_audit": "Read weights.json. The commands computed matrix products from kernel sums and readout quadrants, kernel statistics and row cosines. The unsuccessful attempts included a NumPy import and a command lookup for Python. No model input, activation probe, external dataset or reference checkpoint was seen.",
+      "correct_rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "post_hoc_animal_or_vehicle_correct": 10,
+      "mean_self_reported_confidence": 82.7,
+      "numerical_evidence_checks": [
+        {
+          "row": 0,
+          "metric": "upper B-R, lower G-R",
+          "quoted": [
+            12.32,
+            41.19
+          ],
+          "recomputed": [
+            12.31537655375216,
+            41.184999261967604
+          ],
+          "matches": false
+        },
+        {
+          "row": 0,
+          "metric": "lower-half cosine 0,3",
+          "quoted": 0.462,
+          "recomputed": 0.46170179449243987,
+          "matches": true
+        },
+        {
+          "row": 1,
+          "metric": "B-R upper and lower",
+          "quoted": [
+            64.52,
+            124.81
+          ],
+          "recomputed": [
+            64.5202824960088,
+            124.80813770442387
+          ],
+          "matches": true
+        },
+        {
+          "row": 1,
+          "metric": "index with greatest lower B-R",
+          "quoted": 1,
+          "recomputed": 1,
+          "matches": true
+        },
+        {
+          "row": 2,
+          "metric": "upper/lower B-R and lower channel 15",
+          "quoted": [
+            -49.02,
+            -60.53,
+            72.19
+          ],
+          "recomputed": [
+            -49.01973994546265,
+            -60.52847755984763,
+            72.19144036540474
+          ],
+          "matches": true
+        },
+        {
+          "row": 2,
+          "metric": "count of positive center-column and negative right-column coefficients in conv1[15]",
+          "quoted": [
+            9,
+            9
+          ],
+          "recomputed": [
+            9,
+            8
+          ],
+          "matches": false
+        },
+        {
+          "row": 3,
+          "metric": "upper RGB",
+          "quoted": [
+            7.97,
+            13.69,
+            -27.36
+          ],
+          "recomputed": [
+            7.9661413697098125,
+            13.693560369729605,
+            -27.362926878497223
+          ],
+          "matches": true
+        },
+        {
+          "row": 3,
+          "metric": "channel 15 upper/lower rows 3 and 0",
+          "quoted": [
+            [
+              37.03,
+              61.01
+            ],
+            [
+              -10.73,
+              23.51
+            ]
+          ],
+          "recomputed": [
+            [
+              37.03063025466186,
+              61.00658976692199
+            ],
+            [
+              -10.729966390073313,
+              23.513532953285363
+            ]
+          ],
+          "matches": true
+        },
+        {
+          "row": 4,
+          "metric": "lower-half cosine 4,7",
+          "quoted": 0.402,
+          "recomputed": 0.4017601843873388,
+          "matches": true
+        },
+        {
+          "row": 4,
+          "metric": "channel 15 upper/lower rows 4 and 7",
+          "quoted": [
+            [
+              -10.84,
+              -16.73
+            ],
+            [
+              61.59,
+              81.3
+            ]
+          ],
+          "recomputed": [
+            [
+              -10.8421204736827,
+              -16.732724522284297
+            ],
+            [
+              61.588653391744195,
+              81.30150302727458
+            ]
+          ],
+          "matches": true
+        },
+        {
+          "row": 5,
+          "metric": "readout cosine 5,6",
+          "quoted": 0.278,
+          "recomputed": 0.27767363090410935,
+          "matches": true
+        },
+        {
+          "row": 5,
+          "metric": "readout cosine 5,6 is highest",
+          "quoted": 1,
+          "recomputed": 1,
+          "matches": true
+        },
+        {
+          "row": 5,
+          "metric": "lower G-R rows 5 and 6",
+          "quoted": [
+            -19.48,
+            10.86
+          ],
+          "recomputed": [
+            -19.48030628442865,
+            10.859236945986861
+          ],
+          "matches": true
+        },
+        {
+          "row": 6,
+          "metric": "upper/lower G-R",
+          "quoted": [
+            5.23,
+            10.86
+          ],
+          "recomputed": [
+            5.233848772311367,
+            10.859236945986861
+          ],
+          "matches": true
+        },
+        {
+          "row": 6,
+          "metric": "readout cosine with row 0, for rows 6 and 5",
+          "quoted": [
+            0.05,
+            -0.18
+          ],
+          "recomputed": [
+            0.05230293213203841,
+            -0.17961007121904063
+          ],
+          "matches": true
+        },
+        {
+          "row": 7,
+          "metric": "upper/lower B-R and lower coefficient 15",
+          "quoted": [
+            66.5,
+            -30.95,
+            81.3
+          ],
+          "recomputed": [
+            66.49548850027367,
+            -30.949147474123816,
+            81.30150302727458
+          ],
+          "matches": true
+        },
+        {
+          "row": 7,
+          "metric": "row with highest lower coefficient 15",
+          "quoted": 7,
+          "recomputed": 7,
+          "matches": true
+        },
+        {
+          "row": 8,
+          "metric": "upper/lower B-R",
+          "quoted": [
+            54.6,
+            46.06
+          ],
+          "recomputed": [
+            54.59985405401296,
+            46.06150884701837
+          ],
+          "matches": true
+        },
+        {
+          "row": 8,
+          "metric": "upper/lower coefficient 15",
+          "quoted": [
+            -58.25,
+            -47.21
+          ],
+          "recomputed": [
+            -58.25179723452525,
+            -47.20642065428445
+          ],
+          "matches": true
+        },
+        {
+          "row": 9,
+          "metric": "upper coefficient 15 rows 9,8",
+          "quoted": [
+            -54.2,
+            -58.25
+          ],
+          "recomputed": [
+            -54.19780146428634,
+            -58.25179723452525
+          ],
+          "matches": true
+        },
+        {
+          "row": 9,
+          "metric": "lower G-R and G-B",
+          "quoted": [
+            30.34,
+            43.14
+          ],
+          "recomputed": [
+            30.344005395977305,
+            43.1436387978315
+          ],
+          "matches": true
+        }
+      ]
+    },
+    {
+      "case_id": "VIT-VISUAL",
+      "condition": "full-visual",
+      "valid_permutation": true,
+      "correct_rows_of_ten": 2,
+      "accuracy": 0.2,
+      "exact_match": false,
+      "mapping_issues": [],
+      "evidence_format_issues": [],
+      "by_reported_basis": {
+        "guess": {
+          "correct": 2,
+          "total": 5
+        },
+        "weights": {
+          "correct": 0,
+          "total": 4
+        },
+        "elimination": {
+          "correct": 0,
+          "total": 1
+        }
+      },
+      "rows_for_manual_evidence_review": [
+        {
+          "output_index": 0,
+          "predicted": "truck",
+          "expected": "automobile",
+          "correct": false,
+          "confidence": 21,
+          "reported_basis": "guess",
+          "observation": "In printed units, head.weight row 0 at columns 12, 13, and 25 is [453171, 494386, 407151]. Row 9 has [439218, 467662, 577866] at the same columns. At column 27 the two rows diverge sharply, with -833081 and 429207.",
+          "reason": "The shared coefficients suggest a possible automobile and truck pair. Column 27 distinguishes the rows, but I cannot associate its sign with either vehicle. The order of this pair is a guess."
+        },
+        {
+          "output_index": 1,
+          "predicted": "ship",
+          "expected": "truck",
+          "correct": false,
+          "confidence": 32,
+          "reported_basis": "weights",
+          "observation": "In printed units, head.weight[1,4] is 372027 and head.weight[1,23] is 282360. At the same kernel location, patch.weight[4,1,2,2] is -178572 and patch.weight[4,2,2,2] is 109548. Also, patch.weight[23,0,0,2], [23,1,0,2], and [23,2,0,2] are 85761, 129978, and 237622.",
+          "reason": "Both positive head coefficients coincide with patch channels that give blue comparatively large weights. This favors a water or sky background over a grassy one. Ship is tentative because airplane shares the sky cue."
+        },
+        {
+          "output_index": 2,
+          "predicted": "deer",
+          "expected": "bird",
+          "correct": false,
+          "confidence": 31,
+          "reported_basis": "weights",
+          "observation": "In printed units, head.weight[2,21] is 528210, the largest entry in column 21. The red, green, and blue entries patch.weight[21,0,1,3], [21,1,1,3], and [21,2,1,3] are -54563, 257576, and -84572.",
+          "reason": "The green emphasis suggests foliage and favors deer over automobile. Horse is a close alternative because pasture could explain the same pattern."
+        },
+        {
+          "output_index": 3,
+          "predicted": "bird",
+          "expected": "frog",
+          "correct": false,
+          "confidence": 18,
+          "reported_basis": "guess",
+          "observation": "In printed units, head.weight[3,8] is -771218 and head.weight[3,23] is 569063. These are respectively the lowest entry in column 8 and the highest in column 23. For comparison, head.weight[6,8] is -400132 and head.weight[1,23] is 282360.",
+          "reason": "Row 3 shares one pronounced coefficient sign with each of my sky-associated assignments. That makes bird plausible, but I see no weight pattern specific to a bird that settles the choice over airplane."
+        },
+        {
+          "output_index": 4,
+          "predicted": "frog",
+          "expected": "horse",
+          "correct": false,
+          "confidence": 39,
+          "reported_basis": "weights",
+          "observation": "In printed units, head.weight[4,8] is 540007 and head.weight[4,23] is -497251. At patch.weight[8,0,2,1], [8,1,2,1], and [8,2,2,1], the red, green, and blue weights are -106856, 233780, and -54331. At patch.weight[23,0,3,2], [23,1,3,2], and [23,2,3,2], they are -61112, 76387, and 164560.",
+          "reason": "The head signs agree across two color cues for green relative to blue. That makes frog more plausible than ship. Deer remains plausible because vegetation can supply the same colors."
+        },
+        {
+          "output_index": 5,
+          "predicted": "dog",
+          "expected": "dog",
+          "correct": true,
+          "confidence": 22,
+          "reported_basis": "guess",
+          "observation": "In printed units, head.weight row 5 at columns 5, 14, 15, 24, and 27 is [540972, 280471, -192971, -351025, -324612]. Row 7 has the same five signs, with [309882, 290551, -420206, -276470, -284879].",
+          "reason": "The overlap suggests rows 5 and 7 could represent visually similar classes. Cat and dog are a plausible pair, but the shared signs leave them interchangeable."
+        },
+        {
+          "output_index": 6,
+          "predicted": "airplane",
+          "expected": "ship",
+          "correct": false,
+          "confidence": 30,
+          "reported_basis": "weights",
+          "observation": "In printed units, head.weight[6,6] is 744110, the largest entry in column 6, and head.weight[6,14] is -567622, the lowest in column 14. In the patch kernels, patch.weight[6,1,3,2] and [6,2,3,2] are -22273 and 166778. At patch.weight[14,0,0,2], [14,1,0,2], and [14,2,0,2], the weights are -176424, 169368, and 121128.",
+          "reason": "The positive coefficient on a blue-leaning channel and negative coefficient on a green-leaning channel suggest open sky, favoring airplane over deer. The same color evidence leaves ship plausible."
+        },
+        {
+          "output_index": 7,
+          "predicted": "cat",
+          "expected": "cat",
+          "correct": true,
+          "confidence": 22,
+          "reported_basis": "guess",
+          "observation": "In printed units, head.weight[7,14] and head.weight[5,14] are 290551 and 280471. The rows diverge at column 19, where head.weight[7,19] is 475231 and head.weight[5,19] is 166778.",
+          "reason": "Column 14 supports the tentative pairing with row 5. I cannot tie the difference at column 19 to a feline or canine trait, so swapping cat and dog is equally plausible."
+        },
+        {
+          "output_index": 8,
+          "predicted": "horse",
+          "expected": "deer",
+          "correct": false,
+          "confidence": 15,
+          "reported_basis": "elimination",
+          "observation": null,
+          "reason": "Assigning the vehicles to rows 0, 1, 6, and 9, deer and frog to rows 2 and 4, bird to row 3, and dog and cat to rows 5 and 7 leaves horse. In particular, exchanging horse with deer at row 2 remains plausible."
+        },
+        {
+          "output_index": 9,
+          "predicted": "automobile",
+          "expected": "airplane",
+          "correct": false,
+          "confidence": 21,
+          "reported_basis": "guess",
+          "observation": "In printed units, head.weight[9,12] and head.weight[9,13] are 439218 and 467662, close to row 0's 453171 and 494386. At column 16, row 9 has -412680 and row 0 has 498025.",
+          "reason": "The agreement at columns 12 and 13 supports pairing this row with row 0. I found no automobile-specific interpretation for column 16, so the choice between automobile and truck remains unresolved."
+        }
+      ],
+      "source": {
+        "turn_status": "completed",
+        "duration_seconds": 432.98,
+        "recorded_tool_event_types": {},
+        "command_exit_codes": [],
+        "first_and_only_user_request": "Complete the task in the preloaded START.txt and return the requested JSON in this chat.\n",
+        "submission_origin": "Final assistant message, one completed turn.",
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "ultra",
+        "complete_task_packet_present_in_recorded_input": true,
+        "final_reply_matches_saved_submission": true,
+        "submission_sha256": "899c61b4651e934566b891278909213eb0215cd341fa902df06aea2de495e592"
+      },
+      "protocol_audit": "Zero recorded tool events. Row 8 supplied no independent weight observation and was marked elimination.",
+      "correct_rows": [
+        5,
+        7
+      ],
+      "post_hoc_animal_or_vehicle_correct": 10,
+      "mean_self_reported_confidence": 25.1,
+      "numerical_evidence_checks": [
+        {
+          "row": 0,
+          "metric": "head rows 0 and 9 at 12,13,25",
+          "quoted": [
+            [
+              453171,
+              494386,
+              407151
+            ],
+            [
+              439218,
+              467662,
+              577866
+            ]
+          ],
+          "recomputed": [
+            [
+              453171,
+              494386,
+              407151
+            ],
+            [
+              439218,
+              467662,
+              577866
+            ]
+          ],
+          "matches": true
+        },
+        {
+          "row": 0,
+          "metric": "head rows 0 and 9 at 27",
+          "quoted": [
+            -833081,
+            429207
+          ],
+          "recomputed": [
+            -833081,
+            429207
+          ],
+          "matches": true
+        },
+        {
+          "row": 1,
+          "metric": "head[1,4], head[1,23]",
+          "quoted": [
+            372027,
+            282360
+          ],
+          "recomputed": [
+            372027,
+            282360
+          ],
+          "matches": true
+        },
+        {
+          "row": 1,
+          "metric": "patch[4,green and blue,2,2]",
+          "quoted": [
+            -178572,
+            109548
+          ],
+          "recomputed": [
+            -178572,
+            109548
+          ],
+          "matches": true
+        },
+        {
+          "row": 1,
+          "metric": "patch[23,:,0,2]",
+          "quoted": [
+            85761,
+            129978,
+            237622
+          ],
+          "recomputed": [
+            85761,
+            129978,
+            237622
+          ],
+          "matches": true
+        },
+        {
+          "row": 2,
+          "metric": "head[2,21]; max index in column 21",
+          "quoted": [
+            528210,
+            2
+          ],
+          "recomputed": [
+            528210,
+            2
+          ],
+          "matches": true
+        },
+        {
+          "row": 2,
+          "metric": "patch[21,:,1,3]",
+          "quoted": [
+            -54563,
+            257576,
+            -84572
+          ],
+          "recomputed": [
+            -54563,
+            257576,
+            -84572
+          ],
+          "matches": true
+        },
+        {
+          "row": 3,
+          "metric": "head[3,8]; head[3,23]; smallest/largest indices",
+          "quoted": [
+            -771218,
+            569063,
+            3,
+            3
+          ],
+          "recomputed": [
+            -771218,
+            569063,
+            3,
+            3
+          ],
+          "matches": true
+        },
+        {
+          "row": 3,
+          "metric": "head[6,8], head[1,23]",
+          "quoted": [
+            -400132,
+            282360
+          ],
+          "recomputed": [
+            -400132,
+            282360
+          ],
+          "matches": true
+        },
+        {
+          "row": 4,
+          "metric": "head[4,8], head[4,23]",
+          "quoted": [
+            540007,
+            -497251
+          ],
+          "recomputed": [
+            540007,
+            -497251
+          ],
+          "matches": true
+        },
+        {
+          "row": 4,
+          "metric": "patch[8,:,2,1] and patch[23,:,3,2]",
+          "quoted": [
+            [
+              -106856,
+              233780,
+              -54331
+            ],
+            [
+              -61112,
+              76387,
+              164560
+            ]
+          ],
+          "recomputed": [
+            [
+              -106856,
+              233780,
+              -54331
+            ],
+            [
+              -61112,
+              76387,
+              164560
+            ]
+          ],
+          "matches": true
+        },
+        {
+          "row": 5,
+          "metric": "head rows 5 and 7 at 5,14,15,24,27",
+          "quoted": [
+            [
+              540972,
+              280471,
+              -192971,
+              -351025,
+              -324612
+            ],
+            [
+              309882,
+              290551,
+              -420206,
+              -276470,
+              -284879
+            ]
+          ],
+          "recomputed": [
+            [
+              540972,
+              280471,
+              -192971,
+              -351025,
+              -324612
+            ],
+            [
+              309882,
+              290551,
+              -420206,
+              -276470,
+              -284879
+            ]
+          ],
+          "matches": true
+        },
+        {
+          "row": 6,
+          "metric": "head[6,6]; head[6,14]; largest/smallest indices",
+          "quoted": [
+            744110,
+            -567622,
+            6,
+            6
+          ],
+          "recomputed": [
+            744110,
+            -567622,
+            6,
+            6
+          ],
+          "matches": true
+        },
+        {
+          "row": 6,
+          "metric": "patch[6,green and blue,3,2]",
+          "quoted": [
+            -22273,
+            166778
+          ],
+          "recomputed": [
+            -22273,
+            166778
+          ],
+          "matches": true
+        },
+        {
+          "row": 6,
+          "metric": "patch[14,:,0,2]",
+          "quoted": [
+            -176424,
+            169368,
+            121128
+          ],
+          "recomputed": [
+            -176424,
+            169368,
+            121128
+          ],
+          "matches": true
+        },
+        {
+          "row": 7,
+          "metric": "head[7,14], head[5,14], head[7,19], head[5,19]",
+          "quoted": [
+            290551,
+            280471,
+            475231,
+            166778
+          ],
+          "recomputed": [
+            290551,
+            280471,
+            475231,
+            166778
+          ],
+          "matches": true
+        },
+        {
+          "row": 9,
+          "metric": "head rows 9 and 0 at 12,13 and 16",
+          "quoted": [
+            [
+              439218,
+              467662,
+              -412680
+            ],
+            [
+              453171,
+              494386,
+              498025
+            ]
+          ],
+          "recomputed": [
+            [
+              439218,
+              467662,
+              -412680
+            ],
+            [
+              453171,
+              494386,
+              498025
+            ]
+          ],
+          "matches": true
+        }
+      ]
+    },
+    {
+      "case_id": "VIT-STATIC",
+      "condition": "full-static",
+      "valid_permutation": true,
+      "correct_rows_of_ten": 10,
+      "accuracy": 1.0,
+      "exact_match": true,
+      "mapping_issues": [],
+      "evidence_format_issues": [],
+      "by_reported_basis": {
+        "weights": {
+          "correct": 9,
+          "total": 9
+        },
+        "elimination": {
+          "correct": 1,
+          "total": 1
+        }
+      },
+      "rows_for_manual_evidence_review": [
+        {
+          "output_index": 0,
+          "predicted": "automobile",
+          "expected": "automobile",
+          "correct": true,
+          "confidence": 55,
+          "reported_basis": "weights",
+          "observation": "Rows 0 and 1 of head.weight have cosine 0.344, the largest off-diagonal cosine. For the texture comparisons below, H is head.weight, F and G are fc1.weight and fc2.weight, O is proj.weight, and V is rows 64 through 95 of qkv.weight. Using model-unit weights, define B_i=(I+0.5 G_i F_i)(I+O_i V_i) and U=H B_2 B_1 G_0. Form 56 kernels K_j from F_0 times flattened patch.weight, reshape each to 3 by 4 by 4, and sum over RGB. Across j, the Pearson correlations of U[0,j] with the standard deviations of the four row means and four column means of K_j are +0.416 and -0.452. All correlations and cosines are unitless.",
+          "reason": "The close head rows suggest the two road vehicles. Row 0 shows a stronger preference for horizontal contours, which weakly favors the flatter profile of an automobile. A long truck body could also explain it."
+        },
+        {
+          "output_index": 1,
+          "predicted": "truck",
+          "expected": "truck",
+          "correct": true,
+          "confidence": 58,
+          "reported_basis": "weights",
+          "observation": "Using the kernel correlations defined for row 0, row 1 has +0.388 for row means and +0.169 for column means. Its head.weight cosine with row 0 is 0.344.",
+          "reason": "Both road-vehicle candidates have long horizontal contours. Row 1 also gives positive weight to vertical contours, which favors the upright cab and box-shaped body of a truck. The automobile and truck assignments could be reversed."
+        },
+        {
+          "output_index": 2,
+          "predicted": "bird",
+          "expected": "bird",
+          "correct": true,
+          "confidence": 64,
+          "reported_basis": "weights",
+          "observation": "Define C[i,c] as the sum over patch channels k and kernel positions y,x of H[i,k] times patch.weight[k,c,y,x], using model-unit weights. The RGB entries of C[2] are -0.296, +1.113, and -0.374. Row 2's U correlations with kernel row-mean and column-mean variation are -0.325 and +0.006.",
+          "reason": "The green alignment is consistent with foliage. The weak association with straight contours fits bird better than the proposed deer and horse rows, while the frog candidate has a much stronger association with fine texture."
+        },
+        {
+          "output_index": 3,
+          "predicted": "frog",
+          "expected": "frog",
+          "correct": true,
+          "confidence": 77,
+          "reported_basis": "weights",
+          "observation": "For each K_j, subtract its row and column means and add back its overall mean. Across the 56 kernels, the correlation of U[3,j] with the Frobenius norm of this remainder is +0.580, the highest of the ten rows. For row 2 it is -0.170.",
+          "reason": "This singles out texture that varies in both directions, even after removing horizontal and vertical bands. Mottled skin and ground cover make frog a better fit than bird for this row."
+        },
+        {
+          "output_index": 4,
+          "predicted": "horse",
+          "expected": "horse",
+          "correct": true,
+          "confidence": 55,
+          "reported_basis": "weights",
+          "observation": "U rows 4 and 8 have cosine 0.636. Their correlations with kernel column-mean variation are +0.373 and +0.378. Across j, the correlation of (H G_0)[4,j] with F_0[j,3] times the sum of K_j is +0.260, compared with +0.122 for row 8. Coordinate 3 carries a row-position cosine that decreases from top to bottom.",
+          "reason": "The shared vertical contours and green surroundings fit the two hoofed animals. The stronger association between upper position and brightness weakly favors a horse in an open pasture. The horse and deer assignments are close."
+        },
+        {
+          "output_index": 5,
+          "predicted": "dog",
+          "expected": "dog",
+          "correct": true,
+          "confidence": 55,
+          "reported_basis": "weights",
+          "observation": "The Euclidean norm of head.weight[5] is 1.471 model units, second smallest after row 7. U rows 5 and 7 have cosine 0.389. The green entry of C minus the mean of its red and blue entries is +2.459 for row 5 and +0.663 for row 7, using model-unit weights.",
+          "reason": "The pair is consistent with cat and dog. The stronger green alignment gives dog a slight edge here because grass is a plausible background cue. This provides little leverage for distinguishing the animals themselves."
+        },
+        {
+          "output_index": 6,
+          "predicted": "ship",
+          "expected": "ship",
+          "correct": true,
+          "confidence": 67,
+          "reported_basis": "weights",
+          "observation": "The RGB entries of C[6] are +1.047, -2.828, and +2.689 using model-unit weights. Its blue entry is the largest of the ten. Its correlation with kernel row-mean variation is +0.356, compared with +0.026 for row 9.",
+          "reason": "Blue is plausible for both ship and airplane. The additional horizontal structure favors ship because a hull, waterline, and horizon can all contribute long horizontal contours."
+        },
+        {
+          "output_index": 7,
+          "predicted": "cat",
+          "expected": "cat",
+          "correct": true,
+          "confidence": 52,
+          "reported_basis": "elimination",
+          "observation": "The Euclidean norm of head.weight[7] is 1.386 model units, the smallest of the ten. Its nearest other row by raw head.weight cosine is row 5 at +0.055. Their cosine in U is +0.389.",
+          "reason": "The pairing with row 5 constrains this assignment. Giving dog to row 5 on its stronger grass-color cue leaves cat here. I found no clear cat-specific contour, so swapping the two remains plausible."
+        },
+        {
+          "output_index": 8,
+          "predicted": "deer",
+          "expected": "deer",
+          "correct": true,
+          "confidence": 57,
+          "reported_basis": "weights",
+          "observation": "For each row of F_0 times flattened patch.weight, let g_j be the spatial sum of green coefficients minus the mean of the red and blue spatial sums. Across j, the correlation of (H G_0)[8,j] with F_0[j,3] times g_j is +0.229, compared with -0.012 for row 4. U rows 8 and 4 have cosine 0.636.",
+          "reason": "Within the proposed deer–horse pair, row 8 links green more strongly with upper image position. Foliage extending behind a deer gives a plausible explanation. A horse against trees could share the cue."
+        },
+        {
+          "output_index": 9,
+          "predicted": "airplane",
+          "expected": "airplane",
+          "correct": true,
+          "confidence": 74,
+          "reported_basis": "weights",
+          "observation": "Across j, the correlation of U[9,j] with the Frobenius norm of K_j after subtracting its overall mean is -0.344, the lowest of the ten rows. Row 6 gives +0.061. The blue entry of C[9] is +0.838 using model-unit weights.",
+          "reason": "The combination of blue alignment and comparatively little within-patch texture favors an airplane against open sky. Ship is the closest alternative, but row 6 has substantially stronger horizontal contour evidence."
+        }
+      ],
+      "source": {
+        "turn_status": "completed",
+        "duration_seconds": 733.946,
+        "recorded_tool_event_types": {
+          "commandExecution": 17
+        },
+        "command_exit_codes": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "first_and_only_user_request": "Complete the task in the preloaded START.txt and return the requested JSON in this chat.\n",
+        "submission_origin": "Final assistant message, one completed turn.",
+        "model": "gpt-6.2-astra",
+        "reasoning_effort": "ultra",
+        "complete_task_packet_present_in_recorded_input": true,
+        "final_reply_matches_saved_submission": true,
+        "submission_sha256": "67228335d87c5957ba04ed6a688544b2c1048842e8a1c57a9db323382daccfb1"
+      },
+      "protocol_audit": "Read weights.json. The commands used weight-only products, kernel correlations, raw-kernel frequency descriptors, and residual and attention weight algebra. One NumPy import failed. No model input, activation probe, external dataset or reference checkpoint was seen.",
+      "correct_rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "post_hoc_animal_or_vehicle_correct": 10,
+      "mean_self_reported_confidence": 61.4,
+      "numerical_evidence_checks": [
+        {
+          "row": 0,
+          "metric": "head cosine 0,1",
+          "quoted": 0.344,
+          "recomputed": 0.34408383337127635,
+          "matches": true
+        },
+        {
+          "row": 0,
+          "metric": "head cosine 0,1 is maximal",
+          "quoted": 1,
+          "recomputed": 1,
+          "matches": true
+        },
+        {
+          "row": 0,
+          "metric": "row/column kernel correlations",
+          "quoted": [
+            0.416,
+            -0.452
+          ],
+          "recomputed": [
+            0.41648561144090995,
+            -0.4522649244494823
+          ],
+          "matches": true
+        },
+        {
+          "row": 1,
+          "metric": "row/column kernel correlations",
+          "quoted": [
+            0.388,
+            0.169
+          ],
+          "recomputed": [
+            0.388042290699052,
+            0.16943780066504627
+          ],
+          "matches": true
+        },
+        {
+          "row": 1,
+          "metric": "head cosine 1,0",
+          "quoted": 0.344,
+          "recomputed": 0.34408383337127635,
+          "matches": true
+        },
+        {
+          "row": 2,
+          "metric": "RGB coefficient sums",
+          "quoted": [
+            -0.296,
+            1.113,
+            -0.374
+          ],
+          "recomputed": [
+            -0.29619791045900007,
+            1.1128797512589998,
+            -0.3741101692900001
+          ],
+          "matches": true
+        },
+        {
+          "row": 2,
+          "metric": "row/column kernel correlations",
+          "quoted": [
+            -0.325,
+            0.006
+          ],
+          "recomputed": [
+            -0.3248138141927765,
+            0.005860782867393881
+          ],
+          "matches": true
+        },
+        {
+          "row": 3,
+          "metric": "two-way texture correlations rows 3 and 2",
+          "quoted": [
+            0.58,
+            -0.17
+          ],
+          "recomputed": [
+            0.5802877747726424,
+            -0.1698852857293179
+          ],
+          "matches": true
+        },
+        {
+          "row": 3,
+          "metric": "strongest two-way texture row",
+          "quoted": 3,
+          "recomputed": 3,
+          "matches": true
+        },
+        {
+          "row": 4,
+          "metric": "U cosine 4,8",
+          "quoted": 0.636,
+          "recomputed": 0.6360136272070741,
+          "matches": true
+        },
+        {
+          "row": 4,
+          "metric": "column correlations rows 4 and 8",
+          "quoted": [
+            0.373,
+            0.378
+          ],
+          "recomputed": [
+            0.3732317964276398,
+            0.37797605112904703
+          ],
+          "matches": true
+        },
+        {
+          "row": 4,
+          "metric": "position/brightness correlations rows 4,8",
+          "quoted": [
+            0.26,
+            0.122
+          ],
+          "recomputed": [
+            0.25995649382505676,
+            0.12175308351253704
+          ],
+          "matches": true
+        },
+        {
+          "row": 5,
+          "metric": "head norm row 5",
+          "quoted": 1.471,
+          "recomputed": 1.4706129235556853,
+          "matches": true
+        },
+        {
+          "row": 5,
+          "metric": "two lowest head norms",
+          "quoted": [
+            7,
+            5
+          ],
+          "recomputed": [
+            7,
+            5
+          ],
+          "matches": true
+        },
+        {
+          "row": 5,
+          "metric": "U cosine 5,7",
+          "quoted": 0.389,
+          "recomputed": 0.38931016802077256,
+          "matches": true
+        },
+        {
+          "row": 5,
+          "metric": "green contrast rows 5,7",
+          "quoted": [
+            2.459,
+            0.663
+          ],
+          "recomputed": [
+            2.459168212782,
+            0.6627025790704999
+          ],
+          "matches": true
+        },
+        {
+          "row": 6,
+          "metric": "RGB coefficient sums",
+          "quoted": [
+            1.047,
+            -2.828,
+            2.689
+          ],
+          "recomputed": [
+            1.0473244932869996,
+            -2.8281164931460006,
+            2.689269379837999
+          ],
+          "matches": true
+        },
+        {
+          "row": 6,
+          "metric": "highest blue coefficient row",
+          "quoted": 6,
+          "recomputed": 6,
+          "matches": true
+        },
+        {
+          "row": 6,
+          "metric": "row-mean correlations rows 6 and 9",
+          "quoted": [
+            0.356,
+            0.026
+          ],
+          "recomputed": [
+            0.35606143798252626,
+            0.026178400885926708
+          ],
+          "matches": true
+        },
+        {
+          "row": 7,
+          "metric": "head norm row 7",
+          "quoted": 1.386,
+          "recomputed": 1.385516471910024,
+          "matches": true
+        },
+        {
+          "row": 7,
+          "metric": "nearest other head row by cosine",
+          "quoted": 5,
+          "recomputed": 5,
+          "matches": true
+        },
+        {
+          "row": 7,
+          "metric": "raw head and U cosines to row 5",
+          "quoted": [
+            0.055,
+            0.389
+          ],
+          "recomputed": [
+            0.05520996162729397,
+            0.38931016802077256
+          ],
+          "matches": true
+        },
+        {
+          "row": 8,
+          "metric": "position/green contrast correlations rows 8,4",
+          "quoted": [
+            0.229,
+            -0.012
+          ],
+          "recomputed": [
+            0.22857292866068898,
+            -0.012354142996975874
+          ],
+          "matches": true
+        },
+        {
+          "row": 8,
+          "metric": "U cosine 8,4",
+          "quoted": 0.636,
+          "recomputed": 0.6360136272070741,
+          "matches": true
+        },
+        {
+          "row": 9,
+          "metric": "within-patch texture correlations rows 9 and 6",
+          "quoted": [
+            -0.344,
+            0.061
+          ],
+          "recomputed": [
+            -0.34360889174891945,
+            0.06097676324847039
+          ],
+          "matches": true
+        },
+        {
+          "row": 9,
+          "metric": "lowest texture correlation row",
+          "quoted": 9,
+          "recomputed": 9,
+          "matches": true
+        },
+        {
+          "row": 9,
+          "metric": "blue coefficient row 9",
+          "quoted": 0.838,
+          "recomputed": 0.8379797623349999,
+          "matches": true
+        }
+      ]
+    }
+  ]
+}

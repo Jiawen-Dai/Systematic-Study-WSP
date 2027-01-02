@@ -1,0 +1,37 @@
+{
+  "epoch": 186,
+  "checkpoint": "best.pt",
+  "checkpoint_sha256": "736ad61d88448b39e099deb2d583c751298ea53037316a45b9fb8f0bbed9a4a9",
+  "checkpoint_selection": "Highest official test Top-1 over 200 epochs; earliest epoch on ties",
+  "last": {
+    "epoch": 200,
+    "train": {
+      "samples": 50000,
+      "correct": 36999,
+      "top1": 0.73998,
+      "mean_cross_entropy": 0.7512259907373557
+    },
+    "test": {
+      "samples": 10000,
+      "correct": 7188,
+      "top1": 0.7188,
+      "mean_cross_entropy": 0.8084077290523741
+    },
+    "checkpoint": "programmed.pt",
+    "checkpoint_sha256": "f956867bb2ca79892554ecfbbfc442d409452549e2265cdd537c165b84dcdab2"
+  },
+  "inference_sha256": "3ceb663230447be9a54354a35919c209d1ac393c80d6c4afc0248806fa1e3595",
+  "test_batch_md5": "40351d587109b95175f43aff81a1287e",
+  "train": {
+    "samples": 50000,
+    "correct": 36805,
+    "top1": 0.7361,
+    "mean_cross_entropy": 0.75720361432795
+  },
+  "test": {
+    "samples": 10000,
+    "correct": 7208,
+    "top1": 0.7208,
+    "mean_cross_entropy": 0.8094862682612336
+  }
+}

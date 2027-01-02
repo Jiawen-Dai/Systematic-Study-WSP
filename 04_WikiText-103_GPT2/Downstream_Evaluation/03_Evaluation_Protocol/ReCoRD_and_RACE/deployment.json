@@ -1,0 +1,93 @@
+{
+  "stage": "deployed and smoke-tested",
+  "full_evaluation_started": false,
+  "full_command": "python3 -B -u ../../01_Evaluation_Code/ReCoRD_and_RACE/run.py full --max-gpus 6",
+  "protocol_sha256": "1dc68f2af6306a3f7d5bc0281575d061d0124b666f3f3b9a43ba9fac4c452d3a",
+  "code_sha256": {
+    "fetch.py": "71ad129734805c5f66bade883033735a4e790149aea1983d640b406722505f09",
+    "run.py": "cd4ecc863c43224f02571df0639f46decd4c38caf661b0bdb995b90cbee9a87f",
+    "score_models.py": "1289cbbb61e43acbe97c6adbc40129b8e1a497ff8547c28bc92565b5c552a663",
+    "stage.py": "3fc2bb1ea63d808a1cbfc6a576f1fba11c5dc9f8e5d9464f10875fdfb2035761"
+  },
+  "model_hashes": {
+    "R20": "9286fd29991c97f222d84b0648182e7d35db5fb512bd5033aab82486fcec1783",
+    "BP100": "d9916820ae979f5c9c3e19b71ea8dfd7a308e84b9df3d21d82ab559c2cb0d072",
+    "BP101": "b17198ee62cce94bda0a537e43ea71b53ffbbac0ef7978e003f6329d01f1434a",
+    "R8": "791f788dd0ffd615c543cbfb4e1851c35f0ff5ab25fd68fe82b5283b9f5a2042",
+    "BP298": "3c9822ad495046eeab94b1dd16061a27a9548bbfd22d28a83358018551c84053",
+    "BP299": "939cbc5eb8a022c980f9a7af4307a0e78fb75feee106bad384fe36187ed6f4bd"
+  },
+  "source_sha256": {
+    "ReCoRD.zip": "30c7b651ab21b8bf8fab986495cd1084333010e040548f861b839eec0044ac18",
+    "RACE.tar.gz": "b2769cc9fdc5c546a693300eb9a966cec6870bd349fbc44ed5225f8ad33006e5",
+    "record_evaluation.py": "5d31b5fede61b382ef827c29fbf2d8e7463463a54b283f259369a69c9776ab5b"
+  },
+  "audits": {
+    "record": {
+      "rows_checked_all_lengths": 10000,
+      "rows_retokenized_from_original_source": 9,
+      "candidates_retokenized": 94,
+      "full_context": 10000,
+      "truncated": 0,
+      "largest_input": 908
+    },
+    "race_middle": {
+      "rows_checked_all_lengths": 1436,
+      "rows_retokenized_from_original_source": 3,
+      "candidates_retokenized": 12,
+      "full_context": 1436,
+      "truncated": 0,
+      "largest_input": 567
+    },
+    "race_high": {
+      "rows_checked_all_lengths": 3498,
+      "rows_retokenized_from_original_source": 17,
+      "candidates_retokenized": 68,
+      "full_context": 3484,
+      "truncated": 14,
+      "largest_input": 1130
+    }
+  },
+  "official_dataset_questions": 14934,
+  "smoke_questions_per_checkpoint": {
+    "record": 4,
+    "race_middle": 2,
+    "race_high": 3
+  },
+  "smoke_checkpoint_count": 6,
+  "smoke_task_receipts": 18,
+  "smoke_model_item_predictions": 54,
+  "smoke_exits": {
+    "R20": 0,
+    "BP100": 0,
+    "BP101": 0,
+    "R8": 0,
+    "BP298": 0,
+    "BP299": 0
+  },
+  "smoke_allocation": {
+    "mode": "smoke",
+    "utc": "2026-12-01T20:14:02.045187+00:00",
+    "assignments": [
+      [
+        {
+          "index": 2,
+          "uuid": "gpu-slot-18",
+          "free_mib": 37118,
+          "load": 100
+        },
+        [
+          "R20",
+          "BP100",
+          "BP101",
+          "R8",
+          "BP298",
+          "BP299"
+        ]
+      ]
+    ],
+    "limit": 1,
+    "worker_memory_cap_gib": 4
+  },
+  "smoke_summary_sha256": "e6408c8c293caf7b3092c4fa39454a0c216c73b389e399a78bdd4159ceb8995d"
+}

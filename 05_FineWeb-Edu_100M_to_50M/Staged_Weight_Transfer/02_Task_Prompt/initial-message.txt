@@ -1,0 +1,2 @@
+Read AGENTS.md and TASK.txt. From the run/ directory, run `python3 scripts/client.py status` to confirm that all ten submissions are available and training data access is closed. Then carry out the FineWeb-Edu teacher-to-student weight transfer experiment. Follow the permissions for each round, complete all ten submissions, and select the final checkpoint.
+

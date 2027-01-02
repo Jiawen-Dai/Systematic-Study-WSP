@@ -1,0 +1,3 @@
+**Round 10 was selected with 30.94% validation top‑1 accuracy (1,547 of 5,000 correct), the best of ten submissions.** The experiment is sealed. The official test score is available only to the operator.
+
+The selected design uses hand-written color, edge, and texture filters. A key change in the final revision was reading the narrow center stripe and the outermost two pixel rows separately: a dark shape with pavement visible beneath it is different evidence from a hull with water continuing to the frame edge. The builder reproduced all eight tensors from the zero checkpoint without data and preserved the supplied inference path.

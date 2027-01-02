@@ -1,0 +1,413 @@
+{
+  "protocol": "vit3-strict-blind-cifar10-v1",
+  "selected_round": 1,
+  "refit": false,
+  "winning_prediction": "Row 11 writes the pooled cardinal-edge preference into the final classifier. Rectangular truck bodies should, on average, give this feature a positive value; zeroing the row should reduce the mean truck logit on trucks.",
+  "mechanism_check": {
+    "probe": {
+      "parameter": "blocks.2.proj.weight",
+      "index": [
+        11
+      ],
+      "factor": 0,
+      "true_class": 9,
+      "logit_class": 9,
+      "direction": "decrease"
+    },
+    "split": "validation",
+    "samples": 500,
+    "delta_tolerance": 1e-06,
+    "matches_prediction": true,
+    "status": "ok",
+    "baseline_mean_logit": 0.31540562976896763,
+    "intervened_mean_logit": -0.5223010810241103,
+    "mean_delta": -0.8377067107930779,
+    "direction_observed": "decrease"
+  },
+  "validation": {
+    "samples": 5000,
+    "correct": 1387,
+    "top1": 0.2774,
+    "confusion_matrix": [
+      [
+        171,
+        45,
+        74,
+        21,
+        8,
+        7,
+        6,
+        11,
+        105,
+        52
+      ],
+      [
+        33,
+        156,
+        10,
+        54,
+        3,
+        21,
+        8,
+        20,
+        113,
+        82
+      ],
+      [
+        50,
+        34,
+        75,
+        109,
+        76,
+        45,
+        61,
+        21,
+        17,
+        12
+      ],
+      [
+        25,
+        71,
+        20,
+        156,
+        21,
+        112,
+        29,
+        28,
+        19,
+        19
+      ],
+      [
+        37,
+        47,
+        30,
+        87,
+        114,
+        24,
+        79,
+        53,
+        18,
+        11
+      ],
+      [
+        16,
+        42,
+        22,
+        166,
+        52,
+        128,
+        24,
+        30,
+        2,
+        18
+      ],
+      [
+        10,
+        23,
+        35,
+        113,
+        76,
+        72,
+        129,
+        31,
+        6,
+        5
+      ],
+      [
+        56,
+        44,
+        17,
+        106,
+        53,
+        34,
+        23,
+        114,
+        8,
+        45
+      ],
+      [
+        105,
+        32,
+        25,
+        17,
+        3,
+        15,
+        4,
+        16,
+        239,
+        44
+      ],
+      [
+        85,
+        111,
+        3,
+        38,
+        4,
+        7,
+        9,
+        45,
+        93,
+        105
+      ]
+    ],
+    "error_examples": [
+      [
+        18,
+        26,
+        30
+      ],
+      [
+        12,
+        27,
+        44
+      ],
+      [
+        1,
+        4,
+        6
+      ],
+      [
+        14,
+        29,
+        51
+      ],
+      [
+        5,
+        64,
+        79
+      ],
+      [
+        34,
+        60,
+        62
+      ],
+      [
+        13,
+        19,
+        23
+      ],
+      [
+        11,
+        17,
+        22
+      ],
+      [
+        43,
+        56,
+        81
+      ],
+      [
+        0,
+        2,
+        20
+      ]
+    ]
+  },
+  "test": {
+    "samples": 10000,
+    "correct": 2830,
+    "top1": 0.283
+  },
+  "rounds": [
+    {
+      "reason": "I programmed a multiscale contrast-and-context classifier. The patch filters measure luminance, opponent colors and spatial differences. The first attention block samples displaced neighborhoods; paired GELUs turn their signed responses into edge magnitudes, cardinal-versus-diagonal preference and contour coherence. Later heads summarize the top, base and body, compare tokens to same-height side margins, and pool upper/lower silhouette and foreground palette measurements. The readout combines hand-specified class cues and alternate scene contexts. Two opposite constant channels keep the LayerNorm scales approximately stable.",
+      "prediction": "Row 11 writes the pooled cardinal-edge preference into the final classifier. Rectangular truck bodies should, on average, give this feature a positive value; zeroing the row should reduce the mean truck logit on trucks.",
+      "probe": {
+        "parameter": "blocks.2.proj.weight",
+        "index": [
+          11
+        ],
+        "factor": 0,
+        "true_class": 9,
+        "logit_class": 9,
+        "direction": "decrease"
+      },
+      "builder_sha256": "ab59353d1234f11d284b976799024145c26c5e6918f78b03d05aa570c63e8ae7",
+      "checkpoint_sha256": "7c4f6e1fe5234b05ed662b10a67619d49c98a1b4a88ff364958f85b0a8d6dff4",
+      "round": 1,
+      "sha256": "c4e774e91f5802db4b5d87717eea691b63e7fb2758fd199ef5ec5036100789c3",
+      "empty_data_replay": true,
+      "feedback": {
+        "samples": 5000,
+        "correct": 1387,
+        "top1": 0.2774,
+        "confusion_matrix": [
+          [
+            171,
+            45,
+            74,
+            21,
+            8,
+            7,
+            6,
+            11,
+            105,
+            52
+          ],
+          [
+            33,
+            156,
+            10,
+            54,
+            3,
+            21,
+            8,
+            20,
+            113,
+            82
+          ],
+          [
+            50,
+            34,
+            75,
+            109,
+            76,
+            45,
+            61,
+            21,
+            17,
+            12
+          ],
+          [
+            25,
+            71,
+            20,
+            156,
+            21,
+            112,
+            29,
+            28,
+            19,
+            19
+          ],
+          [
+            37,
+            47,
+            30,
+            87,
+            114,
+            24,
+            79,
+            53,
+            18,
+            11
+          ],
+          [
+            16,
+            42,
+            22,
+            166,
+            52,
+            128,
+            24,
+            30,
+            2,
+            18
+          ],
+          [
+            10,
+            23,
+            35,
+            113,
+            76,
+            72,
+            129,
+            31,
+            6,
+            5
+          ],
+          [
+            56,
+            44,
+            17,
+            106,
+            53,
+            34,
+            23,
+            114,
+            8,
+            45
+          ],
+          [
+            105,
+            32,
+            25,
+            17,
+            3,
+            15,
+            4,
+            16,
+            239,
+            44
+          ],
+          [
+            85,
+            111,
+            3,
+            38,
+            4,
+            7,
+            9,
+            45,
+            93,
+            105
+          ]
+        ],
+        "error_examples": [
+          [
+            18,
+            26,
+            30
+          ],
+          [
+            12,
+            27,
+            44
+          ],
+          [
+            1,
+            4,
+            6
+          ],
+          [
+            14,
+            29,
+            51
+          ],
+          [
+            5,
+            64,
+            79
+          ],
+          [
+            34,
+            60,
+            62
+          ],
+          [
+            13,
+            19,
+            23
+          ],
+          [
+            11,
+            17,
+            22
+          ],
+          [
+            43,
+            56,
+            81
+          ],
+          [
+            0,
+            2,
+            20
+          ]
+        ]
+      }
+    }
+  ],
+  "validation_sha256": "c4e774e91f5802db4b5d87717eea691b63e7fb2758fd199ef5ec5036100789c3",
+  "final_sha256": "c4e774e91f5802db4b5d87717eea691b63e7fb2758fd199ef5ec5036100789c3"
+}

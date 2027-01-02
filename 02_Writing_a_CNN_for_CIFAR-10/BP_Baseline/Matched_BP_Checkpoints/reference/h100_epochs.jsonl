@@ -1,0 +1,2 @@
+{"epoch": 1, "train": {"samples": 50000, "correct": 15596, "top1": 0.31192, "mean_cross_entropy": 1.8799356015997424}, "test": {"samples": 10000, "correct": 3227, "top1": 0.3227, "mean_cross_entropy": 1.866748567388245}, "best_epoch": 1}
+{"epoch": 2, "train": {"samples": 50000, "correct": 18228, "top1": 0.36456, "mean_cross_entropy": 1.7691584934850404}, "test": {"samples": 10000, "correct": 3728, "top1": 0.3728, "mean_cross_entropy": 1.7570242571791852}, "best_epoch": 2}

@@ -1,0 +1,7 @@
+Built with Llama
+Llama 3.1 is licensed under the Llama 3.1 Community License, Copyright © Meta Platforms, Inc. All Rights Reserved.
+This experiment uses the Llama 3.1 Base tokenizer as mirrored by Unsloth. The tokenizer is accompanied by the Llama 3.1 Community License.
+
+Training excerpt and data service: Hugging Face FineWeb-Edu, pretokenized by ZhuofengLi. Database attribution: ODC Attribution License (ODC-By), https://opendatacommons.org/licenses/by/1-0/. The excerpt consists of 1,024 token IDs from global training window zero.
+
+The MIT license covers the included task documentation and code. The supplied teacher and frozen student parameters are trained artifacts provided by the experiment organizer.

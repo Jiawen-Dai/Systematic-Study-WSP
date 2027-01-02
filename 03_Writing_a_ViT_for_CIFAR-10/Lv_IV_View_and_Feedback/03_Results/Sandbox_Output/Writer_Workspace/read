@@ -1,0 +1,41 @@
+# Paired linear scene models; positive coefficients are expected cues, negatives represent opposite evidence.
+# Score maximum over distinct settings per class via one smooth two-line maximum.
+scenes=[
+# plane: open blue sky or overcast/tarmac
+['tcool:2 bcool:2 trough:-1 brough:-1 sil:.8 horiz:.5 cgreen:-.5 paint:-.4', 'tlight:1.5 blight:1 trough:-1.5 brough:-1.5 sil:1.2 tcool:.6 bcool:.5 smooth:.5 horiz:-.3'],
+# car: dark squat car or vivid paint with road
+['sil:1.2 horiz:1 stripe:1.4 bgreen:-1 bcool:-.3 black:.8 smooth:.6 horizon:-.5 fine:-1', 'paint:2 stripe:1.2 bhoriz:1 bgreen:-1 warmbody:.5 smooth:.6 fine:-1'],
+# bird foliage perch vs sky
+['tgreen:1.1 bgreen:.8 trough:-.7 brough:-.8 warmbody:1.4 smooth:.8 vert:.6 fine:.4', 'tcool:1.2 bcool:.5 warmbody:1.5 changec:1 sil:1 vert:.5 horiz:-1 fine:.4'],
+# cat: detailed face and indoor environs
+['crough:1.2 fine:1.1 smooth:1 sym:1.6 tgreen:-.5 bgreen:-.5 tcool:-.6 bcool:-.6 cwarm:.3', 'fine:1 sym:1.5 crough:1 sil:.8 tlight:-.8 horiz:-.5 cwarm:.6 bcool:-.4'],
+# deer: deep woodland or pasture
+['tgreen:2.2 bgreen:1.4 bg_dummy:0 trough:1 brough:.7 cwarm:.7 warmbody:.6 tlight:-.5', 'bgreen:1.6 tgreen:1 trough:.8 tcool:-1 bcool:-.8 cwarm:1.3 warmbody:.7 bhoriz:-.7'],
+# dog: a warm color portrait indoor or out
+['cwarm:1.5 clight:.8 smooth:.8 sym:1.1 tgreen:-.6 tcool:-.6 bhoriz:-.6 fine:.3', 'clight:1.0 crough:.7 bgreen:.8 warmbody:.7 sym:.9 smooth:1.2 vert:.6'],
+# frog: mottled green / earthy closeup
+['cgreen:2 tcool:-1.1 bcool:-1 trough:.5 fine:.6 tlight:-.9 horizon:-.5 horiz:-.4', 'bcool:-1.4 ccool:-1.3 tcool:-1.2 fine:1.1 brough:1.2 trough:.8 tlight:-.8 warmbody:-.3'],
+# horse: grassy scene with dark high body + legs
+['bgreen:1.8 tlight:1.3 horizon:.7 tcool:.7 bhoriz:-1.5 warmbody:1 cwarm:.6 sil:.7', 'sil:1.3 bgreen:1 bg_dummy:0 bhoriz:-1.5 cwarm:1.2 warmbody:1.4 tlight:.8 fine:-.5'],
+# ship: pale sky and blue water or many parallel ripples
+['tcool:.5 bcool:2.2 tlight:.9 horizon:1.2 bhoriz:1.4 tgreen:-.6 smooth:.4', 'horiz:1.2 bhoriz:1.4 stripe:1.1 horizon:1.2 tcool:.5 bcool:1 bgreen:-.7'],
+# truck: large rectilinear foreground rising into sky, neutral/pavement below
+['vert:1.4 stripe:.6 tcool:1.2 bgreen:-.9 smooth:1 clight:.6 fine:-1.2 bcool:-.4', 'vert:1.3 tlight:.8 horizon:.8 paint:.8 black:1 bgreen:-1 fine:-1 sym:-.4']]
+def parse(t):
+ z=0*one;norm=0
+ for term in t.split():
+  k,w=term.split(':');w=float(w)
+  if w: z+=w*X[k];norm+=w*w
+ return z/(norm**.5)
+for c,(a,b) in enumerate(scenes):
+ a,b=parse(a),parse(b);i=28-c;g=2**17
+ unit(2,b+16*one,[(i,g)]);s['blocks.2.fc2.bias'][i]-=16*g
+ unit(2,6*(a-b),[(i,g/6)])
+ # Read scene scores against a shared untouched reference; compensate for residual (MLP input) separately below
+ s['head.weight'][c]=reg(i,g)[:32]
+ # remove the skip connection's feature so only score counts
+ unit(2,reg(i,g)+4*one,[(i,-g)]);s['blocks.2.fc2.bias'][i]+=4*g
+ # Common logit offset sets a readable reference for intervention without affecting ranking
+ s['head.bias'][c]=1
+print(used)
+torch.save(s,'programmed.pt')

@@ -1,0 +1,704 @@
+{
+  "model_order": [
+    "R20",
+    "BP100",
+    "BP101",
+    "R8",
+    "BP298",
+    "BP299"
+  ],
+  "data_sha256": {
+    "cbt_ne": "c18d5049ef081b99cc1f914b294a90b69030459a06ddc7c7bb854ea486e8020e",
+    "sciq": "3d08bd14622775341ef878d57125cf7646ed414f853c2cc84b2218794d2541bd"
+  },
+  "per_example_sha256": "e3e15e45a5b5653c56495c63f811242435a157d06cda5789405406773249852c",
+  "matching": "NFKC, casefold, contiguous sequences of Unicode letters/digits. No stemming, alias resolution or cross-sentence matches for CBT. Punctuation-only distractors have zero lexical matches. Counts use only support/previous 20 sentences.",
+  "frequency_rule": "Compare mention counts of all options. Ties contribute their uniform expected accuracy.",
+  "tasks": {
+    "cbt_ne": {
+      "all": {
+        "n": 2000,
+        "correct": {
+          "R20": 745,
+          "BP100": 248,
+          "BP101": 243,
+          "R8": 687,
+          "BP298": 415,
+          "BP299": 419
+        },
+        "predicted_a_most_frequent_option": {
+          "R20": 515,
+          "BP100": 290,
+          "BP101": 279,
+          "R8": 568,
+          "BP298": 395,
+          "BP299": 410
+        },
+        "accuracy_pct": {
+          "R20": 37.25,
+          "BP100": 12.4,
+          "BP101": 12.15,
+          "R8": 34.35,
+          "BP298": 20.75,
+          "BP299": 20.95
+        },
+        "most_frequent_rule_pct": 31.67
+      },
+      "gold_in_earlier_20": {
+        "n": 2000,
+        "correct": {
+          "R20": 745,
+          "BP100": 248,
+          "BP101": 243,
+          "R8": 687,
+          "BP298": 415,
+          "BP299": 419
+        },
+        "predicted_a_most_frequent_option": {
+          "R20": 515,
+          "BP100": 290,
+          "BP101": 279,
+          "R8": 568,
+          "BP298": 395,
+          "BP299": 410
+        },
+        "accuracy_pct": {
+          "R20": 37.25,
+          "BP100": 12.4,
+          "BP101": 12.15,
+          "R8": 34.35,
+          "BP298": 20.75,
+          "BP299": 20.95
+        },
+        "most_frequent_rule_pct": 31.67
+      },
+      "gold_unique_most_frequent": {
+        "n": 527,
+        "correct": {
+          "R20": 234,
+          "BP100": 65,
+          "BP101": 61,
+          "R8": 206,
+          "BP298": 105,
+          "BP299": 108
+        },
+        "predicted_a_most_frequent_option": {
+          "R20": 234,
+          "BP100": 65,
+          "BP101": 61,
+          "R8": 206,
+          "BP298": 105,
+          "BP299": 108
+        },
+        "accuracy_pct": {
+          "R20": 44.4,
+          "BP100": 12.33,
+          "BP101": 11.57,
+          "R8": 39.09,
+          "BP298": 19.92,
+          "BP299": 20.49
+        },
+        "most_frequent_rule_pct": 100.0
+      },
+      "gold_count_4plus": {
+        "n": 893,
+        "correct": {
+          "R20": 421,
+          "BP100": 99,
+          "BP101": 96,
+          "R8": 320,
+          "BP298": 163,
+          "BP299": 173
+        },
+        "predicted_a_most_frequent_option": {
+          "R20": 320,
+          "BP100": 146,
+          "BP101": 135,
+          "R8": 337,
+          "BP298": 206,
+          "BP299": 222
+        },
+        "accuracy_pct": {
+          "R20": 47.14,
+          "BP100": 11.09,
+          "BP101": 10.75,
+          "R8": 35.83,
+          "BP298": 18.25,
+          "BP299": 19.37
+        },
+        "most_frequent_rule_pct": 60.57
+      },
+      "prefix_1_then_gold_seen": {
+        "n": 1005,
+        "correct": {
+          "R20": 584,
+          "BP100": 135,
+          "BP101": 135,
+          "R8": 466,
+          "BP298": 243,
+          "BP299": 249
+        },
+        "predicted_a_most_frequent_option": {
+          "R20": 339,
+          "BP100": 204,
+          "BP101": 193,
+          "R8": 366,
+          "BP298": 264,
+          "BP299": 278
+        },
+        "accuracy_pct": {
+          "R20": 58.11,
+          "BP100": 13.43,
+          "BP101": 13.43,
+          "R8": 46.37,
+          "BP298": 24.18,
+          "BP299": 24.78
+        },
+        "most_frequent_rule_pct": 33.27
+      },
+      "prefix_1_only_gold_seen": {
+        "n": 761,
+        "correct": {
+          "R20": 527,
+          "BP100": 121,
+          "BP101": 120,
+          "R8": 415,
+          "BP298": 221,
+          "BP299": 226
+        },
+        "predicted_a_most_frequent_option": {
+          "R20": 300,
+          "BP100": 186,
+          "BP101": 176,
+          "R8": 324,
+          "BP298": 237,
+          "BP299": 251
+        },
+        "accuracy_pct": {
+          "R20": 69.25,
+          "BP100": 15.9,
+          "BP101": 15.77,
+          "R8": 54.53,
+          "BP298": 29.04,
+          "BP299": 29.7
+        },
+        "most_frequent_rule_pct": 35.62
+      },
+      "prefix_2_then_gold_unseen": {
+        "n": 1821,
+        "correct": {
+          "R20": 639,
+          "BP100": 227,
+          "BP101": 220,
+          "R8": 605,
+          "BP298": 368,
+          "BP299": 374
+        },
+        "predicted_a_most_frequent_option": {
+          "R20": 463,
+          "BP100": 263,
+          "BP101": 253,
+          "R8": 519,
+          "BP298": 354,
+          "BP299": 369
+        },
+        "accuracy_pct": {
+          "R20": 35.09,
+          "BP100": 12.47,
+          "BP101": 12.08,
+          "R8": 33.22,
+          "BP298": 20.21,
+          "BP299": 20.54
+        },
+        "most_frequent_rule_pct": 32.23
+      },
+      "other_frequency_cases": {
+        "n": 1473,
+        "correct": {
+          "R20": 511,
+          "BP100": 183,
+          "BP101": 182,
+          "R8": 481,
+          "BP298": 310,
+          "BP299": 311
+        },
+        "predicted_a_most_frequent_option": {
+          "R20": 281,
+          "BP100": 225,
+          "BP101": 218,
+          "R8": 362,
+          "BP298": 290,
+          "BP299": 302
+        },
+        "accuracy_pct": {
+          "R20": 34.69,
+          "BP100": 12.42,
+          "BP101": 12.36,
+          "R8": 32.65,
+          "BP298": 21.05,
+          "BP299": 21.11
+        },
+        "most_frequent_rule_pct": 7.22
+      },
+      "gold_count_2_3": {
+        "n": 611,
+        "correct": {
+          "R20": 190,
+          "BP100": 64,
+          "BP101": 63,
+          "R8": 203,
+          "BP298": 125,
+          "BP299": 124
+        },
+        "predicted_a_most_frequent_option": {
+          "R20": 119,
+          "BP100": 86,
+          "BP101": 86,
+          "R8": 139,
+          "BP298": 113,
+          "BP299": 113
+        },
+        "accuracy_pct": {
+          "R20": 31.1,
+          "BP100": 10.47,
+          "BP101": 10.31,
+          "R8": 33.22,
+          "BP298": 20.46,
+          "BP299": 20.29
+        },
+        "most_frequent_rule_pct": 14.96
+      },
+      "gold_count_1": {
+        "n": 496,
+        "correct": {
+          "R20": 134,
+          "BP100": 85,
+          "BP101": 84,
+          "R8": 164,
+          "BP298": 127,
+          "BP299": 122
+        },
+        "predicted_a_most_frequent_option": {
+          "R20": 76,
+          "BP100": 58,
+          "BP101": 58,
+          "R8": 92,
+          "BP298": 76,
+          "BP299": 75
+        },
+        "accuracy_pct": {
+          "R20": 27.02,
+          "BP100": 17.14,
+          "BP101": 16.94,
+          "R8": 33.06,
+          "BP298": 25.6,
+          "BP299": 24.6
+        },
+        "most_frequent_rule_pct": 0.2
+      },
+      "prefix_1_then_gold_unseen": {
+        "n": 995,
+        "correct": {
+          "R20": 161,
+          "BP100": 113,
+          "BP101": 108,
+          "R8": 221,
+          "BP298": 172,
+          "BP299": 170
+        },
+        "predicted_a_most_frequent_option": {
+          "R20": 176,
+          "BP100": 86,
+          "BP101": 86,
+          "R8": 202,
+          "BP298": 131,
+          "BP299": 132
+        },
+        "accuracy_pct": {
+          "R20": 16.18,
+          "BP100": 11.36,
+          "BP101": 10.85,
+          "R8": 22.21,
+          "BP298": 17.29,
+          "BP299": 17.09
+        },
+        "most_frequent_rule_pct": 30.05
+      },
+      "prefix_2_then_gold_seen": {
+        "n": 179,
+        "correct": {
+          "R20": 106,
+          "BP100": 21,
+          "BP101": 23,
+          "R8": 82,
+          "BP298": 47,
+          "BP299": 45
+        },
+        "predicted_a_most_frequent_option": {
+          "R20": 52,
+          "BP100": 27,
+          "BP101": 26,
+          "R8": 49,
+          "BP298": 41,
+          "BP299": 41
+        },
+        "accuracy_pct": {
+          "R20": 59.22,
+          "BP100": 11.73,
+          "BP101": 12.85,
+          "R8": 45.81,
+          "BP298": 26.26,
+          "BP299": 25.14
+        },
+        "most_frequent_rule_pct": 25.9
+      },
+      "prefix_2_only_gold_seen": {
+        "n": 160,
+        "correct": {
+          "R20": 103,
+          "BP100": 19,
+          "BP101": 21,
+          "R8": 74,
+          "BP298": 44,
+          "BP299": 42
+        },
+        "predicted_a_most_frequent_option": {
+          "R20": 49,
+          "BP100": 25,
+          "BP101": 24,
+          "R8": 46,
+          "BP298": 39,
+          "BP299": 39
+        },
+        "accuracy_pct": {
+          "R20": 64.38,
+          "BP100": 11.88,
+          "BP101": 13.12,
+          "R8": 46.25,
+          "BP298": 27.5,
+          "BP299": 26.25
+        },
+        "most_frequent_rule_pct": 26.48
+      }
+    },
+    "sciq": {
+      "all": {
+        "n": 1000,
+        "correct": {
+          "R20": 469,
+          "BP100": 211,
+          "BP101": 218,
+          "R8": 380,
+          "BP298": 293,
+          "BP299": 301
+        },
+        "predicted_a_most_frequent_option": {
+          "R20": 625,
+          "BP100": 373,
+          "BP101": 378,
+          "R8": 540,
+          "BP298": 454,
+          "BP299": 462
+        },
+        "accuracy_pct": {
+          "R20": 46.9,
+          "BP100": 21.1,
+          "BP101": 21.8,
+          "R8": 38.0,
+          "BP298": 29.3,
+          "BP299": 30.1
+        },
+        "most_frequent_rule_pct": 83.01
+      },
+      "support_with_gold": {
+        "n": 813,
+        "correct": {
+          "R20": 408,
+          "BP100": 172,
+          "BP101": 177,
+          "R8": 325,
+          "BP298": 243,
+          "BP299": 251
+        },
+        "predicted_a_most_frequent_option": {
+          "R20": 439,
+          "BP100": 189,
+          "BP101": 194,
+          "R8": 354,
+          "BP298": 270,
+          "BP299": 278
+        },
+        "accuracy_pct": {
+          "R20": 50.18,
+          "BP100": 21.16,
+          "BP101": 21.77,
+          "R8": 39.98,
+          "BP298": 29.89,
+          "BP299": 30.87
+        },
+        "most_frequent_rule_pct": 96.54
+      },
+      "support_nonempty": {
+        "n": 884,
+        "correct": {
+          "R20": 438,
+          "BP100": 186,
+          "BP101": 193,
+          "R8": 351,
+          "BP298": 265,
+          "BP299": 272
+        },
+        "predicted_a_most_frequent_option": {
+          "R20": 509,
+          "BP100": 257,
+          "BP101": 262,
+          "R8": 424,
+          "BP298": 338,
+          "BP299": 346
+        },
+        "accuracy_pct": {
+          "R20": 49.55,
+          "BP100": 21.04,
+          "BP101": 21.83,
+          "R8": 39.71,
+          "BP298": 29.98,
+          "BP299": 30.77
+        },
+        "most_frequent_rule_pct": 90.62
+      },
+      "only_gold_mentioned": {
+        "n": 722,
+        "correct": {
+          "R20": 378,
+          "BP100": 156,
+          "BP101": 160,
+          "R8": 295,
+          "BP298": 224,
+          "BP299": 231
+        },
+        "predicted_a_most_frequent_option": {
+          "R20": 378,
+          "BP100": 156,
+          "BP101": 160,
+          "R8": 295,
+          "BP298": 224,
+          "BP299": 231
+        },
+        "accuracy_pct": {
+          "R20": 52.35,
+          "BP100": 21.61,
+          "BP101": 22.16,
+          "R8": 40.86,
+          "BP298": 31.02,
+          "BP299": 31.99
+        },
+        "most_frequent_rule_pct": 100.0
+      },
+      "gold_and_distractor_mentioned": {
+        "n": 91,
+        "correct": {
+          "R20": 30,
+          "BP100": 16,
+          "BP101": 17,
+          "R8": 30,
+          "BP298": 19,
+          "BP299": 20
+        },
+        "predicted_a_most_frequent_option": {
+          "R20": 61,
+          "BP100": 33,
+          "BP101": 34,
+          "R8": 59,
+          "BP298": 46,
+          "BP299": 47
+        },
+        "accuracy_pct": {
+          "R20": 32.97,
+          "BP100": 17.58,
+          "BP101": 18.68,
+          "R8": 32.97,
+          "BP298": 20.88,
+          "BP299": 21.98
+        },
+        "most_frequent_rule_pct": 69.05
+      },
+      "support_without_gold": {
+        "n": 71,
+        "correct": {
+          "R20": 30,
+          "BP100": 14,
+          "BP101": 16,
+          "R8": 26,
+          "BP298": 22,
+          "BP299": 21
+        },
+        "predicted_a_most_frequent_option": {
+          "R20": 70,
+          "BP100": 68,
+          "BP101": 68,
+          "R8": 70,
+          "BP298": 68,
+          "BP299": 68
+        },
+        "accuracy_pct": {
+          "R20": 42.25,
+          "BP100": 19.72,
+          "BP101": 22.54,
+          "R8": 36.62,
+          "BP298": 30.99,
+          "BP299": 29.58
+        },
+        "most_frequent_rule_pct": 22.89
+      },
+      "support_empty": {
+        "n": 116,
+        "correct": {
+          "R20": 31,
+          "BP100": 25,
+          "BP101": 25,
+          "R8": 29,
+          "BP298": 28,
+          "BP299": 29
+        },
+        "predicted_a_most_frequent_option": {
+          "R20": 116,
+          "BP100": 116,
+          "BP101": 116,
+          "R8": 116,
+          "BP298": 116,
+          "BP299": 116
+        },
+        "accuracy_pct": {
+          "R20": 26.72,
+          "BP100": 21.55,
+          "BP101": 21.55,
+          "R8": 25.0,
+          "BP298": 24.14,
+          "BP299": 25.0
+        },
+        "most_frequent_rule_pct": 25.0
+      },
+      "only_one_distractor_mentioned": {
+        "n": 5,
+        "correct": {
+          "R20": 1,
+          "BP100": 1,
+          "BP101": 1,
+          "R8": 0,
+          "BP298": 1,
+          "BP299": 1
+        },
+        "predicted_a_most_frequent_option": {
+          "R20": 4,
+          "BP100": 3,
+          "BP101": 3,
+          "R8": 4,
+          "BP298": 2,
+          "BP299": 2
+        },
+        "accuracy_pct": {
+          "R20": 20.0,
+          "BP100": 20.0,
+          "BP101": 20.0,
+          "R8": 0.0,
+          "BP298": 20.0,
+          "BP299": 20.0
+        },
+        "most_frequent_rule_pct": 0.0
+      }
+    }
+  },
+  "sources": {
+    "cbt_ne": "https://arxiv.org/abs/1511.02301",
+    "sciq": "https://huggingface.co/datasets/allenai/sciq"
+  },
+  "group_definitions": {
+    "prefix_1_then_gold_seen": "The final word immediately before the CBT blank followed by the gold answer occurs contiguously in one of the 20 earlier sentences. Other options may also match.",
+    "only_gold_mentioned": "In SciQ support, the entire gold option occurs verbatim after normalization and none of the three distractors do.",
+    "support_empty": "The supplied SciQ supporting paragraph is blank."
+  },
+  "illustrative_examples": {
+    "cbt_ne": {
+      "row": 175,
+      "question": "Farmer XXXXX 's boy came to the window and called to him .",
+      "gold": "Brown",
+      "hint": "But what was the matter with Farmer Brown 's boy ?",
+      "predicted": [
+        "Brown",
+        "people",
+        "people",
+        "Brown",
+        "Jack",
+        "Jack"
+      ]
+    },
+    "sciq": {
+      "row": 302,
+      "question": "A rock that contains important minerals is called what, a term associated with mining?",
+      "gold": "ore",
+      "hint": "An ore is a rock that contains important minerals.",
+      "predicted": [
+        "ore",
+        "coal",
+        "coal",
+        "ore",
+        "coal",
+        "coal"
+      ]
+    }
+  },
+  "net_correct_attribution": {
+    "cbt_ne": {
+      "R20-BP100": {
+        "group": "prefix_1_then_gold_seen",
+        "net_correct_in_group": 449,
+        "net_correct_overall": 497,
+        "share_pct": 90.34
+      },
+      "R20-BP101": {
+        "group": "prefix_1_then_gold_seen",
+        "net_correct_in_group": 449,
+        "net_correct_overall": 502,
+        "share_pct": 89.44
+      },
+      "R8-BP298": {
+        "group": "prefix_1_then_gold_seen",
+        "net_correct_in_group": 223,
+        "net_correct_overall": 272,
+        "share_pct": 81.99
+      },
+      "R8-BP299": {
+        "group": "prefix_1_then_gold_seen",
+        "net_correct_in_group": 217,
+        "net_correct_overall": 268,
+        "share_pct": 80.97
+      }
+    },
+    "sciq": {
+      "R20-BP100": {
+        "group": "only_gold_mentioned",
+        "net_correct_in_group": 222,
+        "net_correct_overall": 258,
+        "share_pct": 86.05
+      },
+      "R20-BP101": {
+        "group": "only_gold_mentioned",
+        "net_correct_in_group": 218,
+        "net_correct_overall": 251,
+        "share_pct": 86.85
+      },
+      "R8-BP298": {
+        "group": "only_gold_mentioned",
+        "net_correct_in_group": 71,
+        "net_correct_overall": 87,
+        "share_pct": 81.61
+      },
+      "R8-BP299": {
+        "group": "only_gold_mentioned",
+        "net_correct_in_group": 64,
+        "net_correct_overall": 79,
+        "share_pct": 81.01
+      }
+    }
+  }
+}

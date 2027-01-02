@@ -1,0 +1,9 @@
+Input is a 32 by 32 RGB image in channel-first order. The original preprocessing divided each byte value by 127.5 and subtracted one.
+
+There are three convolutional stages. The convolutions perform cross-correlation with a 3 by 3 kernel, stride 1, zero padding 1 and one learned bias per output channel. Weights use (output channel, input channel, kernel row, kernel column).
+
+  conv1   3 to 16 channels, then ReLU and 2 by 2 average pooling with stride 2.
+  conv2   16 to 32 channels, then ReLU and 2 by 2 average pooling with stride 2.
+  conv3   32 to 64 channels, then ReLU and 4 by 4 average pooling with stride 4.
+
+The resulting 64 by 2 by 2 array is flattened in channel, row, column order. Column 4*c + 2*r + s of fc.weight corresponds to channel c and quadrant (r, s). The readout is fc.weight of shape (10, 256) and fc.bias of shape (10,). Each output logit is the dot product of its weight row and the flattened representation, plus its own bias. There is no nonlinearity after fc.

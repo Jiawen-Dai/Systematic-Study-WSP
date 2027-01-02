@@ -1,0 +1,10 @@
+# Python 3.10+ for replay. NumPy is pinned by Shared_Evaluation/requirements.txt.
+numpy==2.2.6
+# Use a CUDA build with BF16 support for full validation.
+torch>=2.1
+
+# Teacher and reference student training dependencies and tests.
+# Both training packages specify these minimum versions.
+transformers>=4.40
+datasets>=2.18
+pytest>=8.0

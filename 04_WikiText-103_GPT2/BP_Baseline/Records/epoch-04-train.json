@@ -1,0 +1,8 @@
+{
+  "split": "train",
+  "epoch": 4,
+  "body_sha256": "70481dc97c55c6e32b1cfe71f2ac3d3f619d714ef94acaa22e415e01f8bc803d",
+  "token_sha256": "63114c73fc16499c70cd244bc2e553065fa20db228f1ac8875d12c8f8624966b",
+  "ppl": 32.29354141304399,
+  "scored_tokens": 119721488
+}

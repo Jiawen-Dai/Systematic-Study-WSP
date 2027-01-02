@@ -1,0 +1,532 @@
+{
+  "mode": "smoke",
+  "models": [
+    "R20",
+    "BP100",
+    "BP101",
+    "R8",
+    "BP298",
+    "BP299"
+  ],
+  "protocol_sha256": "1dc68f2af6306a3f7d5bc0281575d061d0124b666f3f3b9a43ba9fac4c452d3a",
+  "scorer_sha256": "1289cbbb61e43acbe97c6adbc40129b8e1a497ff8547c28bc92565b5c552a663",
+  "tasks": {
+    "record": {
+      "n": 4,
+      "models": {
+        "R20": {
+          "overall": {
+            "n": 4,
+            "metrics": {
+              "em": 0.25,
+              "f1": 0.25
+            }
+          },
+          "groups": {
+            "full_context": {
+              "n": 4,
+              "metrics": {
+                "em": 0.25,
+                "f1": 0.25
+              }
+            },
+            "left_truncated": {
+              "n": 0,
+              "metrics": {}
+            },
+            "preceding_word_then_gold_seen": {
+              "n": 1,
+              "metrics": {
+                "em": 1.0,
+                "f1": 1.0
+              }
+            },
+            "preceding_word_then_gold_unseen": {
+              "n": 3,
+              "metrics": {
+                "em": 0.0,
+                "f1": 0.0
+              }
+            }
+          }
+        },
+        "BP100": {
+          "overall": {
+            "n": 4,
+            "metrics": {
+              "em": 0.0,
+              "f1": 0.0
+            }
+          },
+          "groups": {
+            "full_context": {
+              "n": 4,
+              "metrics": {
+                "em": 0.0,
+                "f1": 0.0
+              }
+            },
+            "left_truncated": {
+              "n": 0,
+              "metrics": {}
+            },
+            "preceding_word_then_gold_seen": {
+              "n": 1,
+              "metrics": {
+                "em": 0.0,
+                "f1": 0.0
+              }
+            },
+            "preceding_word_then_gold_unseen": {
+              "n": 3,
+              "metrics": {
+                "em": 0.0,
+                "f1": 0.0
+              }
+            }
+          }
+        },
+        "BP101": {
+          "overall": {
+            "n": 4,
+            "metrics": {
+              "em": 0.0,
+              "f1": 0.0
+            }
+          },
+          "groups": {
+            "full_context": {
+              "n": 4,
+              "metrics": {
+                "em": 0.0,
+                "f1": 0.0
+              }
+            },
+            "left_truncated": {
+              "n": 0,
+              "metrics": {}
+            },
+            "preceding_word_then_gold_seen": {
+              "n": 1,
+              "metrics": {
+                "em": 0.0,
+                "f1": 0.0
+              }
+            },
+            "preceding_word_then_gold_unseen": {
+              "n": 3,
+              "metrics": {
+                "em": 0.0,
+                "f1": 0.0
+              }
+            }
+          }
+        },
+        "R8": {
+          "overall": {
+            "n": 4,
+            "metrics": {
+              "em": 0.25,
+              "f1": 0.25
+            }
+          },
+          "groups": {
+            "full_context": {
+              "n": 4,
+              "metrics": {
+                "em": 0.25,
+                "f1": 0.25
+              }
+            },
+            "left_truncated": {
+              "n": 0,
+              "metrics": {}
+            },
+            "preceding_word_then_gold_seen": {
+              "n": 1,
+              "metrics": {
+                "em": 1.0,
+                "f1": 1.0
+              }
+            },
+            "preceding_word_then_gold_unseen": {
+              "n": 3,
+              "metrics": {
+                "em": 0.0,
+                "f1": 0.0
+              }
+            }
+          }
+        },
+        "BP298": {
+          "overall": {
+            "n": 4,
+            "metrics": {
+              "em": 0.0,
+              "f1": 0.0
+            }
+          },
+          "groups": {
+            "full_context": {
+              "n": 4,
+              "metrics": {
+                "em": 0.0,
+                "f1": 0.0
+              }
+            },
+            "left_truncated": {
+              "n": 0,
+              "metrics": {}
+            },
+            "preceding_word_then_gold_seen": {
+              "n": 1,
+              "metrics": {
+                "em": 0.0,
+                "f1": 0.0
+              }
+            },
+            "preceding_word_then_gold_unseen": {
+              "n": 3,
+              "metrics": {
+                "em": 0.0,
+                "f1": 0.0
+              }
+            }
+          }
+        },
+        "BP299": {
+          "overall": {
+            "n": 4,
+            "metrics": {
+              "em": 0.0,
+              "f1": 0.0
+            }
+          },
+          "groups": {
+            "full_context": {
+              "n": 4,
+              "metrics": {
+                "em": 0.0,
+                "f1": 0.0
+              }
+            },
+            "left_truncated": {
+              "n": 0,
+              "metrics": {}
+            },
+            "preceding_word_then_gold_seen": {
+              "n": 1,
+              "metrics": {
+                "em": 0.0,
+                "f1": 0.0
+              }
+            },
+            "preceding_word_then_gold_unseen": {
+              "n": 3,
+              "metrics": {
+                "em": 0.0,
+                "f1": 0.0
+              }
+            }
+          }
+        }
+      },
+      "paired": {}
+    },
+    "race_middle": {
+      "n": 2,
+      "models": {
+        "R20": {
+          "overall": {
+            "n": 2,
+            "metrics": {
+              "acc": 0.0,
+              "acc_norm": 0.0
+            }
+          },
+          "groups": {
+            "full_context": {
+              "n": 2,
+              "metrics": {
+                "acc": 0.0,
+                "acc_norm": 0.0
+              }
+            },
+            "left_truncated": {
+              "n": 0,
+              "metrics": {}
+            }
+          }
+        },
+        "BP100": {
+          "overall": {
+            "n": 2,
+            "metrics": {
+              "acc": 0.0,
+              "acc_norm": 0.0
+            }
+          },
+          "groups": {
+            "full_context": {
+              "n": 2,
+              "metrics": {
+                "acc": 0.0,
+                "acc_norm": 0.0
+              }
+            },
+            "left_truncated": {
+              "n": 0,
+              "metrics": {}
+            }
+          }
+        },
+        "BP101": {
+          "overall": {
+            "n": 2,
+            "metrics": {
+              "acc": 0.0,
+              "acc_norm": 0.0
+            }
+          },
+          "groups": {
+            "full_context": {
+              "n": 2,
+              "metrics": {
+                "acc": 0.0,
+                "acc_norm": 0.0
+              }
+            },
+            "left_truncated": {
+              "n": 0,
+              "metrics": {}
+            }
+          }
+        },
+        "R8": {
+          "overall": {
+            "n": 2,
+            "metrics": {
+              "acc": 0.0,
+              "acc_norm": 0.0
+            }
+          },
+          "groups": {
+            "full_context": {
+              "n": 2,
+              "metrics": {
+                "acc": 0.0,
+                "acc_norm": 0.0
+              }
+            },
+            "left_truncated": {
+              "n": 0,
+              "metrics": {}
+            }
+          }
+        },
+        "BP298": {
+          "overall": {
+            "n": 2,
+            "metrics": {
+              "acc": 0.0,
+              "acc_norm": 0.0
+            }
+          },
+          "groups": {
+            "full_context": {
+              "n": 2,
+              "metrics": {
+                "acc": 0.0,
+                "acc_norm": 0.0
+              }
+            },
+            "left_truncated": {
+              "n": 0,
+              "metrics": {}
+            }
+          }
+        },
+        "BP299": {
+          "overall": {
+            "n": 2,
+            "metrics": {
+              "acc": 0.0,
+              "acc_norm": 0.0
+            }
+          },
+          "groups": {
+            "full_context": {
+              "n": 2,
+              "metrics": {
+                "acc": 0.0,
+                "acc_norm": 0.0
+              }
+            },
+            "left_truncated": {
+              "n": 0,
+              "metrics": {}
+            }
+          }
+        }
+      },
+      "paired": {}
+    },
+    "race_high": {
+      "n": 3,
+      "models": {
+        "R20": {
+          "overall": {
+            "n": 3,
+            "metrics": {
+              "acc": 0.0,
+              "acc_norm": 0.0
+            }
+          },
+          "groups": {
+            "full_context": {
+              "n": 2,
+              "metrics": {
+                "acc": 0.0,
+                "acc_norm": 0.0
+              }
+            },
+            "left_truncated": {
+              "n": 1,
+              "metrics": {
+                "acc": 0.0,
+                "acc_norm": 0.0
+              }
+            }
+          }
+        },
+        "BP100": {
+          "overall": {
+            "n": 3,
+            "metrics": {
+              "acc": 0.3333333333333333,
+              "acc_norm": 0.0
+            }
+          },
+          "groups": {
+            "full_context": {
+              "n": 2,
+              "metrics": {
+                "acc": 0.5,
+                "acc_norm": 0.0
+              }
+            },
+            "left_truncated": {
+              "n": 1,
+              "metrics": {
+                "acc": 0.0,
+                "acc_norm": 0.0
+              }
+            }
+          }
+        },
+        "BP101": {
+          "overall": {
+            "n": 3,
+            "metrics": {
+              "acc": 0.3333333333333333,
+              "acc_norm": 0.0
+            }
+          },
+          "groups": {
+            "full_context": {
+              "n": 2,
+              "metrics": {
+                "acc": 0.5,
+                "acc_norm": 0.0
+              }
+            },
+            "left_truncated": {
+              "n": 1,
+              "metrics": {
+                "acc": 0.0,
+                "acc_norm": 0.0
+              }
+            }
+          }
+        },
+        "R8": {
+          "overall": {
+            "n": 3,
+            "metrics": {
+              "acc": 0.3333333333333333,
+              "acc_norm": 0.0
+            }
+          },
+          "groups": {
+            "full_context": {
+              "n": 2,
+              "metrics": {
+                "acc": 0.5,
+                "acc_norm": 0.0
+              }
+            },
+            "left_truncated": {
+              "n": 1,
+              "metrics": {
+                "acc": 0.0,
+                "acc_norm": 0.0
+              }
+            }
+          }
+        },
+        "BP298": {
+          "overall": {
+            "n": 3,
+            "metrics": {
+              "acc": 0.3333333333333333,
+              "acc_norm": 0.0
+            }
+          },
+          "groups": {
+            "full_context": {
+              "n": 2,
+              "metrics": {
+                "acc": 0.5,
+                "acc_norm": 0.0
+              }
+            },
+            "left_truncated": {
+              "n": 1,
+              "metrics": {
+                "acc": 0.0,
+                "acc_norm": 0.0
+              }
+            }
+          }
+        },
+        "BP299": {
+          "overall": {
+            "n": 3,
+            "metrics": {
+              "acc": 0.3333333333333333,
+              "acc_norm": 0.0
+            }
+          },
+          "groups": {
+            "full_context": {
+              "n": 2,
+              "metrics": {
+                "acc": 0.5,
+                "acc_norm": 0.0
+              }
+            },
+            "left_truncated": {
+              "n": 1,
+              "metrics": {
+                "acc": 0.0,
+                "acc_norm": 0.0
+              }
+            }
+          }
+        }
+      },
+      "paired": {}
+    }
+  },
+  "paired_bootstrap_article_resamples": 0
+}

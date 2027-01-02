@@ -1,0 +1,35 @@
+{
+  "task": "race_middle",
+  "primary_metrics": [
+    "acc"
+  ],
+  "overall": {
+    "n": 1436,
+    "metrics": {
+      "acc": 0.2527855153203343,
+      "acc_norm": 0.30362116991643456
+    }
+  },
+  "groups": {
+    "full_context": {
+      "n": 1436,
+      "metrics": {
+        "acc": 0.2527855153203343,
+        "acc_norm": 0.30362116991643456
+      }
+    },
+    "left_truncated": {
+      "n": 0,
+      "metrics": {}
+    }
+  },
+  "predictions_sha256": "26f7f5bd911455a1b67e46e46976fed3229e1037e192ed3db6753175916b4f35",
+  "provenance": {
+    "mode": "full",
+    "name": "R20",
+    "body_sha256": "9286fd29991c97f222d84b0648182e7d35db5fb512bd5033aab82486fcec1783",
+    "protocol_sha256": "1dc68f2af6306a3f7d5bc0281575d061d0124b666f3f3b9a43ba9fac4c452d3a",
+    "worker_sha256": "1289cbbb61e43acbe97c6adbc40129b8e1a497ff8547c28bc92565b5c552a663",
+    "kernel_sha256": "9a0e336eba698199134e4673005488abe3c4e776539d0a09ef9a1cefb2695222"
+  }
+}

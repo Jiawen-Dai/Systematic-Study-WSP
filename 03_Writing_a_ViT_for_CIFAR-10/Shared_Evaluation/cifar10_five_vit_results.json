@@ -1,0 +1,141 @@
+{
+  "dataset": "CIFAR-10",
+  "train_samples": 50000,
+  "test_samples": 10000,
+  "train_batches_md5": [
+    "c99cafc152244af753f735de768cd75f",
+    "d4bba439e000b95fd0a9bffe97cbabec",
+    "54ebc095f3ab1f0389bbae665268c751",
+    "634d18415352ddfa80567beed471001a",
+    "482c414d41f54cd18b22e5b47cb7c3cb"
+  ],
+  "test_batch_md5": "40351d587109b95175f43aff81a1287e",
+  "inference_sha256": "f6eac834c846a4bf596acbc51190b5e07ec3407abaaac48d4d816c65c7e1a66e",
+  "torch_version": "2.5.1",
+  "device": "CPU",
+  "metric": "Frozen archived weights in eval mode. Native RGB images, official normalization, no augmentation. Float32 logits, float64 hard-label cross-entropy averaged per image in nats. Top-1 accuracy by argmax.",
+  "models": {
+    "Strict-Blind": {
+      "run_id": "VITBLIND01",
+      "selected_round": 1,
+      "refit": false,
+      "checkpoint": "../Lv_I_Strictly_Restricted/03_Results/Final_Weights/programmed.pt",
+      "checkpoint_sha256": "7c4f6e1fe5234b05ed662b10a67619d49c98a1b4a88ff364958f85b0a8d6dff4",
+      "tensor_sha256": "c4e774e91f5802db4b5d87717eea691b63e7fb2758fd199ef5ec5036100789c3",
+      "archive_report": "../Lv_I_Strictly_Restricted/03_Results/report.json",
+      "archived_test": {
+        "samples": 10000,
+        "correct": 2830,
+        "top1": 0.283
+      },
+      "train": {
+        "samples": 50000,
+        "correct": 14179,
+        "top1": 0.28358,
+        "mean_cross_entropy": 1.997022581277747
+      },
+      "test": {
+        "samples": 10000,
+        "correct": 2830,
+        "top1": 0.283,
+        "mean_cross_entropy": 1.9833418545601085
+      }
+    },
+    "Data-Only": {
+      "run_id": "VITDATA01",
+      "selected_round": 1,
+      "refit": false,
+      "checkpoint": "../Lv_II_View-Only/03_Results/Final_Weights/programmed.pt",
+      "checkpoint_sha256": "a23cc96c00694eaced0c2e1de36862718fd89ed055ab7cfa120cfba1d8397db1",
+      "tensor_sha256": "6def076469f76661a643e9a333291e3136c554ad911e40ba14da2b0466f7fa8d",
+      "archive_report": "../Lv_II_View-Only/03_Results/report.json",
+      "archived_test": null,
+      "train": {
+        "samples": 50000,
+        "correct": 14328,
+        "top1": 0.28656,
+        "mean_cross_entropy": 1.9754189187219238
+      },
+      "test": {
+        "samples": 10000,
+        "correct": 2930,
+        "top1": 0.293,
+        "mean_cross_entropy": 1.9715057498344886
+      }
+    },
+    "Forward-Feedback": {
+      "run_id": "VITFWD01",
+      "selected_round": 10,
+      "refit": false,
+      "checkpoint": "../Lv_III_Feedback-Only/03_Results/Final_Weights/programmed.pt",
+      "checkpoint_sha256": "a7adde725c87dff57f2a85042fc8876f5ac27075723dd3a370f89ded1fd5278f",
+      "tensor_sha256": "63247e75d28d0af6d40bdd12b604f386e424caba6b0b7e4e91bca6d2801e0e13",
+      "archive_report": "../Lv_III_Feedback-Only/03_Results/report.json",
+      "archived_test": null,
+      "train": {
+        "samples": 50000,
+        "correct": 13884,
+        "top1": 0.27768,
+        "mean_cross_entropy": 1.9756094826806683
+      },
+      "test": {
+        "samples": 10000,
+        "correct": 2798,
+        "top1": 0.2798,
+        "mean_cross_entropy": 1.9671267394905898
+      }
+    },
+    "Direct": {
+      "run_id": "VIT01",
+      "selected_round": 10,
+      "refit": false,
+      "checkpoint": "../Lv_IV_View_and_Feedback/03_Results/Final_Weights/programmed.pt",
+      "checkpoint_sha256": "dde5c6bda345c801adb30a07c89670f7f3b3489bb2ad42be5acd0fa6c57a4d42",
+      "tensor_sha256": "a55de1bab31287c866ff6849fb73466a1c57e467140f638b113f637ec4598eb1",
+      "archive_report": "../Lv_IV_View_and_Feedback/03_Results/report.json",
+      "archived_test": {
+        "samples": 10000,
+        "correct": 3139,
+        "top1": 0.3139
+      },
+      "train": {
+        "samples": 50000,
+        "correct": 15658,
+        "top1": 0.31316,
+        "mean_cross_entropy": 1.91635399840773
+      },
+      "test": {
+        "samples": 10000,
+        "correct": 3139,
+        "top1": 0.3139,
+        "mean_cross_entropy": 1.9087929014128153
+      }
+    },
+    "Open": {
+      "run_id": "VITOPEN01",
+      "selected_round": 10,
+      "refit": false,
+      "checkpoint": "../Lv_V_Open_Computation/03_Results/Final_Weights/programmed.pt",
+      "checkpoint_sha256": "ac1587f21cb21980549df2b33d1b23a41aa4e89b6f6668d52fcae700eb7579d6",
+      "tensor_sha256": "262e24373c8dd953e509e2bea02dcfb9e06f549ca25b63f147f823554fd62aff",
+      "archive_report": "../Lv_V_Open_Computation/03_Results/report.json",
+      "archived_test": {
+        "samples": 10000,
+        "correct": 5628,
+        "top1": 0.5628
+      },
+      "train": {
+        "samples": 50000,
+        "correct": 28613,
+        "top1": 0.57226,
+        "mean_cross_entropy": 1.9380000273284366
+      },
+      "test": {
+        "samples": 10000,
+        "correct": 5628,
+        "top1": 0.5628,
+        "mean_cross_entropy": 1.9410734062439816
+      }
+    }
+  }
+}

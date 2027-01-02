@@ -1,0 +1,2 @@
+index, name, driver_version, memory.free [MiB], utilization.gpu [%]
+6, NVIDIA A100-PCIE-40GB, 570.133.20, 24238 MiB, 33 %

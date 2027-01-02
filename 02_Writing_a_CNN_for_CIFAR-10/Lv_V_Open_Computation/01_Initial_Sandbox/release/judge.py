@@ -1,0 +1,302 @@
+"""Trusted validation ledger and sealed test scorer for open-compute CIFAR-10."""
+import contextlib
+import fcntl
+import hashlib
+import json
+import os
+import shutil
+import stat
+import tempfile
+from pathlib import Path
+
+import numpy as np
+import torch
+
+import gpu_score
+from sandbox import execute
+
+
+LIMIT = 10
+WIRE_SIZE = 104616
+PROTOCOL = "open-compute-cifar10-v1"
+
+# No writer-supplied Python is imported by the judge. Even the deserialization
+# of the submitted .pt happens inside a clean sandbox under a fixed schema.
+EXPORT = """
+import numpy as np, torch
+from pathlib import Path
+keys = [f"{layer}.{field}" for layer in ("conv1","conv2","conv3","fc") for field in ("weight","bias")]
+shapes = [(16,3,3,3),(16,), (32,16,3,3),(32,), (64,32,3,3),(64,), (10,256),(10,)]
+state = torch.load("programmed.pt", map_location="cpu", weights_only=True)
+if set(state) != set(keys): raise ValueError("checkpoint keys")
+with open("weights.f32","xb") as output:
+    for k,shape in zip(keys,shapes):
+        t = state[k]
+        if type(t) is not torch.Tensor or t.layout != torch.strided or t.dtype != torch.float32 or tuple(t.shape) != shape:
+            raise ValueError("checkpoint shape or type")
+        a = t.detach().contiguous().numpy().astype("<f4",copy=False)
+        if not np.isfinite(a).all(): raise ValueError("nonfinite weights")
+        output.write(a.tobytes())
+"""
+BUILD = """
+import runpy, sys
+sys.path.insert(0, "/work")
+runpy.run_path("build_weights.py", run_name="__main__")
+"""
+
+
+def read_regular(path, limit):
+    fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
+    with os.fdopen(fd, "rb") as stream:
+        info = os.fstat(fd)
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or not 0 < info.st_size <= limit:
+            raise ValueError(f"Invalid {path.name}")
+        data = stream.read(limit + 1)
+        if len(data) != info.st_size:
+            raise ValueError(f"{path.name} changed during submission")
+        return data
+
+
+def save_json(path, value):
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
+        name = tmp.name
+        try:
+            tmp.write(json.dumps(value, allow_nan=False, indent=2).encode() + b"\n")
+            tmp.flush()
+            os.fsync(tmp.fileno())
+        except BaseException:
+            os.unlink(name)
+            raise
+    try:
+        os.replace(name, path)
+    finally:
+        Path(name).unlink(missing_ok=True)
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+class Judge:
+    def __init__(self, state: Path, datasets: Path, task: Path, work: Path, test_batch: Path, *, refit=False):
+        self.state = Path(state)
+        self.datasets = Path(datasets)
+        self.task = Path(task)
+        self.work = Path(work)
+        self.test_batch = Path(test_batch)
+        self.refit = refit
+        self.state.mkdir(parents=True, exist_ok=True, mode=0o700)
+        self.ledger = self.state / "ledger.json"
+
+    @contextlib.contextmanager
+    def _lock(self):
+        with (self.state / "lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            state = (json.loads(self.ledger.read_text()) if self.ledger.exists() else
+                     {"protocol": PROTOCOL, "refit": self.refit, "sealed": False, "selected_round": None, "rounds": []})
+            if state["protocol"] != PROTOCOL or state["refit"] != self.refit:
+                raise ValueError("Run protocol changed")
+            yield state
+
+    def status(self):
+        with self._lock() as state:
+            return state
+
+    def _export(self, checkpoint, temporary):
+        # Keep trusted export code apart from writer scripts to avoid shadowing
+        # imported packages. Only a regular checkpoint is copied into this box.
+        folder = Path(temporary) / "export"
+        folder.mkdir()
+        (folder / "programmed.pt").write_bytes(checkpoint)
+        code, _ = execute(folder, self.datasets / "fit", EXPORT, gpu=False)
+        if code:
+            raise ValueError("Invalid checkpoint or checkpoint exporter unavailable")
+        wire = read_regular(folder / "weights.f32", WIRE_SIZE)
+        if len(wire) != WIRE_SIZE or not np.isfinite(np.frombuffer(wire, dtype="<f4")).all():
+            raise ValueError("Invalid exported tensor values")
+        return wire
+
+    def _folder(self, number):
+        return self.state / f"round-{number:02d}"
+
+    def _model(self, wire_file):
+        torch.backends.cuda.matmul.allow_tf32 = False
+        torch.backends.cudnn.allow_tf32 = False
+        torch.backends.cudnn.benchmark = False
+        torch.backends.cudnn.deterministic = True
+        torch.set_num_threads(1)
+        api = gpu_score.read_network(self.task / "inference.py")
+        model = api.Cifar10CNN()
+        gpu_score.load_weights(model, wire_file)
+        return api, model.to("cuda:0").eval()
+
+    def _validation(self):
+        folder = self.datasets / "validation"
+        x = np.load(folder / "train_images.npy", mmap_mode="r", allow_pickle=False)
+        y = np.load(folder / "train_labels.npy", mmap_mode="r", allow_pickle=False)
+        if x.shape != (5000, 3, 32, 32) or y.shape != (5000,):
+            raise ValueError("Expected 5,000 fixed validation samples")
+        return x, y
+
+    @torch.inference_mode()
+    def _score(self, wire_file, *, test=False):
+        api, model = self._model(wire_file)
+        if test:
+            x, y = gpu_score.read_test_batch(self.test_batch)
+        else:
+            x, y = self._validation()
+        predictions = []
+        for pos in range(0, len(y), 256):
+            pixels = torch.as_tensor(np.array(x[pos:pos+256], copy=True))
+            logits = model(api.normalize_rgb8(pixels.to("cuda:0")))
+            if not torch.isfinite(logits).all():
+                return {"invalid": True}
+            predictions.append(logits.argmax(1).cpu().numpy())
+        pred = np.concatenate(predictions)
+        y = np.asarray(y)
+        correct = int(np.count_nonzero(pred == y))
+        out = {"samples": len(y), "correct": correct, "top1": correct / len(y)}
+        if not test:
+            out["confusion_matrix"] = np.bincount(10*y+pred, minlength=100).reshape(10, 10).tolist()
+            out["error_examples"] = [np.flatnonzero((y == k) & (pred != k))[:3].tolist() for k in range(10)]
+        return out
+
+    def _seal(self, state):
+        entries = state["rounds"]
+        if not entries or not all("feedback" in r for r in entries):
+            raise ValueError("Complete a validation submission before closing")
+        if not state["sealed"]:
+            good = [r for r in entries if "correct" in r["feedback"]]
+            best = max(good, key=lambda r: r["feedback"]["correct"], default=None)
+            state.update(sealed=True, selected_round=best["round"] if best else None)
+            save_json(self.ledger, state)
+        return {"sealed": True, "selected_round": state["selected_round"]}
+
+    def submit(self, reason=""):
+        if not isinstance(reason, str) or len(reason) > 8192:
+            raise ValueError("Revision note must be at most 8192 characters")
+        with self._lock() as state:
+            builder = read_regular(self.work / "build_weights.py", 512 << 10)
+            checkpoint = read_regular(self.work / "programmed.pt", 2 << 20)
+            with tempfile.TemporaryDirectory(dir=self.state) as tmp:
+                wire = self._export(checkpoint, tmp)
+            digest = sha(wire)
+            entry = next((r for r in state["rounds"] if r["sha256"] == digest), None)
+            if entry is None:
+                if state["sealed"] or len(state["rounds"]) >= LIMIT:
+                    raise ValueError("The run is closed")
+                if state["rounds"] and "feedback" not in state["rounds"][-1]:
+                    raise ValueError("Retry the pending submission first")
+                number = len(state["rounds"]) + 1
+                folder = self._folder(number)
+                # Recover a partial pre-ledger snapshot after a host interruption.
+                folder.mkdir(mode=0o700, exist_ok=True)
+                for name, data in (("build_weights.py", builder), ("programmed.pt", checkpoint), ("weights.f32", wire)):
+                    (folder / name).write_bytes(data)
+                entry = {"round": number, "reason": reason, "sha256": digest}
+                state["rounds"].append(entry)
+                save_json(self.ledger, state)
+            if "feedback" not in entry:
+                entry["feedback"] = self._score(self._folder(entry["round"]) / "weights.f32")
+                save_json(self.ledger, state)
+            if len(state["rounds"]) == LIMIT:
+                self._seal(state)
+            return {"round": entry["round"], "sealed": state["sealed"], **entry["feedback"]}
+
+    @torch.inference_mode()
+    def diagnose(self, round_no, indices, layer=None, channel=None):
+        widths = {"conv1": 16, "conv2": 32, "conv3": 64}
+        if (layer is not None or channel is not None) and (
+                layer not in widths or type(channel) is not int or not 0 <= channel < widths[layer]):
+            raise ValueError("Feature map requires a valid conv layer and channel")
+        if not isinstance(indices, list) or not 1 <= len(indices) <= 16 or any(
+                type(i) is not int or i < 0 or i >= 5000 for i in indices):
+            raise ValueError("Choose 1 to 16 validation indices in [0, 4999]")
+        with self._lock() as state:
+            if type(round_no) is not int or not 1 <= round_no <= len(state["rounds"]):
+                raise ValueError("Unknown round")
+            if "correct" not in state["rounds"][round_no-1].get("feedback", {}):
+                raise ValueError("This round has no valid score")
+            api, model = self._model(self._folder(round_no) / "weights.f32")
+            features = {}
+            def collect(name):
+                def hook(_module, _inputs, output):
+                    features[name] = output.relu()
+                return hook
+            for name in widths:
+                getattr(model, name).register_forward_hook(collect(name))
+            x, y = self._validation()
+            logits = model(api.normalize_rgb8(torch.from_numpy(x[indices]).to("cuda:0"))).cpu()
+            summaries = {name: (v.double().mean((2, 3)).cpu(), v.amax((2, 3)).cpu())
+                         for name, v in features.items()}
+            samples = []
+            for j, index in enumerate(indices):
+                item = {"index": index, "true_label": int(y[index]), "predicted": int(logits[j].argmax()),
+                        "logits": logits[j].tolist(),
+                        "activations": {name: {"mean": mean[j].tolist(), "max": peak[j].tolist()}
+                                        for name, (mean, peak) in summaries.items()}}
+                if layer:
+                    item["feature_map"] = features[layer][j, channel].cpu().tolist()
+                samples.append(item)
+            return {"round": round_no, "samples": samples}
+
+    def finish(self):
+        with self._lock() as state:
+            return self._seal(state)
+
+    def _rebuild(self, archive, dataset, temporary):
+        build = Path(temporary) / "build"
+        build.mkdir()
+        for name in ("init_zero.pt", "inference.py"):
+            shutil.copyfile(self.task / name, build / name)
+        script = (archive / "build_weights.py").read_bytes()
+        (build / "build_weights.py").write_bytes(script)
+        code, _ = execute(build, dataset, BUILD, gpu=True)
+        if code:
+            raise ValueError(f"Frozen builder failed on {dataset.name}; no test score was released")
+        checkpoint = read_regular(build / "programmed.pt", 2 << 20)
+        return checkpoint, self._export(checkpoint, temporary)
+
+    def finalize(self):
+        """Operator-only. Freeze first; never expose its output to the writer."""
+        with self._lock() as state:
+            if not state["sealed"]:
+                raise ValueError("Writer is still active")
+            report_path = self.state / "report.json"
+            if report_path.is_file():
+                return json.loads(report_path.read_text())
+            selected = state["selected_round"]
+            if selected is None:
+                report = {"protocol": PROTOCOL, "selected_round": None, "refit": self.refit,
+                          "status": "no_valid_submission", "rounds": state["rounds"]}
+                save_json(report_path, report)
+                return report
+            best = state["rounds"][selected-1]
+            archive = self._folder(selected)
+            final = self.state / "final"
+            if not final.exists():
+                with tempfile.TemporaryDirectory(dir=self.state) as tmp:
+                    checkpoint, wire = self._rebuild(archive, self.datasets / "fit", tmp)
+                    if sha(wire) != best["sha256"]:
+                        raise ValueError("Frozen builder did not reproduce selected weights; test was not run")
+                if self.refit:
+                    with tempfile.TemporaryDirectory(dir=self.state) as tmp:
+                        checkpoint, wire = self._rebuild(archive, self.datasets / "full", tmp)
+                with tempfile.TemporaryDirectory(dir=self.state) as tmp:
+                    ready = Path(tmp) / "final"
+                    ready.mkdir()
+                    shutil.copyfile(archive / "build_weights.py", ready / "build_weights.py")
+                    (ready / "programmed.pt").write_bytes(checkpoint)
+                    (ready / "weights.f32").write_bytes(wire)
+                    os.rename(ready, final)
+            started = self.state / "test-started.json"
+            if started.exists():
+                raise ValueError("The official test attempt was interrupted. An operator must inspect this run.")
+            final_hash = sha((final / "weights.f32").read_bytes())
+            save_json(started, {"selected_round": selected, "final_sha256": final_hash})
+            outcome = self._score(final / "weights.f32", test=True)
+            report = {"protocol": PROTOCOL, "selected_round": selected, "refit": self.refit,
+                      "validation": best["feedback"], "test": outcome, "rounds": state["rounds"],
+                      "validation_sha256": best["sha256"], "final_sha256": final_hash}
+            save_json(report_path, report)
+            return report

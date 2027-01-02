@@ -1,0 +1,176 @@
+{
+  "verified_at": "2026-12-02T03:54:58+08:00",
+  "match_rule": "First observed WikiText-103 validation PPL at or below the writer within the dense evaluation window.",
+  "runs": {
+    "r20-full": {
+      "process_vram_mib": 8378,
+      "free_vram_mib_at_assignment": 45502,
+      "first_baseline_batch": 1,
+      "matched_step": null,
+      "targets": 478885952,
+      "planned_updates": 7308,
+      "schedule_warmup_steps": 219,
+      "initial_lr": 1.36986301369863e-06,
+      "last_logged_training_step": 1600,
+      "logged_updates_in_this_run": 1600,
+      "writer_sha256": "9286fd29991c97f222d84b0648182e7d35db5fb512bd5033aab82486fcec1783",
+      "archived_config_name": "config.json",
+      "archived_log_name": "r20-full.log",
+      "written_body": "../../Lv_IV_View_and_Feedback/03_Results/Final_Weights/body.f32",
+      "training_script": "../01_Training_Code/train_written_full.py"
+    },
+    "r8-full": {
+      "process_vram_mib": 8378,
+      "free_vram_mib_at_assignment": 36382,
+      "first_baseline_batch": 1,
+      "matched_step": null,
+      "targets": 478885952,
+      "planned_updates": 7308,
+      "schedule_warmup_steps": 219,
+      "initial_lr": 1.36986301369863e-06,
+      "last_logged_training_step": 1050,
+      "logged_updates_in_this_run": 1050,
+      "writer_sha256": "791f788dd0ffd615c543cbfb4e1851c35f0ff5ab25fd68fe82b5283b9f5a2042",
+      "archived_config_name": "config.json",
+      "archived_log_name": "r8-full.log",
+      "written_body": "../../Lv_V_Open_Computation/03_Results/Final_Weights/body.f32",
+      "training_script": "../01_Training_Code/train_written_full.py"
+    },
+    "r20-remaining": {
+      "process_vram_mib": 8378,
+      "free_vram_mib_at_assignment": 35660,
+      "first_baseline_batch": 1,
+      "matched_step": 101,
+      "targets": 472266816,
+      "planned_updates": 7207,
+      "schedule_warmup_steps": 216,
+      "initial_lr": 1.3888888888888887e-06,
+      "last_logged_training_step": 1025,
+      "logged_updates_in_this_run": 1025,
+      "writer_sha256": "9286fd29991c97f222d84b0648182e7d35db5fb512bd5033aab82486fcec1783",
+      "archived_config_name": "config.json",
+      "archived_log_name": "r20-remaining.log",
+      "written_body": "../../Lv_IV_View_and_Feedback/03_Results/Final_Weights/body.f32",
+      "training_script": "../01_Training_Code/train_written_remaining.py"
+    },
+    "r8-remaining": {
+      "process_vram_mib": 8378,
+      "free_vram_mib_at_assignment": 34520,
+      "first_baseline_batch": 1,
+      "matched_step": 298,
+      "targets": 459356224,
+      "planned_updates": 7010,
+      "schedule_warmup_steps": 210,
+      "initial_lr": 1.4285714285714284e-06,
+      "last_logged_training_step": 1725,
+      "logged_updates_in_this_run": 1725,
+      "writer_sha256": "791f788dd0ffd615c543cbfb4e1851c35f0ff5ab25fd68fe82b5283b9f5a2042",
+      "archived_config_name": "config.json",
+      "archived_log_name": "r8-remaining.log",
+      "written_body": "../../Lv_V_Open_Computation/03_Results/Final_Weights/body.f32",
+      "training_script": "../01_Training_Code/train_written_remaining.py"
+    },
+    "r20-adamw": {
+      "process_vram_mib": 8468,
+      "free_vram_mib_at_assignment": 25714,
+      "first_baseline_batch": 102,
+      "matched_step": 101,
+      "targets": 472266816,
+      "planned_updates": 7207,
+      "schedule_warmup_steps": 219,
+      "initial_lr": 0.00013972602739726028,
+      "last_logged_training_step": 175,
+      "logged_updates_in_this_run": 74,
+      "writer_sha256": "9286fd29991c97f222d84b0648182e7d35db5fb512bd5033aab82486fcec1783",
+      "optimizer_donor": {
+        "source": "fresh BP replay from seed 3407",
+        "checkpoint": "donors/step_000101.pt",
+        "checkpoint_sha256": "11148b081d599cb56fe5c24b2b91753fc86f12a589750152ba327c3434790239",
+        "historical_ppl": 651.8918861343714,
+        "requested_step_ppl": 651.9907763866896,
+        "writer_ppl": 652.1078218406501,
+        "requested_body_sha256": "cd8a0198224ae46abf0e8c0bc16c8ffb1f0ae041614e77d7fa5df92fac00aa78",
+        "historical_body_sha256": "b17198ee62cce94bda0a537e43ea71b53ffbbac0ef7978e003f6329d01f1434a",
+        "first_verified_step": 101,
+        "preceding_step_ppl": 661.180151638181,
+        "attempts": [
+          {
+            "attempt": 1,
+            "step_101_ppl": 663.6552118924791,
+            "first_verified_step": 102
+          },
+          {
+            "attempt": 2,
+            "step_101_ppl": 652.4687334167302,
+            "first_verified_step": null
+          },
+          {
+            "attempt": 3,
+            "step_101_ppl": 658.6275161118832,
+            "first_verified_step": null
+          },
+          {
+            "attempt": 4,
+            "step_101_ppl": 651.9907763866896,
+            "first_verified_step": 101
+          }
+        ],
+        "included": false
+      },
+      "archived_config_name": "config.json",
+      "archived_log_name": "r20-adamw.log",
+      "written_body": "../../Lv_IV_View_and_Feedback/03_Results/Final_Weights/body.f32",
+      "training_script": "../01_Training_Code/train_written_remaining_bp_adamw.py"
+    },
+    "r8-adamw": {
+      "process_vram_mib": 8470,
+      "free_vram_mib_at_assignment": 23568,
+      "first_baseline_batch": 299,
+      "matched_step": 298,
+      "targets": 459356224,
+      "planned_updates": 7010,
+      "schedule_warmup_steps": 219,
+      "initial_lr": 0.00029991516637026434,
+      "last_logged_training_step": 975,
+      "logged_updates_in_this_run": 677,
+      "writer_sha256": "791f788dd0ffd615c543cbfb4e1851c35f0ff5ab25fd68fe82b5283b9f5a2042",
+      "optimizer_donor": {
+        "source": "WikiText dense BP replay, latest.pt",
+        "checkpoint": "donors/step_000298.pt",
+        "checkpoint_sha256": "feed5a653f82815ddfc81d71302b369ee596713122770bf21f33c2eaeeed6fb3",
+        "historical_ppl": 189.6341823023971,
+        "requested_step_ppl": 189.15568543740773,
+        "writer_ppl": 190.32142472835102,
+        "requested_body_sha256": "2f3a29fdc6aca3b1617d04a872d701d18933aee3f548ffdae4f5da159b516836",
+        "historical_body_sha256": "3c9822ad495046eeab94b1dd16061a27a9548bbfd22d28a83358018551c84053",
+        "first_verified_step": 298,
+        "preceding_step_ppl": 191.2690538761333,
+        "included": false
+      },
+      "archived_config_name": "config.json",
+      "archived_log_name": "r8-adamw.log",
+      "written_body": "../../Lv_V_Open_Computation/03_Results/Final_Weights/body.f32",
+      "training_script": "../01_Training_Code/train_written_remaining_bp_adamw.py"
+    }
+  },
+  "verified_common_configuration": {
+    "dataset": "wikitext-103-raw-v1/train",
+    "world_size": 1,
+    "context": 1024,
+    "batch_per_rank": 8,
+    "gradient_accumulation": 8,
+    "global_sequences": 64,
+    "seed": 3407,
+    "trainable_parameters": 10641408,
+    "frozen_parameters": 39383808,
+    "frozen": "GPT-2 wte and wpe, vocabulary output tied to wte",
+    "compute_dtype": "bfloat16",
+    "master_dtype": "float32",
+    "optimizer": "fused AdamW",
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "peak_lr": 0.0003
+  }
+}
